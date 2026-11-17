@@ -14,7 +14,7 @@ export default function Home() {
       {/* Top Sticky Navigation */}
       <Navbar />
 
-      <main className="flex-1 flex flex-col">
+      <main id="main-content" className="flex-1 flex flex-col">
         {/* Section 00: Hero Presentation */}
         <HeroSection />
 

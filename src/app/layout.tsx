@@ -15,26 +15,54 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aaron Kyle Efondo | Software Engineer & Web Developer",
+  metadataBase: new URL("https://aaronkyle.dev"),
+  title: {
+    default: "Aaron Kyle Efondo | Software Engineer & Web Developer",
+    template: "%s | Aaron Kyle Efondo",
+  },
   description:
-    "Portfolio of Aaron Kyle Efondo — Full-Stack Software Engineer crafting clean, resilient, and accessible web experiences.",
+    "Portfolio of Aaron Kyle Efondo — Full-Stack Software Engineer crafting clean, resilient, and accessible web systems with React, Next.js, and TypeScript.",
   keywords: [
     "Software Engineer",
     "Web Developer",
+    "Full-Stack Developer",
     "React",
     "Next.js",
     "TypeScript",
     "Tailwind CSS",
-    "Full-Stack",
+    "Node.js",
+    "PostgreSQL",
     "Aaron Kyle Efondo",
+    "Philippines Web Developer",
   ],
-  authors: [{ name: "Aaron Kyle Efondo" }],
+  authors: [{ name: "Aaron Kyle Efondo", url: "https://github.com/efondo-aaronkyle" }],
+  creator: "Aaron Kyle Efondo",
   openGraph: {
+    title: "Aaron Kyle Efondo | Full-Stack Software Engineer",
+    description:
+      "Crafting modern, accessible, and high-performance web applications with React, Next.js, and TypeScript.",
+    url: "https://aaronkyle.dev",
+    siteName: "Aaron Kyle Efondo Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "Aaron Kyle Efondo | Software Engineer",
     description:
       "Full-Stack Software Engineer crafting clean, resilient, and accessible web experiences.",
-    type: "website",
-    locale: "en_US",
+    creator: "@efondo-aaronkyle",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -50,6 +78,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+        {/* Skip to Main Content Link for Keyboard Accessibility (WCAG 2.1 AA) */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:shadow-md focus:ring-2 focus:ring-ring focus:outline-none"
+        >
+          Skip to main content
+        </a>
+
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
