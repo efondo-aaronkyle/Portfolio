@@ -1,4 +1,3 @@
-import { portfolioData } from "@/data/portfolio";
 import { Navbar } from "@/components/navbar";
 import { DockNav } from "@/components/dock-nav";
 import { HeroSection } from "@/components/sections/hero";
@@ -6,69 +5,40 @@ import { AboutSection } from "@/components/sections/about";
 import { SkillsSection } from "@/components/sections/skills";
 import { ProjectsSection } from "@/components/sections/projects";
 import { CertificationsSection } from "@/components/sections/certifications";
-import { Mail, Sparkles } from "lucide-react";
+import { ContactSection } from "@/components/sections/contact";
+import { Footer } from "@/components/footer";
 
 export default function Home() {
-  const { personalInfo } = portfolioData;
-
   return (
     <div className="relative min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20 selection:text-primary">
-      {/* Top Navbar */}
+      {/* Top Sticky Navigation */}
       <Navbar />
 
       <main className="flex-1 flex flex-col">
-        {/* Phase 2: Hero Section */}
+        {/* Section 00: Hero Presentation */}
         <HeroSection />
 
-        {/* Phase 3: About Me Section */}
+        {/* Section 01: About Me Bento */}
         <AboutSection />
 
-        {/* Phase 3: Tech Stacks Showcase */}
+        {/* Section 02: Tech Stacks & Marquee */}
         <SkillsSection />
 
-        {/* Phase 4: Featured Projects Showcase */}
+        {/* Section 03: Featured Projects Showcase */}
         <ProjectsSection />
 
-        {/* Phase 5: Certifications Section */}
+        {/* Section 04: Certifications & Credentials */}
         <CertificationsSection />
 
-        {/* Upcoming Phase 6 Preview Card */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 w-full">
-          <div className="rounded-2xl border border-border/60 bg-card p-6 sm:p-8 flex flex-col gap-6 shadow-sm">
-            <div className="flex items-center justify-between flex-wrap gap-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-primary">
-                <Sparkles className="size-4" />
-                <span>Phase 5 Live: Certifications Deployed</span>
-              </div>
-              <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                Verified Credentials & Skills Mapped
-              </span>
-            </div>
-
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Industry credentials from Meta, AWS, and freeCodeCamp are now showcased with credential verification buttons, issue dates, and skill competency tags.
-            </p>
-
-            <div id="contact" className="rounded-xl border border-border/40 bg-muted/20 p-5 flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-                <Mail className="size-4 text-primary" />
-                <span>Final Milestone: Phase 6 — Contact Form & Footer</span>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Validated interactive contact form with Zod + React Hook Form, email handler, and global social footer.
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* Section 05: Contact & Inquiries */}
+        <ContactSection />
       </main>
 
       {/* Floating Bottom MacOS Dock Navigation */}
       <DockNav />
 
       {/* Global Footer */}
-      <footer className="border-t border-border/40 py-8 px-4 sm:px-6 mb-24 md:mb-20 text-center text-xs text-muted-foreground">
-        <p>© 2026 {personalInfo.name}. Designed & engineered with Next.js, Shadcn UI & Magic UI.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }
