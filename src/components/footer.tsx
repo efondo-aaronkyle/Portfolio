@@ -5,7 +5,7 @@ import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/icons";
-import { ArrowUp, Heart, Mail } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 
 export function Footer() {
   const { personalInfo } = portfolioData;

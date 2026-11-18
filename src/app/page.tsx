@@ -1,5 +1,4 @@
 import { Navbar } from "@/components/navbar";
-import { DockNav } from "@/components/dock-nav";
 import { HeroSection } from "@/components/sections/hero";
 import { AboutSection } from "@/components/sections/about";
 import { SkillsSection } from "@/components/sections/skills";
@@ -33,9 +32,6 @@ export default function Home() {
         {/* Section 05: Contact & Inquiries */}
         <ContactSection />
       </main>
-
-      {/* Floating Bottom MacOS Dock Navigation */}
-      <DockNav />
 
       {/* Global Footer */}
       <Footer />

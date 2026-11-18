@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { portfolioData, Project } from "@/data/portfolio";
+import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -18,16 +18,13 @@ import { cn } from "@/lib/utils";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Code2,
   ExternalLink,
   FolderGit2,
-  Layers,
   Sparkles,
 } from "lucide-react";
 
 export function ProjectsSection() {
   const { projects } = portfolioData;
-  const [selectedProject, setSelectedProject] = React.useState<Project | null>(null);
 
   return (
     <section id="projects" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
@@ -35,7 +32,7 @@ export function ProjectsSection() {
       <BlurFade delay={0.05}>
         <div className="flex flex-col gap-2 mb-12">
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-            <span>03 // Featured Work</span>
+            <span>Featured Work</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             Selected projects demonstrating full-stack craftsmanship.

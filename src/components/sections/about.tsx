@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 export function AboutSection() {
-  const { personalInfo, experiences } = portfolioData;
+  const { personalInfo } = portfolioData;
 
   const corePrinciples = [
     {
@@ -53,7 +53,7 @@ export function AboutSection() {
       <BlurFade delay={0.05}>
         <div className="flex flex-col gap-2 mb-12">
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-            <span>01 // About Me</span>
+            <span>About Me</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             Crafting software with discipline, empathy, and visual polish.

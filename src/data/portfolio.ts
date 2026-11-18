@@ -101,7 +101,7 @@ export const portfolioData: PortfolioData = {
       "My primary expertise centers around modern web technologies—specializing in React JS, Next.js, TypeScript, Tailwind CSS, and Shadcn UI. On the backend, I design reliable services and APIs using Node.js, Express, Flask, and Java.",
       "From engineering a centralized Identity Provider on AWS and the unified One Portal to building offline-first Python CLI tools and participating in disaster-resilience hackathons (EarthPulse), I take pride in writing readable, maintainable, and human-centric software.",
     ],
-    location: "Taguig, Philippines (GMT+8) • Open to Remote",
+    location: "Taguig, Philippines",
     education: {
       degree: "Bachelor of Science in Information Technology",
       institution: "Polytechnic University of the Philippines",
@@ -357,7 +357,7 @@ export const portfolioData: PortfolioData = {
     subheading:
       "Whether you're looking for a passionate developer for your team, have an upcoming project, or want to discuss technology—my inbox is always open.",
     email: "akyleefondo@gmail.com",
-    locationNote: "Based in Taguig, Philippines (GMT+8) • Open to onsite, hybrid, and remote worldwide roles.",
+    locationNote: "Based in Taguig, Philippines • Open to onsite, hybrid, and remote roles.",
     responseTime: "I typically respond within 24 hours.",
   },
 };

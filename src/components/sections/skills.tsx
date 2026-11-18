@@ -1,20 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { portfolioData, TechCategory, TechItem } from "@/data/portfolio";
+import { portfolioData, TechItem } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Marquee } from "@/components/magicui/marquee";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
-  CheckCircle2,
   Code2,
   Cpu,
   Database,
   Globe,
   Layers,
-  Sparkles,
   Terminal,
   Wrench,
 } from "lucide-react";
@@ -61,7 +58,7 @@ export function SkillsSection() {
       <BlurFade delay={0.05}>
         <div className="flex flex-col gap-2 mb-10">
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-            <span>02 // Tech Stacks & Tooling</span>
+            <span>Tech Stacks & Tooling</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             Technologies I use to build production systems.

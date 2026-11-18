@@ -7,31 +7,20 @@ import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Particles } from "@/components/magicui/particles";
 import { buttonVariants } from "@/components/ui/button";
-import { Icons } from "@/components/icons";
+import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
 import {
-  ArrowDown,
   ArrowUpRight,
-  Code2,
   Download,
   Mail,
-  MapPin,
-  Sparkles,
 } from "lucide-react";
 
 export function HeroSection() {
   const { personalInfo } = portfolioData;
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   const particleColor = mounted && resolvedTheme === "dark" ? "#ffffff" : "#18181b";
-
-  const githubUrl = personalInfo.socials.find((s) => s.icon === "github")?.url;
-  const linkedinUrl = personalInfo.socials.find((s) => s.icon === "linkedin")?.url;
 
   return (
     <section
@@ -62,11 +51,6 @@ export function HeroSection() {
         {/* Main Title & Role */}
         <BlurFade delay={0.12}>
           <div className="flex flex-col items-center gap-3">
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-muted-foreground uppercase tracking-widest">
-              <MapPin className="size-3.5 text-primary" />
-              <span>{personalInfo.location}</span>
-            </div>
-
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground max-w-3xl leading-[1.1]">
               Hi, I&apos;m{" "}
               <span className="underline decoration-border/80 decoration-wavy underline-offset-8">
@@ -124,42 +108,6 @@ export function HeroSection() {
               <Download className="size-4" />
               <span>Resume</span>
             </a>
-          </div>
-        </BlurFade>
-
-        {/* Social Proof & Quick Tech Stack Pill Matrix */}
-        <BlurFade delay={0.3}>
-          <div className="pt-8 flex flex-col items-center gap-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              Core Tech Stack Focus
-            </span>
-            <div className="flex flex-wrap items-center justify-center gap-2 max-w-lg">
-              {["React JS", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Python"].map(
-                (tech) => (
-                  <span
-                    key={tech}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-muted/60 text-muted-foreground border border-border/50 transition-colors hover:text-foreground hover:border-border"
-                  >
-                    <Code2 className="size-3 text-primary" />
-                    {tech}
-                  </span>
-                )
-              )}
-            </div>
-          </div>
-        </BlurFade>
-
-        {/* Scroll Indicator */}
-        <BlurFade delay={0.36}>
-          <div className="pt-12">
-            <Link
-              href="#about"
-              className="group flex flex-col items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Scroll to about section"
-            >
-              <span className="font-mono text-[11px] tracking-wider uppercase">Scroll</span>
-              <ArrowDown className="size-4 animate-bounce" />
-            </Link>
           </div>
         </BlurFade>
       </div>

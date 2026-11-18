@@ -6,8 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,12 +19,8 @@ import {
   Clock,
   Copy,
   Download,
-  ExternalLink,
   Globe2,
-  Mail,
-  MapPin,
   Send,
-  Sparkles,
 } from "lucide-react";
 
 const contactSchema = z.object({
@@ -84,7 +79,7 @@ export function ContactSection() {
       <BlurFade delay={0.05}>
         <div className="flex flex-col gap-2 mb-12">
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-            <span>05 // Initiate Contact</span>
+            <span>Contact</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             {contact.heading}
