@@ -28,16 +28,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/70 backdrop-blur-xl transition-all">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* Brand / Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 font-bold tracking-tight text-foreground transition-opacity hover:opacity-80"
+        {/* Reserved Brand / Logo Space (Future slot) */}
+        <div
+          id="navbar-brand-slot"
+          className="flex items-center min-w-[32px] sm:min-w-[180px] h-8"
+          aria-hidden="true"
         >
-          <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-mono font-bold">
-            {personalInfo.preferredName.charAt(0)}
-          </span>
-          <span className="text-sm sm:text-base font-semibold">{personalInfo.name}</span>
-        </Link>
+          {/* Reserved space for future custom brand / logo */}
+        </div>
 
         {/* Desktop Nav Links */}
         <nav className="hidden md:flex items-center gap-1 text-sm font-medium text-muted-foreground">
