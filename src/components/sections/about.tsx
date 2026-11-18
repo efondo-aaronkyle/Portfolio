@@ -26,12 +26,12 @@ export function AboutSection() {
 
   const corePrinciples = [
     {
-      title: "Type Safety & Contracts",
-      desc: "Strict TypeScript, Zod schema validation, and zero-any tolerance.",
+      title: "Clean Architecture",
+      desc: "Strict TypeScript, modular components, and Object-Oriented principles.",
       icon: Terminal,
     },
     {
-      title: "Anti-Slop Design & Craft",
+      title: "Anti-Slop Craft & UI",
       desc: "Calibrated spacing, intentional typography, and micro-interactions.",
       icon: Sparkles,
     },
@@ -41,8 +41,8 @@ export function AboutSection() {
       icon: CheckCircle2,
     },
     {
-      title: "Performance & DX",
-      desc: "Optimized Core Web Vitals, SSR/SSG caching, and clean modular code.",
+      title: "Full-Stack Agility",
+      desc: "React/Next.js frontends paired with Node.js, Python, or Java backends.",
       icon: Zap,
     },
   ];
@@ -76,7 +76,7 @@ export function AboutSection() {
                   <span>The Story</span>
                 </Badge>
                 <span className="text-xs font-mono text-muted-foreground">
-                  {personalInfo.preferredName} @ Software Engineering
+                  {personalInfo.preferredName} @ PUP IT
                 </span>
               </div>
               <CardTitle className="text-xl sm:text-2xl font-bold mt-2">
@@ -97,7 +97,7 @@ export function AboutSection() {
                   className={cn(buttonVariants({ size: "sm" }), "gap-2 text-xs font-medium")}
                 >
                   <Download className="size-3.5" />
-                  <span>Download Resume (PDF)</span>
+                  <span>Download CV (PDF)</span>
                 </a>
 
                 <Link
@@ -115,7 +115,7 @@ export function AboutSection() {
           </Card>
         </BlurFade>
 
-        {/* Quick Details & Location Card */}
+        {/* Quick Details & Education Card */}
         <BlurFade delay={0.16}>
           <Card className="h-full border-border/60 bg-card/60 backdrop-blur-sm hover:border-border transition-all flex flex-col justify-between">
             <CardHeader className="pb-3">
@@ -123,22 +123,37 @@ export function AboutSection() {
                 <Globe2 className="size-3 text-emerald-500" />
                 <span>Quick Snapshot</span>
               </Badge>
-              <CardTitle className="text-lg font-bold mt-2">Location & Status</CardTitle>
+              <CardTitle className="text-lg font-bold mt-2">Education & Status</CardTitle>
             </CardHeader>
 
-            <CardContent className="flex flex-col gap-5 text-sm">
+            <CardContent className="flex flex-col gap-4 text-sm">
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                  <MapPin className="size-4" />
+                <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
+                  <GraduationCap className="size-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-medium text-muted-foreground">Based in</span>
-                  <p className="font-semibold text-foreground">{personalInfo.location}</p>
+                  <span className="text-xs font-medium text-muted-foreground">Education</span>
+                  <p className="font-semibold text-foreground text-xs leading-snug">
+                    {personalInfo.education.degree}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+                    {personalInfo.education.institution} • {personalInfo.education.period}
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
+                  <MapPin className="size-4" />
+                </div>
+                <div>
+                  <span className="text-xs font-medium text-muted-foreground">Based in</span>
+                  <p className="font-semibold text-foreground text-xs">{personalInfo.location}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500 shrink-0">
                   <span className="relative flex size-2 mt-1">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
@@ -153,12 +168,14 @@ export function AboutSection() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
                   <Layers className="size-4" />
                 </div>
                 <div>
                   <span className="text-xs font-medium text-muted-foreground">Primary Focus</span>
-                  <p className="font-semibold text-foreground">Full-Stack & React Ecosystem</p>
+                  <p className="font-semibold text-foreground text-xs">
+                    React & Next.js Ecosystem • Full-Stack Web
+                  </p>
                 </div>
               </div>
             </CardContent>

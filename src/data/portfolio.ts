@@ -12,6 +12,12 @@ export interface PersonalInfo {
   shortBio: string;
   fullBio: string[];
   location: string;
+  education: {
+    degree: string;
+    institution: string;
+    period: string;
+    location: string;
+  };
   availability: {
     status: "available" | "busy" | "open_to_offers";
     label: string;
@@ -84,22 +90,28 @@ export interface PortfolioData {
 
 export const portfolioData: PortfolioData = {
   personalInfo: {
-    name: "Aaron Kyle Efondo",
+    name: "Aaron Kyle D. Efondo",
     preferredName: "Aaron",
-    role: "Full-Stack Software Engineer & Web Developer",
-    tagline: "Crafting modern, accessible, and high-performance web applications.",
+    role: "Frontend & Full-Stack Developer",
+    tagline: "Building accessible web experiences, robust APIs, and clean software architectures.",
     shortBio:
-      "Passionate software engineer focused on building clean, type-safe web systems with React, Next.js, and TypeScript. Committed to exceptional UI craft, performance, and anti-slop design principles.",
+      "Information Technology scholar at Polytechnic University of the Philippines specializing in React, Next.js, Node.js, and Python. Passionate about Single Sign-On portals, POS systems, and anti-slop UI design.",
     fullBio: [
-      "Hello! I'm Aaron, a Software Engineer with a deep enthusiasm for building scalable, responsive web applications that blend meticulous engineering with modern visual craft.",
-      "My primary expertise centers around the React ecosystem—specializing in Next.js, TypeScript, Tailwind CSS, and headless UI architectures (Shadcn UI, Radix/Base UI). On the backend, I design reliable REST APIs, database schemas, and server-side workflows using Node.js.",
-      "When I'm not writing code, I love exploring emerging web technologies, optimizing application accessibility (a11y), and refining design systems.",
+      "Hello! I'm Aaron Kyle Efondo, an Information Technology developer based in Taguig, Philippines. I specialize in building responsive, accessible web applications and full-stack solutions with clean architectures.",
+      "My primary expertise centers around modern web technologies—specializing in React JS, Next.js, TypeScript, Tailwind CSS, and Shadcn UI. On the backend, I design reliable services and APIs using Node.js, Express, Flask, and Java.",
+      "From engineering a centralized Identity Provider on AWS and the unified One Portal to building offline-first Python CLI tools and participating in disaster-resilience hackathons (EarthPulse), I take pride in writing readable, maintainable, and human-centric software.",
     ],
-    location: "Philippines (GMT+8) • Open to Global Remote",
+    location: "Taguig, Philippines (GMT+8) • Open to Remote",
+    education: {
+      degree: "Bachelor of Science in Information Technology",
+      institution: "Polytechnic University of the Philippines",
+      period: "2023 — Present",
+      location: "Taguig, PH",
+    },
     availability: {
       status: "available",
-      label: "Available for new opportunities",
-      description: "Actively considering full-time software engineering roles and high-impact contract projects.",
+      label: "Available for internships & developer roles",
+      description: "Actively seeking full-time software engineering roles, internships, and collaborative web projects.",
     },
     email: "akyleefondo@gmail.com",
     resumeUrl: "/resume.pdf",
@@ -108,11 +120,6 @@ export const portfolioData: PortfolioData = {
         name: "GitHub",
         url: "https://github.com/efondo-aaronkyle",
         icon: "github",
-      },
-      {
-        name: "LinkedIn",
-        url: "https://linkedin.com/in/aaronkyle-efondo",
-        icon: "linkedin",
       },
       {
         name: "Email",
@@ -124,163 +131,233 @@ export const portfolioData: PortfolioData = {
 
   techStacks: [
     // Languages
-    { name: "TypeScript", category: "languages", level: "Advanced", popular: true },
     { name: "JavaScript (ES6+)", category: "languages", level: "Advanced", popular: true },
+    { name: "TypeScript", category: "languages", level: "Advanced", popular: true },
     { name: "HTML5 / CSS3", category: "languages", level: "Advanced", popular: true },
-    { name: "SQL", category: "languages", level: "Proficient" },
+    { name: "Python", category: "languages", level: "Advanced", popular: true },
+    { name: "Java", category: "languages", level: "Proficient", popular: true },
+    { name: "PHP", category: "languages", level: "Proficient" },
+    { name: "MySQL / SQL", category: "languages", level: "Proficient", popular: true },
+    { name: "C / C++", category: "languages", level: "Familiar" },
 
     // Frontend
-    { name: "React", category: "frontend", level: "Advanced", popular: true },
+    { name: "React JS", category: "frontend", level: "Advanced", popular: true },
     { name: "Next.js (App Router)", category: "frontend", level: "Advanced", popular: true },
     { name: "Tailwind CSS", category: "frontend", level: "Advanced", popular: true },
     { name: "Shadcn UI", category: "frontend", level: "Advanced", popular: true },
+    { name: "DaisyUI", category: "frontend", level: "Proficient", popular: true },
+    { name: "Bootstrap", category: "frontend", level: "Proficient" },
     { name: "Magic UI", category: "frontend", level: "Proficient", popular: true },
     { name: "Motion (Framer Motion)", category: "frontend", level: "Proficient" },
-    { name: "Redux Toolkit / Zustand", category: "frontend", level: "Proficient" },
 
     // Backend
     { name: "Node.js", category: "backend", level: "Proficient", popular: true },
-    { name: "Express.js", category: "backend", level: "Proficient" },
+    { name: "Express.js", category: "backend", level: "Proficient", popular: true },
+    { name: "Flask (Python)", category: "backend", level: "Proficient" },
     { name: "RESTful APIs", category: "backend", level: "Advanced", popular: true },
-    { name: "Server Actions", category: "backend", level: "Proficient" },
 
     // Database
-    { name: "PostgreSQL", category: "database", level: "Proficient", popular: true },
-    { name: "MongoDB", category: "database", level: "Proficient" },
-    { name: "Prisma ORM", category: "database", level: "Proficient" },
+    { name: "MySQL", category: "database", level: "Proficient", popular: true },
+    { name: "SQLite", category: "database", level: "Proficient" },
+    { name: "MySQL Workbench", category: "database", level: "Proficient" },
 
     // Tools & DevOps
     { name: "Git & GitHub", category: "tools", level: "Advanced", popular: true },
-    { name: "Vercel", category: "tools", level: "Advanced" },
+    { name: "GitHub Projects", category: "tools", level: "Advanced", popular: true },
+    { name: "GitHub Actions (CI/CD)", category: "tools", level: "Proficient", popular: true },
     { name: "Docker", category: "tools", level: "Familiar" },
-    { name: "Postman", category: "tools", level: "Proficient" },
-    { name: "VS Code", category: "tools", level: "Advanced" },
+    { name: "Postman", category: "tools", level: "Proficient", popular: true },
+    { name: "VS Code", category: "tools", level: "Advanced", popular: true },
+    { name: "Notion", category: "tools", level: "Advanced", popular: true },
+    { name: "Eclipse IDE / SceneBuilder", category: "tools", level: "Proficient" },
+    { name: "XAMPP", category: "tools", level: "Proficient" },
   ],
 
   projects: [
     {
       id: "project-1",
-      title: "DevPulse",
-      tagline: "Collaborative developer workspace and task management platform",
+      title: "Identity Provider (IdP)",
+      tagline: "Centralized Single Sign-On (SSO) authentication & identity service",
       description:
-        "A full-stack project hub featuring real-time kanban boards, markdown documentation editors, and team activity streams built for agile engineering teams.",
+        "A dedicated identity provider system designed to centralize Single Sign-On (SSO) credential validation and secure access control across distributed institutional platforms and services.",
       highlights: [
-        "Architected with Next.js App Router, TypeScript, and Tailwind CSS for instant load times",
-        "Implemented secure authentication and role-based access control (RBAC)",
-        "Integrated optimistic UI updates with server actions and React Query",
+        "Architected centralized Single Sign-On (SSO) authentication for unified institutional identity",
+        "Engineered with strict emphasis on security, token verification, and scalable user provisioning",
+        "Configured high-availability cloud infrastructure and access pipelines on AWS",
       ],
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Shadcn UI"],
-      githubUrl: "https://github.com/efondo-aaronkyle/devpulse",
-      liveUrl: "https://devpulse-demo.vercel.app",
+      techStack: ["AWS", "SSO", "Security", "VS Code", "GitHub Projects", "Notion"],
+      githubUrl: "https://github.com/efondo-aaronkyle",
       featured: true,
       year: "2025",
     },
     {
       id: "project-2",
-      title: "ShopSphere",
-      tagline: "Modern e-commerce platform with real-time checkout & analytics",
+      title: "One Portal",
+      tagline: "Unified institutional web portal & service gateway",
       description:
-        "A performant storefront and vendor management dashboard with faceted search, cart state synchronization, and Stripe payment integration.",
+        "A centralized institutional web portal serving as a unified gateway for university services, consolidating distributed systems and administrative tools into a single, cohesive user dashboard.",
       highlights: [
-        "Sub-second page navigations leveraging Next.js partial prerendering and caching",
-        "Type-safe form checkout flow validated using Zod and React Hook Form",
-        "Full dark/light theme support with zero layout shift",
+        "Consolidated multi-department institutional systems and tools into an intuitive unified dashboard",
+        "Integrated seamless authentication workflows powered by the centralized Identity Provider",
+        "Managed project sprints, requirements tracking, and system integration via Notion and GitHub Projects",
       ],
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Zustand", "Stripe API"],
-      githubUrl: "https://github.com/efondo-aaronkyle/shopsphere",
-      liveUrl: "https://shopsphere-demo.vercel.app",
+      techStack: ["AWS", "Spaceship", "GitHub Projects", "Notion", "VS Code", "Web Architecture"],
+      githubUrl: "https://github.com/efondo-aaronkyle",
       featured: true,
       year: "2025",
     },
     {
       id: "project-3",
-      title: "CloudMetrics",
-      tagline: "API observability and uptime telemetry dashboard",
+      title: "Love.cee POS Inventory System",
+      tagline: "Full-stack point-of-sale platform with real-time stock & sales tracking",
       description:
-        "An engineering analytics platform visualizing API endpoint latencies, status codes, and server health checks with interactive time-series charts.",
+        "A full-stack Point of Sale and inventory management platform built to monitor real-time transactions, track daily sales, and automate stock level audits.",
       highlights: [
-        "Interactive data visualizations built with Recharts and customized CSS tokens",
-        "Automated polling and status alerts via custom webhooks",
-        "Responsive bento grid layout optimized for mobile and desktop viewports",
+        "Constructed responsive frontend dashboards using React JS, Shadcn UI, and Tailwind CSS",
+        "Engineered scalable backend REST APIs using Node.js and Express for order lifecycle processing",
+        "Integrated real-time database updates ensuring zero inventory drift during peak transactions",
       ],
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI", "Recharts"],
-      githubUrl: "https://github.com/efondo-aaronkyle/cloudmetrics",
-      liveUrl: "https://cloudmetrics-demo.vercel.app",
+      techStack: ["React JS", "Node.js", "Express.js", "Shadcn UI", "Tailwind CSS", "REST API"],
+      githubUrl: "https://github.com/efondo-aaronkyle",
       featured: true,
-      year: "2024",
+      year: "2025",
     },
     {
       id: "project-4",
-      title: "EchoDocs",
-      tagline: "Minimalist knowledge base and documentation browser",
+      title: "Notion Task Script (CLI Tool)",
+      tagline: "Offline-first Python CLI utility syncing local tasks to Notion database",
       description:
-        "A fast, distraction-free markdown documentation browser featuring fuzzy search, code snippet copying, and automated table of contents generation.",
+        "A developer command-line tool for managing productivity tasks locally with JSON offline storage and automated cloud synchronization via the Notion API.",
       highlights: [
-        "Client-side fuzzy search indexing with sub-10ms response times",
-        "Accessible keyboard navigation adhering to WCAG 2.1 AA criteria",
+        "Implemented full local offline CRUD operations using structured JSON storage",
+        "Integrated official Notion API to serialize and push pending tasks safely upon reconnection",
+        "Engineered fail-safe fallback mechanisms to protect task data integrity if network sync fails",
       ],
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Lucide React"],
-      githubUrl: "https://github.com/efondo-aaronkyle/echodocs",
-      liveUrl: "https://echodocs-demo.vercel.app",
+      techStack: ["Python", "Notion API", "JSON", "CLI Tool", "Offline Sync"],
+      githubUrl: "https://github.com/efondo-aaronkyle",
+      featured: true,
+      year: "2025",
+    },
+    {
+      id: "project-5",
+      title: "Event Tracker",
+      tagline: "Full-stack event scheduling & equipment management system",
+      description:
+        "An institutional event management web application for scheduling school activities, reserving university venues, and managing equipment availability.",
+      highlights: [
+        "Developed comprehensive scheduling workflows using Python, Flask, SQLite, and Gunicorn",
+        "Constructed responsive administrative interfaces with HTML, CSS, JavaScript, and Bootstrap",
+        "Integrated automated CI/CD deployment pipelines using GitHub Actions",
+      ],
+      techStack: ["Python", "Flask", "SQLite", "JavaScript", "Bootstrap", "GitHub Actions", "Gunicorn"],
+      githubUrl: "https://github.com/efondo-aaronkyle",
       featured: false,
-      year: "2024",
+      year: "2025",
+    },
+    {
+      id: "project-6",
+      title: "VehixRentals",
+      tagline: "Object-oriented vehicle rental desktop application with secure transactions",
+      description:
+        "A structured vehicle rental and booking desktop application built in Java adhering to rigorous Object-Oriented Programming (OOP) design principles.",
+      highlights: [
+        "Implemented role-based access control (RBAC) separating administrative and user functions",
+        "Designed clean desktop UI utilizing SceneBuilder with relational MySQL transaction persistence",
+      ],
+      techStack: ["Java", "MySQL", "SceneBuilder", "Eclipse IDE", "OOP"],
+      githubUrl: "https://github.com/efondo-aaronkyle",
+      featured: false,
+      year: "2025",
     },
   ],
 
   certifications: [
     {
       id: "cert-1",
-      title: "Meta Front-End Developer Professional Certificate",
-      issuer: "Meta (Coursera)",
-      issueDate: "2025",
-      credentialId: "META-FE-982341",
-      credentialUrl: "https://coursera.org/verify/professional-cert/META-DEMO",
-      skills: ["React", "JavaScript (ES6+)", "UI/UX Design", "Accessibility", "Version Control"],
+      title: "DataCamp Scholarship",
+      issuer: "AWSCCPUP Datacamp",
+      issueDate: "December 2025 — Present",
+      credentialUrl: "https://github.com/efondo-aaronkyle",
+      skills: ["DataCamp", "Python", "Data Analysis", "Cloud Foundations"],
     },
     {
       id: "cert-2",
-      title: "AWS Certified Cloud Practitioner",
-      issuer: "Amazon Web Services (AWS)",
-      issueDate: "2025",
-      credentialId: "AWS-CCP-778219",
-      credentialUrl: "https://aws.amazon.com/verification",
-      skills: ["Cloud Concepts", "Security & Compliance", "Core AWS Services", "Billing & Pricing"],
+      title: "TaskCraft: Building Your First To-Do App",
+      issuer: "AWSCCPUP Skill Builder Department",
+      issueDate: "March 2026",
+      credentialUrl: "https://github.com/efondo-aaronkyle",
+      skills: ["Frontend Development", "Component Design", "State Management", "UI/UX"],
     },
     {
       id: "cert-3",
-      title: "Responsive Web Design & JavaScript Algorithms",
-      issuer: "freeCodeCamp",
-      issueDate: "2024",
-      credentialId: "FCC-RWD-551023",
-      credentialUrl: "https://freecodecamp.org/certification/fcc-demo",
-      skills: ["CSS Grid & Flexbox", "Data Structures", "Algorithms", "DOM Manipulation"],
+      title: "Git Ready to Commit: Git & GitHub Mastery Workshop",
+      issuer: "AWSCCPUP Skill Builder Department",
+      issueDate: "December 2025",
+      credentialUrl: "https://github.com/efondo-aaronkyle",
+      skills: ["Git", "GitHub Projects", "CI/CD Workflows", "Version Control"],
+    },
+    {
+      id: "cert-4",
+      title: "Advanced Python Workshop",
+      issuer: "Integrative Programming and Technologies 1",
+      issueDate: "June 2025",
+      credentialUrl: "https://github.com/efondo-aaronkyle",
+      skills: ["Python", "Object-Oriented Programming", "Automation", "Algorithms"],
     },
   ],
 
   experiences: [
     {
       id: "exp-1",
-      role: "Frontend / Full-Stack Developer",
-      company: "Software Solutions & Web Engineering",
-      location: "Remote",
-      period: "2024 — Present",
+      role: "Frontend Developer",
+      company: "Capstone Project",
+      location: "Taguig, Philippines",
+      period: "November 2025 — Present",
       description:
-        "Developing high-craft client web applications, internal tools, and responsive user interfaces with Next.js and TypeScript.",
+        "Developing responsive, accessible user interfaces and translating mockup designs into production web components.",
       achievements: [
-        "Delivered 5+ production-grade web applications focusing on performance and accessible UI",
-        "Streamlined development cycles by building reusable component libraries with Shadcn UI and Tailwind CSS",
-        "Reduced Lighthouse performance penalties by optimizing images, fonts, and client bundles",
+        "Developed responsive and interactive user interfaces using React JS, Tailwind CSS, and DaisyUI",
+        "Translated mockup designs into functional web components, ensuring high usability and accessibility",
+        "Collaborated with backend developers to integrate APIs and optimize data flow",
       ],
-      techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
+      techStack: ["React JS", "Tailwind CSS", "DaisyUI", "JavaScript", "REST APIs"],
+    },
+    {
+      id: "exp-2",
+      role: "Hackathon Participant — EarthPulse",
+      company: "PUP Technology Festival 2025",
+      location: "Taguig, Philippines",
+      period: "October 2025",
+      description:
+        "Participated under team Iskolutions developing an AI-based earthquake response and safety notification system.",
+      achievements: [
+        "Proposed real-time earthquake alerts, preparedness guides, and offline safety resources",
+        "Focused on improving community resilience and disaster awareness through intuitive UX",
+      ],
+      techStack: ["AI Systems", "Disaster Resilience", "System Architecture"],
+    },
+    {
+      id: "exp-3",
+      role: "Backend Developer",
+      company: "Object-Oriented Programming Project",
+      location: "Taguig, Philippines",
+      period: "March 2025 — June 2025",
+      description:
+        "Helped backend development of a car rental management system using Java, MySQL, and Eclipse IDE.",
+      achievements: [
+        "Developed role-based access control (RBAC) separating administrative and customer workflows",
+        "Applied OOP principles to ensure scalable and maintainable desktop architecture",
+      ],
+      techStack: ["Java", "MySQL", "OOP", "Eclipse", "SceneBuilder"],
     },
   ],
 
   contact: {
-    heading: "Let's build something remarkable together.",
+    heading: "Let's connect and build something impactful.",
     subheading:
-      "Whether you have an upcoming project, a full-time engineering opportunity, or just want to connect—my inbox is always open.",
+      "Whether you're looking for a passionate developer for your team, have an upcoming project, or want to discuss technology—my inbox is always open.",
     email: "akyleefondo@gmail.com",
-    locationNote: "Based in the Philippines (GMT+8) • Available for asynchronous and overlapping remote schedules worldwide.",
+    locationNote: "Based in Taguig, Philippines (GMT+8) • Open to onsite, hybrid, and remote worldwide roles.",
     responseTime: "I typically respond within 24 hours.",
   },
 };

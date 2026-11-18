@@ -67,7 +67,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", gap: 12 }}>
-          {["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"].map(
+          {["React JS", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Python"].map(
             (tech) => (
               <div
                 key={tech}
