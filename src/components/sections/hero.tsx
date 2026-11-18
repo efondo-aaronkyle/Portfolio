@@ -134,7 +134,7 @@ export function HeroSection() {
               Core Tech Stack Focus
             </span>
             <div className="flex flex-wrap items-center justify-center gap-2 max-w-lg">
-              {["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"].map(
+              {["React JS", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Python"].map(
                 (tech) => (
                   <span
                     key={tech}
