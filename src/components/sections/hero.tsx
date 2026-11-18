@@ -9,11 +9,7 @@ import { Particles } from "@/components/magicui/particles";
 import { buttonVariants } from "@/components/ui/button";
 import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
-import {
-  ArrowUpRight,
-  Download,
-  Mail,
-} from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 export function HeroSection() {
   const { personalInfo } = portfolioData;
@@ -24,8 +20,8 @@ export function HeroSection() {
 
   return (
     <section
-      id="hero"
-      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 pt-12 pb-24"
+      id="about"
+      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 pt-12 pb-20"
     >
       {/* Background Particles Canvas */}
       <Particles
@@ -36,8 +32,8 @@ export function HeroSection() {
         refresh={mounted}
       />
 
-      <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-8">
-        {/* Availability Badge */}
+      <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-7">
+        {/* Availability Status Badge */}
         <BlurFade delay={0.05}>
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 backdrop-blur-sm">
             <span className="relative flex size-2">
@@ -50,7 +46,7 @@ export function HeroSection() {
 
         {/* Main Title & Role */}
         <BlurFade delay={0.12}>
-          <div className="flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-2.5">
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground max-w-3xl leading-[1.1]">
               Hi, I&apos;m{" "}
               <span className="underline decoration-border/80 decoration-wavy underline-offset-8">
@@ -58,7 +54,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="text-xl sm:text-2xl font-medium text-muted-foreground mt-2 max-w-2xl">
+            <p className="text-xl sm:text-2xl font-medium text-muted-foreground mt-1 max-w-2xl">
               {personalInfo.role}
             </p>
           </div>
@@ -71,9 +67,9 @@ export function HeroSection() {
           </p>
         </BlurFade>
 
-        {/* Call to Actions */}
+        {/* Primary Call to Actions */}
         <BlurFade delay={0.24}>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="#projects"
               className={cn(
@@ -95,19 +91,6 @@ export function HeroSection() {
               <Mail className="size-4" />
               <span>Get in Touch</span>
             </Link>
-
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "ghost", size: "lg" }),
-                "gap-2 font-medium px-4 text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <Download className="size-4" />
-              <span>Resume</span>
-            </a>
           </div>
         </BlurFade>
       </div>

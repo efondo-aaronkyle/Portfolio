@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/navbar";
 import { HeroSection } from "@/components/sections/hero";
-import { AboutSection } from "@/components/sections/about";
 import { SkillsSection } from "@/components/sections/skills";
 import { ProjectsSection } from "@/components/sections/projects";
 import { CertificationsSection } from "@/components/sections/certifications";
@@ -14,22 +13,19 @@ export default function Home() {
       <Navbar />
 
       <main id="main-content" className="flex-1 flex flex-col">
-        {/* Section 00: Hero Presentation */}
+        {/* Section 00: Hero & About Me Presentation */}
         <HeroSection />
 
-        {/* Section 01: About Me Bento */}
-        <AboutSection />
-
-        {/* Section 02: Tech Stacks & Marquee */}
+        {/* Section 01: Tech Stacks & Marquee */}
         <SkillsSection />
 
-        {/* Section 03: Featured Projects Showcase */}
+        {/* Section 02: Featured Projects Showcase */}
         <ProjectsSection />
 
-        {/* Section 04: Certifications & Credentials */}
+        {/* Section 03: Certifications & Credentials */}
         <CertificationsSection />
 
-        {/* Section 05: Contact & Inquiries */}
+        {/* Section 04: Contact & Inquiries */}
         <ContactSection />
       </main>
 

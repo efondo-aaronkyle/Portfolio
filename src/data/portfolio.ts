@@ -95,7 +95,7 @@ export const portfolioData: PortfolioData = {
     role: "Frontend & Full-Stack Developer",
     tagline: "Building accessible web experiences, robust APIs, and clean software architectures.",
     shortBio:
-      "Information Technology scholar at Polytechnic University of the Philippines specializing in React, Next.js, Node.js, and Python. Passionate about Single Sign-On portals, POS systems, and anti-slop UI design.",
+      "Full-Stack Developer crafting clean, accessible web experiences, resilient APIs, and disciplined software architectures. Passionate about building high-performance systems with React, Next.js, and Node.js—from centralized Single Sign-On services to offline-first developer tooling.",
     fullBio: [
       "Hello! I'm Aaron Kyle Efondo, an Information Technology developer based in Taguig, Philippines. I specialize in building responsive, accessible web applications and full-stack solutions with clean architectures.",
       "My primary expertise centers around modern web technologies—specializing in React JS, Next.js, TypeScript, Tailwind CSS, and Shadcn UI. On the backend, I design reliable services and APIs using Node.js, Express, Flask, and Java.",

@@ -54,7 +54,7 @@ Portfolio/
 │   │   └── sitemap.ts             # Static sitemap generator
 │   ├── components/
 │   │   ├── magicui/               # BlurFade, Marquee, Particles, AnimatedThemeToggler
-│   │   ├── sections/              # Page sections (Hero, About, Skills, Projects, Certs, Contact)
+│   │   ├── sections/              # Page sections (Hero/About, Skills, Projects, Certs, Contact)
 │   │   ├── ui/                    # Shadcn UI base primitives (Button, Card, Dialog, Badge, etc.)
 │   │   ├── footer.tsx             # Semantic footer with social links & year
 │   │   ├── icons.tsx              # Custom SVG brand icons (GitHub, LinkedIn, X)
