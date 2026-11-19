@@ -219,7 +219,7 @@ export const portfolioData: PortfolioData = {
       ],
       techStack: ["React JS", "Node.js", "Express.js", "Shadcn UI", "Tailwind CSS", "REST API"],
       githubUrl: "https://github.com/efondo-aaronkyle",
-      featured: true,
+      featured: false,
       year: "2025",
     },
     {
@@ -235,7 +235,7 @@ export const portfolioData: PortfolioData = {
       ],
       techStack: ["Python", "Notion API", "JSON", "CLI Tool", "Offline Sync"],
       githubUrl: "https://github.com/efondo-aaronkyle",
-      featured: true,
+      featured: false,
       year: "2025",
     },
     {

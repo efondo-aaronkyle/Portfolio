@@ -25,6 +25,7 @@ import {
 
 export function ProjectsSection() {
   const { projects } = portfolioData;
+  const featuredProjects = projects.filter((project) => project.featured);
 
   return (
     <section id="projects" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
@@ -45,16 +46,13 @@ export function ProjectsSection() {
 
       {/* Projects Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((project, index) => {
-          const isPrimary = index === 0;
-
-          return (
-            <BlurFade
-              key={project.id}
-              delay={0.1 + index * 0.05}
-              className={cn(isPrimary && "md:col-span-2")}
-            >
-              <div className="group relative rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 sm:p-8 flex flex-col justify-between hover:border-border transition-all shadow-xs hover:shadow-md">
+        {featuredProjects.map((project, index) => (
+          <BlurFade
+            key={project.id}
+            delay={0.1 + index * 0.05}
+            className="h-full"
+          >
+            <div className="h-full group relative rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 sm:p-8 flex flex-col justify-between hover:border-border transition-all shadow-xs hover:shadow-md">
                 {/* Header row */}
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
@@ -251,10 +249,9 @@ export function ProjectsSection() {
                     </DialogContent>
                   </Dialog>
                 </div>
-              </div>
-            </BlurFade>
-          );
-        })}
+            </div>
+          </BlurFade>
+        ))}
       </div>
     </section>
   );
