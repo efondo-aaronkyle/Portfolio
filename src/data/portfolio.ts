@@ -60,6 +60,7 @@ export interface Certification {
   credentialId?: string;
   credentialUrl?: string;
   skills: string[];
+  featured?: boolean;
 }
 
 export interface Experience {
@@ -279,6 +280,7 @@ export const portfolioData: PortfolioData = {
       issueDate: "December 2025 — Present",
       credentialUrl: "https://github.com/efondo-aaronkyle",
       skills: ["DataCamp", "Python", "Data Analysis", "Cloud Foundations"],
+      featured: true,
     },
     {
       id: "cert-2",
@@ -287,6 +289,7 @@ export const portfolioData: PortfolioData = {
       issueDate: "March 2026",
       credentialUrl: "https://github.com/efondo-aaronkyle",
       skills: ["Frontend Development", "Component Design", "State Management", "UI/UX"],
+      featured: true,
     },
     {
       id: "cert-3",
@@ -295,6 +298,7 @@ export const portfolioData: PortfolioData = {
       issueDate: "December 2025",
       credentialUrl: "https://github.com/efondo-aaronkyle",
       skills: ["Git", "GitHub Projects", "CI/CD Workflows", "Version Control"],
+      featured: true,
     },
     {
       id: "cert-4",
@@ -303,6 +307,7 @@ export const portfolioData: PortfolioData = {
       issueDate: "June 2025",
       credentialUrl: "https://github.com/efondo-aaronkyle",
       skills: ["Python", "Object-Oriented Programming", "Automation", "Algorithms"],
+      featured: false,
     },
   ],
 

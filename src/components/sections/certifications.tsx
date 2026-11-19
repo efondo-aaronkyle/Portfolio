@@ -16,6 +16,9 @@ import {
 
 export function CertificationsSection() {
   const { certifications } = portfolioData;
+  const featuredCertifications = certifications
+    .filter((cert) => cert.featured)
+    .slice(0, 3);
 
   return (
     <section id="certifications" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
@@ -36,8 +39,8 @@ export function CertificationsSection() {
 
       {/* Certifications Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {certifications.map((cert, index) => (
-          <BlurFade key={cert.id} delay={0.1 + index * 0.06}>
+        {featuredCertifications.map((cert, index) => (
+          <BlurFade key={cert.id} delay={0.1 + index * 0.06} className="h-full">
             <Card className="h-full border-border/60 bg-card/60 backdrop-blur-sm p-6 flex flex-col justify-between hover:border-border transition-all shadow-xs hover:shadow-md group">
               <div>
                 {/* Top Badge & Issue Date */}
