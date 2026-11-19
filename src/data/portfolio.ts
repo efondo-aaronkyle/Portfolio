@@ -96,7 +96,7 @@ export const portfolioData: PortfolioData = {
     role: "Frontend & Full-Stack Developer",
     tagline: "Building accessible web experiences, robust APIs, and clean software architectures.",
     shortBio:
-      "Full-Stack Developer crafting clean, accessible web experiences, resilient APIs, and disciplined software architectures. Passionate about building high-performance systems with React, Next.js, and Node.js—from centralized Single Sign-On services to offline-first developer tooling.",
+      "I'm a BSIT student at PUP Taguig, turning ideas into practical digital experiences. Passionate about building fast, intuitive websites and helpful software that people actually enjoy using.",
     fullBio: [
       "Hello! I'm Aaron Kyle Efondo, an Information Technology developer based in Taguig, Philippines. I specialize in building responsive, accessible web applications and full-stack solutions with clean architectures.",
       "My primary expertise centers around modern web technologies—specializing in React JS, Next.js, TypeScript, Tailwind CSS, and Shadcn UI. On the backend, I design reliable services and APIs using Node.js, Express, Flask, and Java.",
@@ -121,6 +121,11 @@ export const portfolioData: PortfolioData = {
         name: "GitHub",
         url: "https://github.com/efondo-aaronkyle",
         icon: "github",
+      },
+      {
+        name: "LinkedIn",
+        url: "https://www.linkedin.com/in/aaron-kyle-efondo-7048ba264/",
+        icon: "linkedin",
       },
       {
         name: "Email",

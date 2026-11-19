@@ -98,7 +98,7 @@ export function Navbar() {
             )}
           >
             <FileText className="size-3.5" />
-            <span>Resume</span>
+            <span>CV</span>
           </a>
         </div>
 
@@ -173,7 +173,7 @@ export function Navbar() {
               className={cn(buttonVariants({ size: "sm" }), "gap-1.5 text-xs")}
             >
               <FileText className="size-3.5" />
-              <span>Resume</span>
+              <span>CV</span>
             </a>
           </div>
         </div>
