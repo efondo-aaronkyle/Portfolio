@@ -6,6 +6,7 @@ import { useTheme } from "next-themes";
 import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Particles } from "@/components/magicui/particles";
+import { TypingAnimation } from "@/components/magicui/typing-animation";
 import { buttonVariants } from "@/components/ui/button";
 import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
@@ -47,12 +48,16 @@ export function HeroSection() {
         {/* Main Title & Role */}
         <BlurFade delay={0.12}>
           <div className="flex flex-col items-center gap-2.5">
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground max-w-3xl leading-[1.1]">
-              Hi, I&apos;m{" "}
-              <span className="underline decoration-border/80 decoration-wavy underline-offset-8">
-                {personalInfo.name}
-              </span>
-            </h1>
+            <TypingAnimation
+              as="h1"
+              duration={65}
+              deleteSpeed={40}
+              pauseDelay={5000}
+              loop
+              className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground max-w-3xl leading-[1.1] min-h-[2.2em]"
+            >
+              {`Hi, I'm ${personalInfo.name}`}
+            </TypingAnimation>
 
             <p className="text-xl sm:text-2xl font-medium text-muted-foreground mt-1 max-w-2xl">
               {personalInfo.role}
