@@ -34,17 +34,6 @@ export function HeroSection() {
       />
 
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-7">
-        {/* Availability Status Badge */}
-        <BlurFade delay={0.05}>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 backdrop-blur-sm">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>{personalInfo.availability.label}</span>
-          </div>
-        </BlurFade>
-
         {/* Main Title & Role */}
         <BlurFade delay={0.12}>
           <div className="flex flex-col items-center gap-2.5">
