@@ -17,8 +17,8 @@ export function Navbar() {
 
   const navLinks = [
     { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
+    { label: "Skills", href: "#skills" },
     { label: "Certifications", href: "#certifications" },
     { label: "Contact", href: "#contact" },
   ];

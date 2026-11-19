@@ -16,11 +16,11 @@ export default function Home() {
         {/* Section 00: Hero & About Me Presentation */}
         <HeroSection />
 
-        {/* Section 01: Tech Stacks & Marquee */}
-        <SkillsSection />
-
-        {/* Section 02: Featured Projects Showcase */}
+        {/* Section 01: Featured Projects Showcase */}
         <ProjectsSection />
+
+        {/* Section 02: Tech Stacks & Marquee */}
+        <SkillsSection />
 
         {/* Section 03: Certifications & Credentials */}
         <CertificationsSection />
