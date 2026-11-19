@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { buttonVariants } from "@/components/ui/button";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/icons";
@@ -26,7 +27,8 @@ export function Navbar() {
   const linkedinUrl = personalInfo.socials.find((s) => s.icon === "linkedin")?.url;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/70 backdrop-blur-xl transition-all">
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/70 backdrop-blur-xl transition-all">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Reserved Brand / Logo Space (Future slot) */}
         <div
@@ -177,5 +179,7 @@ export function Navbar() {
         </div>
       )}
     </header>
+      <ScrollProgress className="top-[65px]" />
+    </>
   );
 }
