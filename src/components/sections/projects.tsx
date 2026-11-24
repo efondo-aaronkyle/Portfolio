@@ -124,7 +124,7 @@ export function ProjectsSection() {
     <section id="projects" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
       {/* Section Header */}
       <BlurFade delay={0.05}>
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
           <div className="flex flex-col gap-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
               <span>Featured Work</span>
@@ -133,7 +133,7 @@ export function ProjectsSection() {
               Featured project, and what I built.
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              A quick look at my strongest work. Open the case study for the problem, my contributions and the stack, or browse every project under All Projects.
+              A showcase of my best work. Click any project to view details, or explore All Projects.
             </p>
           </div>
 
