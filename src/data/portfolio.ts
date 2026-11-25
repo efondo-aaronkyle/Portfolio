@@ -158,8 +158,10 @@ export const portfolioData: PortfolioData = {
     { name: "Tailwind CSS", category: "frontend", level: "Advanced", popular: true },
     { name: "Shadcn UI", category: "frontend", level: "Advanced", popular: true },
     { name: "DaisyUI", category: "frontend", level: "Proficient", popular: true },
-    { name: "Bootstrap", category: "frontend", level: "Proficient" },
+    { name: "Bootstrap", category: "frontend", level: "Proficient", popular: true },
     { name: "Magic UI", category: "frontend", level: "Proficient", popular: true },
+    { name: "reUI", category: "frontend", level: "Proficient", popular: true },
+    { name: "React Bits", category: "frontend", level: "Proficient", popular: true },
     { name: "Motion (Framer Motion)", category: "frontend", level: "Proficient" },
 
     // Backend
@@ -215,6 +217,7 @@ export const portfolioData: PortfolioData = {
         "AWS",
         "Vite",
         "Shadcn UI",
+        "reUI",
       ],
       githubUrl: "https://github.com/Iskolutions-Capstone-Dev-Team/Identity-Provider",
       featured: true,
@@ -250,6 +253,8 @@ export const portfolioData: PortfolioData = {
         "AWS",
         "Vite",
         "Shadcn UI",
+        "reUI",
+        "React Bits",
       ],
       githubUrl: "https://github.com/Iskolutions-Capstone-Dev-Team/One-Portal",
       featured: true,

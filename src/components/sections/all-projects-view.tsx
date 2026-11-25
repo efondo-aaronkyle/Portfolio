@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { portfolioData, type Project } from "@/data/portfolio";
 import { getTechIcon } from "@/components/sections/projects";
 import { ProjectsHero } from "@/components/sections/projects-hero";
@@ -26,11 +27,59 @@ type CategoryFilter = "all" | "featured" | "web" | "tools";
 
 export function AllProjectsView() {
   const { projects } = portfolioData;
+  const searchParams = useSearchParams();
+  const projectIdParam = searchParams.get("id") || searchParams.get("project");
+  const techParam = searchParams.get("tech");
+
   const [selectedCategory, setSelectedCategory] =
     React.useState<CategoryFilter>("all");
-  const [searchQuery, setSearchQuery] = React.useState("");
-  const [selectedModalProject, setSelectedModalProject] =
+  const [searchQuery, setSearchQuery] = React.useState(
+    () => searchParams.get("tech") || ""
+  );
+  const [closedModalId, setClosedModalId] = React.useState<string | null>(null);
+  const [activeModalProject, setActiveModalProject] =
     React.useState<Project | null>(null);
+
+  // If a project is specified in the URL and hasn't been dismissed, display its dialog
+  const urlProject = React.useMemo(() => {
+    if (!projectIdParam || closedModalId === projectIdParam) return null;
+    return (
+      projects.find(
+        (p) =>
+          p.id.toLowerCase() === projectIdParam.toLowerCase() ||
+          p.title.toLowerCase() === projectIdParam.toLowerCase()
+      ) || null
+    );
+  }, [projectIdParam, closedModalId, projects]);
+
+  const selectedModalProject = activeModalProject ?? urlProject;
+
+  // Handle tech query param deep linking (scroll down to archive)
+  React.useEffect(() => {
+    if (techParam) {
+      const timer = setTimeout(() => {
+        setSearchQuery(techParam);
+        const archiveEl = document.getElementById("archive");
+        if (archiveEl) {
+          archiveEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [techParam]);
+
+  // Handle direct project link & scroll smoothly to targeted card
+  React.useEffect(() => {
+    if (projectIdParam) {
+      const timer = setTimeout(() => {
+        const cardEl = document.getElementById(projectIdParam);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [projectIdParam]);
 
   // Categorize helper
   const isWebProject = (p: Project) => {
@@ -228,7 +277,10 @@ export function AllProjectsView() {
           ) : (
             filteredProjects.map((proj, index) => (
               <BlurFade key={proj.id} delay={0.1 + index * 0.04}>
-                <div className="h-full rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 sm:p-7 hover:border-border transition-all shadow-xs hover:shadow-md flex flex-col justify-between gap-6 group">
+                <div
+                  id={proj.id}
+                  className="scroll-mt-24 h-full rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 sm:p-7 hover:border-border transition-all shadow-xs hover:shadow-md flex flex-col justify-between gap-6 group"
+                >
                   <div className="flex flex-col gap-4">
                     {/* Top Meta Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -343,7 +395,7 @@ export function AllProjectsView() {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => setSelectedModalProject(proj)}
+                        onClick={() => setActiveModalProject(proj)}
                         className="group/btn gap-1 text-xs font-medium cursor-pointer transition-all hover:bg-accent hover:text-accent-foreground"
                       >
                         <span>View detail</span>
@@ -430,7 +482,12 @@ export function AllProjectsView() {
           project={selectedModalProject}
           open={!!selectedModalProject}
           onOpenChange={(open) => {
-            if (!open) setSelectedModalProject(null);
+            if (!open) {
+              setActiveModalProject(null);
+              if (urlProject) {
+                setClosedModalId(urlProject.id);
+              }
+            }
           }}
         />
       )}

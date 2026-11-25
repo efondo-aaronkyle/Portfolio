@@ -19,6 +19,9 @@ import {
 
 export function getTechIcon(tech: string) {
   const normalized = tech.toLowerCase();
+  if (normalized.includes("reactbits") || normalized.includes("react bits")) {
+    return <Icons.reactbits className="size-4 shrink-0" />;
+  }
   if (normalized.includes("react")) {
     return <Icons.react className="size-4 shrink-0" />;
   }
@@ -113,6 +116,36 @@ export function getTechIcon(tech: string) {
   if (normalized.includes("java") && !normalized.includes("javascript")) {
     return <Icons.java className="size-4 shrink-0" />;
   }
+  if (normalized.includes("html")) {
+    return <Icons.html5 className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("css")) {
+    return <Icons.css3 className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("vscode") || normalized.includes("vs code")) {
+    return <Icons.vscode className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("postman")) {
+    return <Icons.postman className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("daisyui") || normalized.includes("daisy")) {
+    return <Icons.daisyui className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("git")) {
+    return <Icons.git className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("api") || normalized.includes("rest")) {
+    return <Icons.api className="size-4 shrink-0 text-primary" />;
+  }
+  if (normalized.includes("xampp")) {
+    return <Icons.xampp className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("magic ui") || normalized.includes("magicui")) {
+    return <Icons.magicui className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("reui")) {
+    return <Icons.reui className="size-4 shrink-0" />;
+  }
   return <Code2 className="size-4 shrink-0 text-muted-foreground" />;
 }
 
@@ -164,8 +197,8 @@ export function ProjectsSection() {
                             project.status.toLowerCase().includes("complete")
                               ? "bg-emerald-500"
                               : project.status.toLowerCase().includes("develop")
-                              ? "bg-blue-500"
-                              : "bg-muted-foreground"
+                                ? "bg-blue-500"
+                                : "bg-muted-foreground"
                           )}
                         />
                         {project.status}
@@ -197,8 +230,8 @@ export function ProjectsSection() {
                       project.id === "project-1"
                         ? "idp.iskolutions.edu.ph"
                         : project.id === "project-2"
-                        ? "oneportal.iskolutions.edu.ph"
-                        : `${project.title.toLowerCase().replace(/\s+/g, "")}.dev`
+                          ? "oneportal.iskolutions.edu.ph"
+                          : `${project.title.toLowerCase().replace(/\s+/g, "")}.dev`
                     }
                     imageSrc={project.image}
                     className="w-full"
