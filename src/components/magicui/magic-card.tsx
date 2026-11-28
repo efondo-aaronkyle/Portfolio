@@ -9,20 +9,22 @@ export interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
   gradientSize?: number;
   gradientColor?: string;
+  gradientBorderColor?: string;
 }
 
 export function MagicCard({
   children,
   className,
-  gradientSize = 220,
-  gradientColor = "color-mix(in srgb, var(--foreground) 8%, transparent)",
+  gradientSize = 250,
+  gradientColor = "color-mix(in srgb, var(--foreground) 10%, transparent)",
+  gradientBorderColor = "color-mix(in srgb, var(--foreground) 35%, transparent)",
   ...props
 }: MagicCardProps) {
   const mouseX = useMotionValue(-gradientSize);
   const mouseY = useMotionValue(-gradientSize);
 
-  // Hook called unconditionally at top level in compliance with React Rules of Hooks
-  const background = useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientColor}, transparent 100%)`;
+  const background = useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientColor}, transparent 80%)`;
+  const borderBackground = useMotionTemplate`radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientBorderColor}, transparent 75%)`;
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -43,18 +45,36 @@ export function MagicCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "group relative flex size-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card/50 p-4 transition-all duration-300 hover:border-border hover:shadow-lg",
+        "group relative flex size-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card/50 p-5 transition-all duration-300 hover:border-border/80 hover:shadow-xl hover:shadow-foreground/5",
         className
       )}
       {...props}
     >
+      {/* Spotlight Surface Glow */}
+      <motion.div
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background }}
+      />
+
+      {/* Border Follower Glow (1px masked boundary) */}
+      <motion.div
+        className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: borderBackground,
+          mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          maskComposite: "exclude",
+          WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          WebkitMaskComposite: "xor",
+          padding: "1px",
+        }}
+      />
+
+      {/* Card Content */}
       <div className="relative z-10 flex size-full flex-col justify-between">
         {children}
       </div>
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background }}
-      />
     </div>
   );
 }
+
+export default MagicCard;
