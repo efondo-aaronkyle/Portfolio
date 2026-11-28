@@ -138,7 +138,7 @@ export function getTechDescription(techName: string): string {
     }
   );
   if (found) return found[1];
-  return "A tool I use in my engineering workflow to build reliable, user-friendly software applications.";
+  return "I use this tool in my engineering workflow to build reliable, user-friendly software applications.";
 }
 
 // Helper to determine exact project usage for each technology without false substring positives

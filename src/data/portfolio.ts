@@ -28,7 +28,7 @@ export interface PersonalInfo {
   socials: SocialLink[];
 }
 
-export type TechCategory = "languages" | "frontend" | "backend" | "database" | "tools";
+export type TechCategory = "languages" | "frameworks" | "database" | "tools";
 
 export interface TechItem {
   name: string;
@@ -148,43 +148,45 @@ export const portfolioData: PortfolioData = {
     { name: "HTML5 / CSS3", category: "languages", level: "Advanced", popular: true },
     { name: "Python", category: "languages", level: "Advanced", popular: true },
     { name: "Java", category: "languages", level: "Proficient", popular: true },
+    { name: "Go (Golang)", category: "languages", level: "Proficient", popular: true },
     { name: "PHP", category: "languages", level: "Proficient" },
-    { name: "MySQL / SQL", category: "languages", level: "Proficient", popular: true },
     { name: "C / C++", category: "languages", level: "Familiar" },
 
-    // Frontend
-    { name: "React JS", category: "frontend", level: "Advanced", popular: true },
-    { name: "Next.js (App Router)", category: "frontend", level: "Advanced", popular: true },
-    { name: "Tailwind CSS", category: "frontend", level: "Advanced", popular: true },
-    { name: "Shadcn UI", category: "frontend", level: "Advanced", popular: true },
-    { name: "DaisyUI", category: "frontend", level: "Proficient", popular: true },
-    { name: "Bootstrap", category: "frontend", level: "Proficient", popular: true },
-    { name: "Magic UI", category: "frontend", level: "Proficient", popular: true },
-    { name: "reUI", category: "frontend", level: "Proficient", popular: true },
-    { name: "React Bits", category: "frontend", level: "Proficient", popular: true },
-    { name: "Motion (Framer Motion)", category: "frontend", level: "Proficient" },
-
-    // Backend
-    { name: "Node.js", category: "backend", level: "Proficient", popular: true },
-    { name: "Express.js", category: "backend", level: "Proficient", popular: true },
-    { name: "Flask (Python)", category: "backend", level: "Proficient" },
-    { name: "RESTful APIs", category: "backend", level: "Advanced", popular: true },
+    // Frameworks & Libraries
+    { name: "React JS", category: "frameworks", level: "Advanced", popular: true },
+    { name: "Next.js (App Router)", category: "frameworks", level: "Advanced", popular: true },
+    { name: "Node.js", category: "frameworks", level: "Proficient", popular: true },
+    { name: "Express.js", category: "frameworks", level: "Proficient", popular: true },
+    { name: "Tailwind CSS", category: "frameworks", level: "Advanced", popular: true },
+    { name: "Shadcn UI", category: "frameworks", level: "Advanced", popular: true },
+    { name: "Flask (Python)", category: "frameworks", level: "Proficient" },
+    { name: "Three.js", category: "frameworks", level: "Proficient", popular: true },
+    { name: "RESTful APIs", category: "frameworks", level: "Advanced", popular: true },
+    { name: "DaisyUI", category: "frameworks", level: "Proficient", popular: true },
+    { name: "Bootstrap", category: "frameworks", level: "Proficient", popular: true },
+    { name: "Magic UI", category: "frameworks", level: "Proficient", popular: true },
+    { name: "reUI", category: "frameworks", level: "Proficient", popular: true },
+    { name: "React Bits", category: "frameworks", level: "Proficient", popular: true },
+    { name: "Motion (Framer Motion)", category: "frameworks", level: "Proficient" },
 
     // Database
     { name: "MySQL", category: "database", level: "Proficient", popular: true },
     { name: "SQLite", category: "database", level: "Proficient" },
-    { name: "MySQL Workbench", category: "database", level: "Proficient" },
+    { name: "Redis", category: "database", level: "Proficient", popular: true },
 
-    // Tools & DevOps
+    // Tools & Platforms
+    { name: "Docker", category: "tools", level: "Familiar" },
+    { name: "AWS", category: "tools", level: "Proficient", popular: true },
     { name: "Git & GitHub", category: "tools", level: "Advanced", popular: true },
     { name: "GitHub Projects", category: "tools", level: "Advanced", popular: true },
     { name: "GitHub Actions (CI/CD)", category: "tools", level: "Proficient", popular: true },
-    { name: "Docker", category: "tools", level: "Familiar" },
     { name: "Postman", category: "tools", level: "Proficient", popular: true },
     { name: "VS Code", category: "tools", level: "Advanced", popular: true },
     { name: "Notion", category: "tools", level: "Advanced", popular: true },
+    { name: "MySQL Workbench", category: "tools", level: "Proficient" },
     { name: "Eclipse IDE / SceneBuilder", category: "tools", level: "Proficient" },
     { name: "XAMPP", category: "tools", level: "Proficient" },
+    { name: "Render", category: "tools", level: "Proficient" },
   ],
 
   projects: [
@@ -209,6 +211,7 @@ export const portfolioData: PortfolioData = {
       techStack: [
         "React",
         "Tailwind CSS",
+        "Node.js",
         "Go (Golang)",
         "MySQL",
         "WebAuthn",
@@ -246,6 +249,7 @@ export const portfolioData: PortfolioData = {
         "React",
         "Three.js",
         "Tailwind CSS",
+        "Node.js",
         "Go (Golang)",
         "MySQL",
         "Redis",
