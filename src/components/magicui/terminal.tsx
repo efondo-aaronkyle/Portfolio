@@ -13,7 +13,7 @@ export function Terminal({ children, className, ...props }: TerminalProps) {
   return (
     <div
       className={cn(
-        "w-full rounded-lg border border-border/50 bg-zinc-950/85 dark:bg-black/90 p-2 sm:p-2.5 font-mono text-xs shadow-inner backdrop-blur-xs select-none",
+        "w-full rounded-lg border border-border/50 bg-zinc-100/90 dark:bg-black/90 p-2 sm:p-2.5 font-mono text-xs shadow-inner backdrop-blur-xs select-none",
         className
       )}
       {...props}

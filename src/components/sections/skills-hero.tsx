@@ -7,20 +7,12 @@ import { useMounted } from "@/hooks/use-mounted";
 import CardSwap, { Card, type CardSwapHandle } from "@/components/reactbits/card-swap";
 import { getTechIcon } from "@/components/sections/projects";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { MagicCard } from "@/components/magicui/magic-card";
 import { Terminal } from "@/components/magicui/terminal";
 import { TypingAnimation } from "@/components/magicui/typing-animation";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Cloud,
-  Cpu,
-  Database,
-  Layers,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 interface TechSpec {
   name: string;
@@ -119,37 +111,6 @@ const STACK_LAYERS: StackLayer[] = [
       command: "gh workflow run ci.yml --branch main",
       output: "Automated CI pipeline passing • All tests green",
     },
-  },
-];
-
-const ENGINEERING_PILLARS = [
-  {
-    title: "Build",
-    category: "Websites & Web Apps",
-    description:
-      "Fast, mobile-friendly websites and apps designed to look great and run smoothly on any device.",
-    icon: Layers,
-  },
-  {
-    title: "Integrate",
-    category: "Fast Connections & Logins",
-    description:
-      "Connecting services smoothly behind the scenes with instant communication and secure biometric logins.",
-    icon: Cpu,
-  },
-  {
-    title: "Persist",
-    category: "Safe Data Storage",
-    description:
-      "Keeping your data safe, organized, and instantly searchable with zero risk of information loss.",
-    icon: Database,
-  },
-  {
-    title: "Ship",
-    category: "24/7 Cloud Hosting",
-    description:
-      "Publishing apps to the cloud with automated checks so they stay fast, secure, and online around the clock.",
-    icon: Cloud,
   },
 ];
 
@@ -350,7 +311,7 @@ export function SkillsHero() {
                             key={spec.name}
                             className="p-2 sm:p-2.5 rounded-xl border border-border/50 bg-background/70 flex items-center gap-2.5 shadow-2xs hover:border-primary/40 transition-colors"
                           >
-                            <div className="size-7 rounded-lg bg-muted/60 border border-border/40 flex items-center justify-center shrink-0 text-foreground">
+                            <div className="size-6 flex items-center justify-center shrink-0 text-foreground [&_svg]:size-[19px]">
                               {getTechIcon(spec.name)}
                             </div>
                             <div className="flex-1 min-w-0">
@@ -368,7 +329,7 @@ export function SkillsHero() {
 
                     {/* Card Terminal Drawer: Magic UI Live Animated Output Bar */}
                     <div className="mt-2.5 pt-2 border-t border-border/40">
-                      <Terminal className="p-2 sm:px-2.5 sm:py-2 bg-black/60 dark:bg-black/85 border-border/50">
+                      <Terminal className="p-2 sm:px-2.5 sm:py-2 bg-zinc-100/90 dark:bg-black/85 border border-border/60 shadow-2xs">
                         <div className="flex flex-col gap-1 text-[10.5px]">
                           <div className="flex items-center gap-1.5 text-muted-foreground min-w-0">
                             <span className="text-primary font-bold select-none text-xs leading-none shrink-0">&gt;</span>
@@ -389,18 +350,18 @@ export function SkillsHero() {
                           </div>
 
                           <div className="flex items-center gap-1.5 min-w-0">
-                            <span className="text-emerald-500 font-bold shrink-0 text-xs">✓</span>
+                            <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0 text-xs">✓</span>
                             {activeLayerIndex === layerIdx ? (
                               <TypingAnimation
                                 duration={15}
                                 delay={350}
                                 showCursor={false}
-                                className="text-[10px] text-emerald-400/90 dark:text-emerald-300/90 truncate font-mono"
+                                className="text-[10px] text-emerald-700 dark:text-emerald-300 font-medium truncate font-mono"
                               >
                                 {layer.terminal.output}
                               </TypingAnimation>
                             ) : (
-                              <span className="text-[10px] text-emerald-400/90 dark:text-emerald-300/90 truncate font-mono">
+                              <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-medium truncate font-mono">
                                 {layer.terminal.output}
                               </span>
                             )}
@@ -451,44 +412,6 @@ export function SkillsHero() {
             </div>
           </div>
         </div>
-
-        {/* Bottom 4-Pillar Engineering Capability Bar */}
-        <BlurFade delay={0.2} className="relative z-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {ENGINEERING_PILLARS.map((pillar) => {
-              const IconComponent = pillar.icon;
-
-              return (
-                <MagicCard
-                  key={pillar.title}
-                  className="rounded-xl border border-border/60 bg-card/50 p-4 transition-all duration-300 hover:border-border hover:bg-card/80 hover:shadow-lg"
-                >
-                  <div className="flex flex-col gap-3">
-                    {/* Icon */}
-                    <div className="size-8 rounded-lg border border-border/70 bg-muted/50 text-foreground flex items-center justify-center transition-all duration-200 group-hover:border-foreground/40 group-hover:bg-muted">
-                      <IconComponent className="size-4" />
-                    </div>
-
-                    {/* Title & Category */}
-                    <div>
-                      <h4 className="text-sm font-bold text-foreground tracking-tight">
-                        {pillar.title}
-                      </h4>
-                      <p className="text-[10.5px] font-mono text-muted-foreground mt-0.5">
-                        {pillar.category}
-                      </p>
-                    </div>
-
-                    {/* Description: Plain English & User-Friendly */}
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </MagicCard>
-              );
-            })}
-          </div>
-        </BlurFade>
       </div>
     </section>
   );
