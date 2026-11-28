@@ -210,7 +210,11 @@ export function ContactSection() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <form
+                suppressHydrationWarning
+                onSubmit={handleSubmit(onSubmit)}
+                className="space-y-4"
+              >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name field */}
                   <div className="space-y-1.5">
@@ -219,6 +223,7 @@ export function ContactSection() {
                     </Label>
                     <Input
                       id="name"
+                      autoComplete="name"
                       placeholder="Jane Doe"
                       {...register("name")}
                       aria-invalid={!!errors.name}
@@ -238,6 +243,7 @@ export function ContactSection() {
                     <Input
                       id="email"
                       type="email"
+                      autoComplete="email"
                       placeholder="jane@example.com"
                       {...register("email")}
                       aria-invalid={!!errors.email}
@@ -257,6 +263,7 @@ export function ContactSection() {
                   </Label>
                   <Input
                     id="subject"
+                    autoComplete="off"
                     placeholder="Project Inquiry / Job Opportunity"
                     {...register("subject")}
                     aria-invalid={!!errors.subject}

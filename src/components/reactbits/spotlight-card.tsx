@@ -42,6 +42,7 @@ export function SpotlightCard({
     >
       {/* Dynamic Cursor Spotlight Surface */}
       <div
+        suppressHydrationWarning
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background: `radial-gradient(280px circle at var(--mouse-x, -280px) var(--mouse-y, -280px), ${spotlightColor}, transparent 80%)`,
@@ -50,6 +51,7 @@ export function SpotlightCard({
 
       {/* Dynamic 1px Border Follower Glow */}
       <div
+        suppressHydrationWarning
         className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background: `radial-gradient(280px circle at var(--mouse-x, -280px) var(--mouse-y, -280px), ${borderColor}, transparent 75%)`,
