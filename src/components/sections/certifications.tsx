@@ -3,6 +3,7 @@
 import * as React from "react";
 import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -24,16 +25,25 @@ export function CertificationsSection() {
     <section id="certifications" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
       {/* Section Header */}
       <BlurFade delay={0.05}>
-        <div className="flex flex-col gap-2 mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-            <span>Certifications & Credentials</span>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
+              <span>Certifications</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              Verified skills and continuous learning.
+            </h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Certificates and workshops that back up my hands-on development skills.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            Verified expertise and continuous learning.
-          </h2>
-          <p className="text-base text-muted-foreground max-w-2xl">
-            Industry-recognized credentials validating core competencies in frontend architecture, cloud systems, and software fundamentals.
-          </p>
+
+          <div className="shrink-0 self-start md:self-center">
+            <InteractiveHoverButton
+              text="All Certifications"
+              href="/certifications"
+            />
+          </div>
         </div>
       </BlurFade>
 

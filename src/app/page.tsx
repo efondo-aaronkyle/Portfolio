@@ -22,7 +22,7 @@ export default function Home() {
         {/* Section 02: Tech Stacks & Marquee */}
         <SkillsSection />
 
-        {/* Section 03: Certifications & Credentials */}
+        {/* Section 03: Certifications */}
         <CertificationsSection />
 
         {/* Section 04: Contact & Inquiries */}
