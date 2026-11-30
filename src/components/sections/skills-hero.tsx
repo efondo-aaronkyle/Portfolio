@@ -328,7 +328,7 @@ export function SkillsHero() {
                     </div>
 
                     {/* Card Terminal Drawer: Magic UI Live Animated Output Bar */}
-                    <div className="mt-2.5 pt-2 border-t border-border/40">
+                    <div className="mt-2">
                       <Terminal className="p-2 sm:px-2.5 sm:py-2 bg-zinc-100/90 dark:bg-black/85 border border-border/60 shadow-2xs">
                         <div className="flex flex-col gap-1 text-[10.5px]">
                           <div className="flex items-center gap-1.5 text-muted-foreground min-w-0">

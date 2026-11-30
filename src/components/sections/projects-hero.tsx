@@ -183,7 +183,7 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                 ref={cardSwapRef}
                 theme={currentTheme}
                 width={500}
-                height={380}
+                height={350}
                 cardDistance={46}
                 verticalDistance={36}
                 depth={68}
@@ -204,10 +204,10 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                 {projects.map((proj) => (
                   <Card
                     key={proj.id}
-                    className="p-3.5 sm:p-4 flex flex-col justify-between h-full border border-border/70 select-none"
+                    className="p-3.5 sm:p-4 flex flex-col gap-2 h-full border border-border/70 select-none"
                   >
                     {/* Card Window Header */}
-                    <div className="flex items-center justify-between border-b border-border/50 pb-2 mb-2">
+                    <div className="flex items-center justify-between border-b border-border/50 pb-2 mb-1.5">
                       <div className="flex items-center gap-2 min-w-0">
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span className="size-2.5 rounded-full bg-red-500/80 inline-block" />
@@ -229,7 +229,7 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                     </div>
 
                     {/* Card Visual Content */}
-                    <div className="flex-1 flex flex-col justify-center my-auto min-h-0">
+                    <div className="w-full">
                       {proj.image ? (
                         // Real Screenshot Preview for all systems
                         <div className="relative w-full h-[195px] sm:h-[210px] rounded-lg overflow-hidden border border-border/60 bg-muted/40">
@@ -386,7 +386,7 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                     </div>
 
                     {/* Card Footer: Complete Tech Stack Badges */}
-                    <div className="pt-2 mt-1 border-t border-border/40 flex flex-wrap items-center gap-1 overflow-hidden max-h-[64px]">
+                    <div className="flex flex-wrap items-center gap-1">
                       {proj.techStack.map((tech) => (
                         <Badge
                           key={tech}
