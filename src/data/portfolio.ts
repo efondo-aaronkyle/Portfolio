@@ -1,7 +1,8 @@
 export interface SocialLink {
   name: string;
   url: string;
-  icon: "github" | "linkedin" | "mail" | "twitter" | "file-text";
+  icon: "github" | "linkedin" | "mail" | "twitter" | "file-text" | "instagram" | "facebook";
+  handle?: string;
 }
 
 export interface PersonalInfo {
@@ -89,6 +90,7 @@ export interface PortfolioData {
   contact: {
     heading: string;
     subheading: string;
+    eyebrow?: string;
     email: string;
     locationNote: string;
     responseTime: string;
@@ -127,11 +129,25 @@ export const portfolioData: PortfolioData = {
         name: "GitHub",
         url: "https://github.com/efondo-aaronkyle",
         icon: "github",
+        handle: "@efondo-aaronkyle",
       },
       {
         name: "LinkedIn",
         url: "https://www.linkedin.com/in/aaron-kyle-efondo-7048ba264/",
         icon: "linkedin",
+        handle: "Aaron Kyle Efondo",
+      },
+      {
+        name: "Instagram",
+        url: "https://www.instagram.com/kyleeefondo/",
+        icon: "instagram",
+        handle: "@kyleeefondo",
+      },
+      {
+        name: "Facebook",
+        url: "https://www.facebook.com/Ronkyleee7/",
+        icon: "facebook",
+        handle: "@Ronkyleee7",
       },
       {
         name: "Email",
@@ -478,11 +494,12 @@ export const portfolioData: PortfolioData = {
   ],
 
   contact: {
-    heading: "Let's connect and build something impactful.",
+    eyebrow: "Get in touch",
+    heading: "Say hello.",
     subheading:
-      "Whether you're looking for a passionate developer for your team, have an upcoming project, or want to discuss technology—my inbox is always open.",
+      "Have an idea, an opportunity, a recommendation, or just want to say hi? I'd love to hear from you! Drop me a message or reach out directly — I'm always happy to connect.",
     email: "akyleefondo@gmail.com",
     locationNote: "Based in Taguig, Philippines • Open to onsite, hybrid, and remote roles.",
-    responseTime: "I typically respond within 24 hours.",
+    responseTime: "Usually replies within a day",
   },
 };
