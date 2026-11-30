@@ -1,195 +1,248 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { portfolioData } from "@/data/portfolio";
+import { useSearchParams } from "next/navigation";
+import { CertificationsHero } from "@/components/sections/certifications-hero";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  ALL_CERTIFICATIONS,
+  type CertificationItem,
+  type CertificationOrg,
+} from "@/data/certifications-data";
 import { cn } from "@/lib/utils";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUp,
-  Award,
-  Calendar,
+  ArrowUpRight,
   ExternalLink,
   Search,
-  ShieldCheck,
   X,
 } from "lucide-react";
 
+type OrgFilter = "all" | CertificationOrg;
+
+const ORG_TABS = [
+  { id: "all", label: "All" },
+  { id: "cisco", label: "Cisco" },
+  { id: "datacamp", label: "DataCamp" },
+  { id: "hackerrank", label: "HackerRank" },
+  { id: "codecred", label: "CodeCred" },
+] as const;
+
 export function AllCertificationsView() {
-  const { certifications } = portfolioData;
+  const searchParams = useSearchParams();
+  const orgParam = searchParams.get("org") as OrgFilter | null;
+
+  const [selectedOrg, setSelectedOrg] = React.useState<OrgFilter>(() => {
+    if (orgParam && ["cisco", "datacamp", "hackerrank", "codecred"].includes(orgParam)) {
+      return orgParam;
+    }
+    return "all";
+  });
+
   const [searchQuery, setSearchQuery] = React.useState("");
 
+  // Sync state if URL search param changes
+  React.useEffect(() => {
+    if (orgParam && ["cisco", "datacamp", "hackerrank", "codecred"].includes(orgParam)) {
+      setSelectedOrg(orgParam);
+    }
+  }, [orgParam]);
+
+  // Compute counts per organization
+  const counts = React.useMemo(() => {
+    const c: Record<string, number> = {
+      all: ALL_CERTIFICATIONS.length,
+      datacamp: 0,
+      hackerrank: 0,
+      cisco: 0,
+      codecred: 0,
+    };
+    ALL_CERTIFICATIONS.forEach((cert) => {
+      if (c[cert.organization] !== undefined) {
+        c[cert.organization]++;
+      }
+    });
+    return c;
+  }, []);
+
+  // Filter certifications by tab and search
   const filteredCertifications = React.useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    if (!q) return certifications;
-    return certifications.filter((cert) => {
+    return ALL_CERTIFICATIONS.filter((cert) => {
+      const matchOrg = selectedOrg === "all" || cert.organization === selectedOrg;
+      if (!matchOrg) return false;
+
+      if (!q) return true;
       const matchTitle = cert.title.toLowerCase().includes(q);
       const matchIssuer = cert.issuer.toLowerCase().includes(q);
       const matchSkills = cert.skills.some((s) => s.toLowerCase().includes(q));
       return matchTitle || matchIssuer || matchSkills;
     });
-  }, [certifications, searchQuery]);
+  }, [selectedOrg, searchQuery]);
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Header Section */}
-      <section className="pt-24 pb-12 px-4 sm:px-6 max-w-5xl mx-auto w-full">
-        <BlurFade delay={0.05}>
-          <div className="mb-6">
-            <Link
-              href="/#certifications"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors group"
-            >
-              <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
-              <span>Back to home</span>
-            </Link>
-          </div>
+      {/* Editorial 3D Hero Section */}
+      <CertificationsHero
+        onSelectOrg={(orgId) => setSelectedOrg(orgId as OrgFilter)}
+      />
 
-          <div className="flex flex-col gap-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-              <span>Credentials Archive</span>
+      {/* Complete Directory Section */}
+      <section
+        id="directory"
+        className="py-12 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto w-full flex-1 flex flex-col scroll-mt-20"
+      >
+        <BlurFade delay={0.05}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
+                <span>Credentials Directory</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                All Verified Certifications & Courses
+              </h2>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
-              All Certifications & Workshops
-            </h1>
-            <p className="text-base text-muted-foreground leading-relaxed">
-              A comprehensive directory of verified certifications, specialized bootcamps, and technical workshops validating software engineering, cloud, and programming capabilities.
-            </p>
           </div>
         </BlurFade>
 
-        {/* Search & Filter Bar */}
+        {/* Filter Controls Bar (Matching Projects & Skills layout) */}
         <BlurFade delay={0.1}>
-          <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-6 border-b border-border/40">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-              <Input
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            {/* Organization Filter Chips */}
+            <div className="flex flex-wrap items-center gap-2">
+              {ORG_TABS.map((tab) => {
+                const isSelected = selectedOrg === tab.id;
+                const count = counts[tab.id] || 0;
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setSelectedOrg(tab.id as OrgFilter)}
+                    className={cn(
+                      "px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      isSelected
+                        ? "bg-primary text-primary-foreground border-primary shadow-xs font-semibold"
+                        : "bg-background border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    )}
+                  >
+                    {tab.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Real-time Search Box */}
+            <div className="relative w-full md:w-80">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+              <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search certifications, issuers, or competencies..."
-                className="pl-9 pr-9 h-10 text-xs sm:text-sm font-sans bg-background/50 border-border/60 focus-visible:border-primary/60"
+                placeholder="Search certificates, technologies, or keywords..."
+                className="w-full h-9 pl-9 pr-8 text-xs bg-background rounded-lg border border-border/70 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                   aria-label="Clear search query"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
               )}
             </div>
-
-            <div className="text-xs font-mono text-muted-foreground shrink-0">
-              Showing {filteredCertifications.length} of {certifications.length} credential{certifications.length !== 1 ? "s" : ""}
-            </div>
           </div>
         </BlurFade>
 
-        {/* Certifications Grid */}
+        {/* Certifications Grid (Image 2 style, elevated) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
           {filteredCertifications.length > 0 ? (
-            filteredCertifications.map((cert, index) => (
-              <BlurFade key={cert.id} delay={0.12 + index * 0.05} className="h-full">
-                <Card className="h-full border-border/60 bg-card/60 backdrop-blur-sm p-6 flex flex-col justify-between hover:border-border transition-all shadow-xs hover:shadow-md group">
-                  <div>
-                    {/* Top Status & Date */}
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <Badge
-                        variant="secondary"
-                        className="gap-1.5 py-0.5 px-2 font-mono text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                      >
-                        <ShieldCheck className="size-3.5" />
-                        <span>Verified</span>
-                      </Badge>
-
-                      <div className="flex items-center gap-1 text-xs font-mono text-muted-foreground">
-                        <Calendar className="size-3" />
-                        <span>{cert.issueDate}</span>
+            filteredCertifications.map((cert, index) => {
+              return (
+                <BlurFade key={cert.id} delay={0.08 + Math.min(index * 0.03, 0.4)} className="h-full">
+                  <Card className="h-full border-border/60 bg-card/60 backdrop-blur-sm p-4 flex flex-col justify-between hover:border-border transition-all shadow-xs hover:shadow-md group">
+                    <div>
+                      {/* Certificate Visual Image Preview */}
+                      <div className="relative aspect-[16/11] w-full rounded-lg overflow-hidden border border-border/50 bg-black/40 mb-3 shadow-xs flex items-center justify-center">
+                        <Image
+                          src={cert.imagePreview}
+                          alt={`${cert.title} Certificate`}
+                          fill
+                          className="object-contain p-1.5"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        />
                       </div>
-                    </div>
 
-                    {/* Title & Issuer */}
-                    <h2 className="text-lg font-bold text-foreground tracking-tight group-hover:text-primary transition-colors leading-snug mb-1">
-                      {cert.title}
-                    </h2>
-                    <p className="text-xs font-medium text-muted-foreground mb-3 flex items-center gap-1.5">
-                      <Award className="size-3.5 text-primary" />
-                      <span>{cert.issuer}</span>
-                    </p>
+                      {/* Certificate Title */}
+                      <h2 className="text-base font-bold text-foreground tracking-tight group-hover:text-primary transition-colors leading-snug mb-1 line-clamp-2">
+                        {cert.title}
+                      </h2>
+                      <p className="text-xs font-medium text-muted-foreground mb-3">
+                        {cert.issuer}
+                      </p>
 
-                    {/* Credential ID if present */}
-                    {cert.credentialId && (
-                      <div className="mb-4">
-                        <span className="text-[11px] font-mono text-muted-foreground bg-muted/50 px-2 py-0.5 rounded border border-border/40 inline-block">
-                          ID: {cert.credentialId}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Competencies */}
-                    <div className="space-y-2 mb-6">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
-                        Validated Competencies
-                      </span>
+                      {/* Validated Skills */}
                       <div className="flex flex-wrap gap-1.5">
                         {cert.skills.map((skill) => (
                           <span
                             key={skill}
-                            className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-muted/60 text-muted-foreground border border-border/40"
+                            className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-muted/60 text-muted-foreground border border-border/40"
                           >
                             {skill}
                           </span>
                         ))}
                       </div>
                     </div>
-                  </div>
 
-                  {/* Verification Action */}
-                  {cert.credentialUrl && (
-                    <div className="pt-4 border-t border-border/40">
+                    {/* Bottom Action: View Official PDF Certificate */}
+                    {cert.pdfUrl && (
                       <a
-                        href={cert.credentialUrl}
+                        href={cert.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
                           buttonVariants({ variant: "outline", size: "sm" }),
-                          "w-full justify-center gap-2 text-xs font-medium group/btn"
+                          "w-full justify-center gap-1.5 text-xs font-medium hover:bg-primary/10 hover:border-primary/50 hover:text-primary transition-all cursor-pointer"
                         )}
                       >
-                        <span>Verify Credential</span>
-                        <ExternalLink className="size-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                        <span>View Certificate (PDF)</span>
+                        <ExternalLink className="size-3" />
                       </a>
-                    </div>
-                  )}
-                </Card>
-              </BlurFade>
-            ))
+                    )}
+                  </Card>
+                </BlurFade>
+              );
+            })
           ) : (
-            <div className="col-span-full py-16 text-center text-muted-foreground space-y-2">
-              <p className="text-sm font-medium">No certifications match &quot;{searchQuery}&quot;</p>
-              <button
+            <div className="col-span-full py-16 text-center text-muted-foreground space-y-3">
+              <p className="text-sm font-medium">
+                No certifications found matching &quot;{searchQuery}&quot; in {selectedOrg}
+              </p>
+              <Button
                 type="button"
-                onClick={() => setSearchQuery("")}
-                className="text-xs font-mono text-primary underline underline-offset-4 cursor-pointer"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedOrg("all");
+                }}
+                className="text-xs font-mono cursor-pointer"
               >
-                Clear filter
-              </button>
+                Reset filters
+              </Button>
             </div>
           )}
         </div>
 
         {/* Bottom Navigation */}
         <BlurFade delay={0.25}>
-          <div className="mt-16 pt-6 border-t border-border/40 flex items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
+          <div className="pt-6 flex items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -200,22 +253,14 @@ export function AllCertificationsView() {
               <ArrowUp className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
             </button>
 
-            <div className="flex items-center gap-4">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors group"
-              >
-                <span>Projects Archive</span>
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/skills"
-                className="inline-flex items-center gap-1.5 text-primary hover:underline underline-offset-4 transition-colors group"
-              >
-                <span>Skills Directory</span>
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
+            {/* Right: Get in touch */}
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-1.5 text-primary hover:underline underline-offset-4 transition-colors group cursor-pointer"
+            >
+              <span>Get in touch</span>
+              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
         </BlurFade>
       </section>
