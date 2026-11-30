@@ -16,7 +16,6 @@ import { BlurFade } from "@/components/magicui/blur-fade";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
-  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Layers,
@@ -353,7 +352,7 @@ export function AllSkillsView() {
 
         {/* Bottom Navigation Row */}
         <BlurFade delay={0.25}>
-          <div className="mt-8 sm:mt-10 pt-4 flex items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
+          <div className="pt-6 flex items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
             {/* Back to top */}
             <button
               type="button"
@@ -365,13 +364,13 @@ export function AllSkillsView() {
               <ArrowUp className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
             </button>
 
-            {/* Explore Projects Archive */}
+            {/* Right: Get in touch */}
             <Link
-              href="/projects"
-              className="inline-flex items-center gap-1.5 text-primary hover:underline underline-offset-4 transition-colors group"
+              href="/#contact"
+              className="inline-flex items-center gap-1.5 text-primary hover:underline underline-offset-4 transition-colors group cursor-pointer"
             >
-              <span>Explore Projects Archive</span>
-              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              <span>Get in touch</span>
+              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </BlurFade>

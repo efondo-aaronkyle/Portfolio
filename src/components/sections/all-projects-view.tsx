@@ -445,7 +445,7 @@ export function AllProjectsView() {
 
         {/* Bottom Navigation Row */}
         <BlurFade delay={0.2}>
-          <div className="mt-14 pt-2 flex items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
+          <div className="pt-6 flex items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
             {/* Left: Back to top */}
             <button
               type="button"
