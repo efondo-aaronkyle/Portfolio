@@ -6,11 +6,11 @@ import { AllCertificationsView } from "@/components/sections/all-certifications-
 export const metadata: Metadata = {
   title: "Certifications",
   description:
-    "A complete archive of professional certifications, technical workshops, and verified credentials earned by Aaron Kyle Efondo.",
+    "A complete archive of professional certifications and verified credentials earned by Aaron Kyle Efondo.",
   openGraph: {
     title: "Certifications | Aaron Kyle Efondo",
     description:
-      "A complete archive of professional certifications, technical workshops, and verified credentials earned by Aaron Kyle Efondo.",
+      "A complete archive of professional certifications and verified credentials earned by Aaron Kyle Efondo.",
     url: "https://aaronkyle.dev/certifications",
   },
 };
