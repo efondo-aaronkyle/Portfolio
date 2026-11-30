@@ -4,43 +4,88 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { useTheme } from "next-themes";
 import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { Card } from "@/components/ui/card";
+import { Particles } from "@/components/magicui/particles";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { Icons } from "@/components/icons";
+import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 import {
+  ArrowRight,
+  ArrowUpRight,
   Check,
   CheckCircle2,
-  Clock,
   Copy,
   Download,
-  Globe2,
-  Send,
+  Mail,
 } from "lucide-react";
 
+const INTENT_TOPICS = [
+  "Just saying hi",
+  "Project or collaboration",
+  "Career opportunity",
+  "Recommendation or feedback",
+  "Something else",
+] as const;
+
 const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
-  subject: z.string().min(3, "Subject must be at least 3 characters."),
-  message: z.string().min(10, "Message must be at least 10 characters."),
+  name: z.string().trim().min(2, "Name must be at least 2 characters."),
+  email: z.string().trim().email("Please enter a valid email address."),
+  phone: z.string().trim().optional(),
+  topic: z.string().optional(),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Message must be at least 10 characters.")
+    .max(1000, "Message must not exceed 1000 characters."),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
+function getPhilippinesTime(): string {
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date());
+  } catch {
+    return "";
+  }
+}
+
 export function ContactSection() {
   const { personalInfo, contact } = portfolioData;
+  const { resolvedTheme } = useTheme();
+  const mounted = useMounted();
+
   const [copied, setCopied] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const [selectedTopic, setSelectedTopic] = React.useState<string>("Just saying hi");
+  const [phTime, setPhTime] = React.useState<string>("");
+
+  React.useEffect(() => {
+    setPhTime(getPhilippinesTime());
+    const interval = setInterval(() => {
+      setPhTime(getPhilippinesTime());
+    }, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     reset,
     formState: { errors },
   } = useForm<ContactFormValues>({
@@ -48,275 +93,436 @@ export function ContactSection() {
     defaultValues: {
       name: "",
       email: "",
-      subject: "",
+      phone: "",
+      topic: "Just saying hi",
       message: "",
     },
   });
 
+  const messageValue = watch("message") || "";
+  const charCount = messageValue.length;
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopied(true);
+    toast.success("Copied to clipboard");
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleSelectTopic = (topic: string) => {
+    if (selectedTopic === topic) {
+      setSelectedTopic("");
+      setValue("topic", "");
+    } else {
+      setSelectedTopic(topic);
+      setValue("topic", topic);
+    }
   };
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
-    // Simulate submission delay
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    console.log("Form submitted successfully:", data);
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    reset();
-    setTimeout(() => setIsSubmitted(false), 6000);
+    try {
+      // Simulate API submission
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      console.log("Contact submission received:", data);
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      toast.success("Message sent successfully!", {
+        description: `Thank you for reaching out! ${personalInfo.preferredName} will review your message and reply soon.`,
+      });
+      reset({
+        name: "",
+        email: "",
+        phone: "",
+        topic: selectedTopic,
+        message: "",
+      });
+      setTimeout(() => setIsSubmitted(false), 6000);
+    } catch {
+      setIsSubmitting(false);
+      toast.error("Failed to send message", {
+        description: `Please try again or email directly at ${personalInfo.email}`,
+      });
+    }
   };
 
-  const githubUrl = personalInfo.socials.find((s) => s.icon === "github")?.url;
-  const linkedinUrl = personalInfo.socials.find((s) => s.icon === "linkedin")?.url;
+  const socialChannels = [
+    {
+      name: "GitHub",
+      url: personalInfo.socials.find((s) => s.icon === "github")?.url || "https://github.com/efondo-aaronkyle",
+      handle: "@efondo-aaronkyle",
+      icon: Icons.gitHub,
+    },
+    {
+      name: "LinkedIn",
+      url: personalInfo.socials.find((s) => s.icon === "linkedin")?.url || "https://www.linkedin.com/in/aaron-kyle-efondo-7048ba264/",
+      handle: "Aaron Kyle Efondo",
+      icon: Icons.linkedIn,
+    },
+    {
+      name: "Instagram",
+      url: personalInfo.socials.find((s) => s.icon === "instagram")?.url || "https://www.instagram.com/kyleeefondo/",
+      handle: "@kyleeefondo",
+      icon: Icons.instagram,
+    },
+    {
+      name: "Facebook",
+      url: personalInfo.socials.find((s) => s.icon === "facebook")?.url || "https://www.facebook.com/Ronkyleee7/",
+      handle: "@Ronkyleee7",
+      icon: Icons.facebook,
+    },
+  ];
+
+  const particleColor = mounted && resolvedTheme === "dark" ? "#ffffff" : "#18181b";
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
+    <section id="contact" className="relative py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full overflow-hidden">
+      {/* Ambient background particles */}
+      <Particles
+        className="absolute inset-0 -z-10 pointer-events-none opacity-25"
+        quantity={35}
+        ease={80}
+        color={particleColor}
+        refresh={mounted}
+      />
+
       {/* Section Header */}
       <BlurFade delay={0.05}>
-        <div className="flex flex-col gap-2 mb-12">
+        <div className="flex flex-col gap-2 mb-8">
+          {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-            <span>Contact</span>
+            <span>{contact.eyebrow || "Get in touch"}</span>
           </div>
+
+          {/* Headline */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             {contact.heading}
           </h2>
-          <p className="text-base text-muted-foreground max-w-2xl">
-            {contact.subheading}
-          </p>
         </div>
       </BlurFade>
 
-      {/* Two Column Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-        {/* Left Column: Direct Contact Info (2 cols on desktop) */}
-        <BlurFade delay={0.1} className="md:col-span-2 flex flex-col gap-5">
-          {/* Email Quick Action Card */}
-          <Card className="border-border/60 bg-card/60 backdrop-blur-sm p-5 hover:border-border transition-all">
-            <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground block mb-2">
-              Direct Contact
-            </span>
-            <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-muted/40 border border-border/40">
-              <span className="text-xs sm:text-sm font-mono font-medium text-foreground truncate select-all">
-                {personalInfo.email}
-              </span>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleCopyEmail}
-                className="size-8 shrink-0 rounded-md hover:bg-muted"
-                aria-label="Copy email address"
-              >
-                {copied ? (
-                  <Check className="size-3.5 text-emerald-500" />
-                ) : (
-                  <Copy className="size-3.5 text-muted-foreground" />
-                )}
-              </Button>
-            </div>
-            {copied && (
-              <span className="text-[11px] text-emerald-500 font-mono mt-1.5 inline-block">
-                Copied to clipboard!
-              </span>
-            )}
-          </Card>
-
-          {/* Availability & Response Time */}
-          <Card className="border-border/60 bg-card/60 backdrop-blur-sm p-5 space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500 shrink-0">
-                <Clock className="size-4" />
-              </div>
-              <div>
-                <span className="text-xs font-medium text-muted-foreground">Response Time</span>
-                <p className="text-sm font-semibold text-foreground mt-0.5">
-                  {contact.responseTime}
+      {/* Main Two-Column Layout (Open, Clean, Full-Width) */}
+      <BlurFade delay={0.1}>
+        <div className="relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start relative z-10">
+            {/* Left Column: Direct Channels & Profiles (6 cols on desktop) */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-8">
+              <div className="flex flex-col gap-6">
+                {/* Intro Copy */}
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {contact.subheading}
                 </p>
-              </div>
-            </div>
 
-            <div className="flex items-start gap-3 pt-3 border-t border-border/40">
-              <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
-                <Globe2 className="size-4" />
-              </div>
-              <div>
-                <span className="text-xs font-medium text-muted-foreground">Location & Remote</span>
-                <p className="text-xs text-foreground mt-0.5 leading-relaxed">
-                  {contact.locationNote}
-                </p>
-              </div>
-            </div>
-          </Card>
-
-          {/* Social Profiles & Resume */}
-          <div className="flex items-center gap-2">
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "flex-1 gap-2 text-xs font-medium"
-                )}
-              >
-                <Icons.gitHub className="size-3.5" />
-                <span>GitHub</span>
-              </a>
-            )}
-            {linkedinUrl && (
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "flex-1 gap-2 text-xs font-medium"
-                )}
-              >
-                <Icons.linkedIn className="size-3.5" />
-                <span>LinkedIn</span>
-              </a>
-            )}
-            <a
-              href={personalInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "gap-1.5 text-xs font-medium"
-              )}
-            >
-              <Download className="size-3.5" />
-              <span>CV</span>
-            </a>
-          </div>
-        </BlurFade>
-
-        {/* Right Column: Validated Contact Form (3 cols on desktop) */}
-        <BlurFade delay={0.16} className="md:col-span-3">
-          <Card className="border-border/60 bg-card/60 backdrop-blur-sm p-6 sm:p-8">
-            {isSubmitted ? (
-              <div className="py-12 flex flex-col items-center justify-center text-center gap-3 animate-in fade-in zoom-in-95">
-                <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-                  <CheckCircle2 className="size-6" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground">Message Sent Successfully!</h3>
-                <p className="text-sm text-muted-foreground max-w-sm">
-                  Thank you for reaching out, {personalInfo.preferredName} will review your message and respond shortly.
-                </p>
-              </div>
-            ) : (
-              <form
-                suppressHydrationWarning
-                onSubmit={handleSubmit(onSubmit)}
-                className="space-y-4"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Name field */}
-                  <div className="space-y-1.5">
-                    <Label htmlFor="name" className="text-xs">
-                      Your Name <span className="text-destructive">*</span>
-                    </Label>
-                    <Input
-                      id="name"
-                      autoComplete="name"
-                      placeholder="Jane Doe"
-                      {...register("name")}
-                      aria-invalid={!!errors.name}
-                    />
-                    {errors.name && (
-                      <span className="text-[11px] text-destructive">
-                        {errors.name.message}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Email field */}
-                  <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-xs">
-                      Your Email <span className="text-destructive">*</span>
-                    </Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder="jane@example.com"
-                      {...register("email")}
-                      aria-invalid={!!errors.email}
-                    />
-                    {errors.email && (
-                      <span className="text-[11px] text-destructive">
-                        {errors.email.message}
-                      </span>
-                    )}
+                {/* Direct Email */}
+                <div className="flex flex-col gap-2.5">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+                    Write to me directly
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="group/mail inline-flex items-center gap-1.5 text-base sm:text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors border-b border-foreground/30 hover:border-primary pb-0.5"
+                    >
+                      <Mail className="size-4 text-primary shrink-0" />
+                      <span>{personalInfo.email}</span>
+                      <ArrowUpRight className="size-4 text-muted-foreground group-hover/mail:text-primary transition-transform group-hover/mail:translate-x-0.5 group-hover/mail:-translate-y-0.5 shrink-0" />
+                    </a>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleCopyEmail}
+                      className="h-7 px-3 rounded-full text-xs font-mono gap-1.5 hover:bg-muted/80 cursor-pointer shrink-0 border-border/60"
+                      aria-label="Copy email address"
+                    >
+                      {copied ? (
+                        <Check className="size-3 text-foreground" />
+                      ) : (
+                        <Copy className="size-3 text-muted-foreground" />
+                      )}
+                      <span>Copy</span>
+                    </Button>
                   </div>
                 </div>
 
-                {/* Subject field */}
-                <div className="space-y-1.5">
-                  <Label htmlFor="subject" className="text-xs">
-                    Subject <span className="text-destructive">*</span>
-                  </Label>
-                  <Input
-                    id="subject"
-                    autoComplete="off"
-                    placeholder="Project Inquiry / Job Opportunity"
-                    {...register("subject")}
-                    aria-invalid={!!errors.subject}
-                  />
-                  {errors.subject && (
-                    <span className="text-[11px] text-destructive">
-                      {errors.subject.message}
-                    </span>
-                  )}
+                {/* Social Profiles 2x2 Grid */}
+                <div className="flex flex-col gap-3">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+                    Social profiles
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                    {socialChannels.map((item) => {
+                      const IconComponent = item.icon;
+                      return (
+                        <a
+                          key={item.name}
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between gap-3 py-1 transition-colors"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <IconComponent className="size-5 text-foreground/80 group-hover:text-foreground transition-colors shrink-0" />
+                            <div className="flex flex-col min-w-0">
+                              <span className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                                {item.name}
+                              </span>
+                              <span className="text-[11px] font-mono text-muted-foreground truncate">
+                                {item.handle}
+                              </span>
+                            </div>
+                          </div>
+                          <ArrowUpRight className="size-3.5 text-muted-foreground/60 group-hover:text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Message field */}
-                <div className="space-y-1.5">
-                  <Label htmlFor="message" className="text-xs">
-                    Message <span className="text-destructive">*</span>
-                  </Label>
-                  <Textarea
-                    id="message"
-                    rows={4}
-                    placeholder="Tell me about your project, timeline, or open role..."
-                    {...register("message")}
-                    aria-invalid={!!errors.message}
-                  />
-                  {errors.message && (
-                    <span className="text-[11px] text-destructive">
-                      {errors.message.message}
+                {/* Resume Download Hyperlink */}
+                <div className="pt-1">
+                  <a
+                    href={personalInfo.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/resume inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors cursor-pointer w-fit"
+                  >
+                    <Download className="size-4 text-foreground/80 group-hover/resume:text-primary transition-transform group-hover/resume:-translate-y-0.5 shrink-0" />
+                    <span className="underline underline-offset-4 decoration-foreground/30 group-hover/resume:decoration-primary">
+                      Download Resume
                     </span>
-                  )}
+                    <Badge
+                      variant="secondary"
+                      className="text-[10px] font-mono uppercase px-1.5 py-0 rounded text-muted-foreground group-hover/resume:text-foreground transition-colors shrink-0"
+                    >
+                      PDF
+                    </Badge>
+                  </a>
                 </div>
+              </div>
+            </div>
 
-                {/* Submit button */}
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full gap-2 font-medium cursor-pointer"
+            {/* Right Column: Interactive Contact Form (6 cols on desktop) */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+              {isSubmitted ? (
+                <div className="py-16 flex flex-col items-center justify-center text-center gap-4 animate-in fade-in zoom-in-95">
+                  <div className="size-14 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20">
+                    <CheckCircle2 className="size-7" />
+                  </div>
+                  <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                    Message Sent Successfully!
+                  </h3>
+                  <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+                    Thank you for reaching out, {personalInfo.preferredName} will review your message and reply back shortly.
+                  </p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsSubmitted(false)}
+                    className="mt-2 rounded-full font-mono text-xs cursor-pointer"
+                  >
+                    Send another message
+                  </Button>
+                </div>
+              ) : (
+                <form
+                  suppressHydrationWarning
+                  onSubmit={handleSubmit(onSubmit)}
+                  className="flex flex-col gap-5"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <span className="size-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="size-4" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </Button>
-              </form>
-            )}
-          </Card>
-        </BlurFade>
-      </div>
+                  {/* Intent Topic Selection Chips */}
+                  <div className="space-y-2.5">
+                    <span className="text-xs font-medium text-foreground block">
+                      What&apos;s on your mind?{" "}
+                      <span className="text-muted-foreground text-[11px] font-normal">(optional)</span>
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {INTENT_TOPICS.map((topic) => {
+                        const isSelected = selectedTopic === topic;
+                        return (
+                          <button
+                            key={topic}
+                            type="button"
+                            onClick={() => handleSelectTopic(topic)}
+                            className={cn(
+                              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border",
+                              isSelected
+                                ? "bg-foreground text-background border-foreground shadow-xs font-semibold"
+                                : "bg-background/40 text-muted-foreground border-border/50 hover:border-border hover:text-foreground hover:bg-muted/40"
+                            )}
+                          >
+                            {isSelected && (
+                              <span className="size-1.5 rounded-full bg-background shrink-0" />
+                            )}
+                            <span>{topic}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Form Inputs: Name & Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* Name */}
+                    <div className="space-y-1.5">
+                      <Label
+                        htmlFor="name"
+                        className="text-xs font-medium text-foreground flex items-center gap-1"
+                      >
+                        <span>Name</span>
+                        <span className="text-destructive">*</span>
+                      </Label>
+                      <Input
+                        id="name"
+                        autoComplete="name"
+                        placeholder="Jane Doe"
+                        {...register("name")}
+                        aria-invalid={!!errors.name}
+                        className="h-10 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                      />
+                      {errors.name && (
+                        <span className="text-[11px] text-destructive">
+                          {errors.name.message}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Email */}
+                    <div className="space-y-1.5">
+                      <Label
+                        htmlFor="email"
+                        className="text-xs font-medium text-foreground flex items-center gap-1"
+                      >
+                        <span>Email</span>
+                        <span className="text-destructive">*</span>
+                      </Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="jane@example.com"
+                        {...register("email")}
+                        aria-invalid={!!errors.email}
+                        className="h-10 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                      />
+                      {errors.email && (
+                        <span className="text-[11px] text-destructive">
+                          {errors.email.message}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Phone (optional) */}
+                  <div className="space-y-1.5">
+                    <Label
+                      htmlFor="phone"
+                      className="text-xs font-medium text-foreground flex items-center gap-1.5"
+                    >
+                      <span>Phone</span>
+                      <span className="text-muted-foreground text-[11px] font-normal">(optional)</span>
+                    </Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      placeholder="+63 912 345 6789"
+                      {...register("phone")}
+                      className="h-10 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                    />
+                  </div>
+
+                  {/* Message with Live Character Counter */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <Label
+                        htmlFor="message"
+                        className="text-xs font-medium text-foreground flex items-center gap-1"
+                      >
+                        <span>Message</span>
+                        <span className="text-destructive">*</span>
+                      </Label>
+                      <span
+                        className={cn(
+                          "text-[11px] font-mono transition-colors",
+                          charCount > 900
+                            ? "text-amber-500 font-semibold"
+                            : "text-muted-foreground/70"
+                        )}
+                      >
+                        {charCount}/1000
+                      </span>
+                    </div>
+                    <Textarea
+                      id="message"
+                      rows={4}
+                      maxLength={1000}
+                      placeholder="Tell me about your project, idea, or role..."
+                      {...register("message")}
+                      aria-invalid={!!errors.message}
+                      className="resize-none min-h-28 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                    />
+                    {errors.message && (
+                      <span className="text-[11px] text-destructive">
+                        {errors.message.message}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Action Row: Send Button & Privacy Reassurance */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="group relative h-11 px-7 rounded-full font-semibold text-sm cursor-pointer shadow-md hover:shadow-lg transition-all"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span className="size-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
+                          <span>Sending Message...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Send Message</span>
+                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                        </>
+                      )}
+                    </Button>
+
+                    <p className="text-xs text-muted-foreground font-sans">
+                      Your details are only used to reply to you.
+                    </p>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+
+          {/* Horizontally Aligned Bottom Row: Local Time & Availability SLA */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-8 text-xs font-mono text-muted-foreground">
+            {/* Left: Local Time */}
+            <div className="flex items-center gap-2">
+              <span className="uppercase tracking-wider text-[10px] font-semibold text-muted-foreground/80">
+                Local time
+              </span>
+              <span className="font-semibold text-foreground">
+                {phTime || "10:00 PM"}
+              </span>
+              <span className="text-muted-foreground/70 text-[11px]">in the Philippines</span>
+            </div>
+
+            {/* Right: Availability SLA */}
+            <div className="flex items-center gap-2">
+              <span className="relative flex size-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
+              </span>
+              <span className="text-[11px]">{contact.responseTime}</span>
+            </div>
+          </div>
+        </div>
+      </BlurFade>
     </section>
   );
 }
