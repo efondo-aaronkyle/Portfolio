@@ -257,7 +257,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full"
+      className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full"
     >
         {/* Section Header */}
         <BlurFade delay={0.05}>

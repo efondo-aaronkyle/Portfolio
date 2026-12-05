@@ -32,8 +32,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/70 backdrop-blur-xl transition-all">
-      <div className="px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <div
           id="navbar-brand-slot"
@@ -141,7 +140,6 @@ export function Navbar() {
           >
             {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </Button>
-        </div>
         </div>
       </div>
 

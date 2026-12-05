@@ -44,7 +44,7 @@ export function HeroSection() {
   return (
     <section
       id="about"
-      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 pt-12 pb-16 sm:pb-20"
+      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center overflow-hidden pt-12 pb-16 sm:pb-20"
     >
       {/* Background Particles Canvas */}
       <Particles
@@ -55,7 +55,7 @@ export function HeroSection() {
         refresh={mounted}
       />
 
-      <div className="w-full max-w-5xl mx-auto flex flex-col gap-3 sm:gap-4">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-3 sm:gap-4">
         {/* Top Hero Grid: Copy & Portrait */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Intro Copy & CTAs */}

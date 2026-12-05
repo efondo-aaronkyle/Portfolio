@@ -192,7 +192,7 @@ export function ContactSection() {
   const particleColor = mounted && resolvedTheme === "dark" ? "#a0a0a8" : "#737373";
 
   return (
-    <section id="contact" className="relative py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full overflow-hidden">
+    <section id="contact" className="relative py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full overflow-hidden">
       {/* Ambient background particles */}
       <Particles
         className="absolute inset-0 -z-10 pointer-events-none opacity-25"

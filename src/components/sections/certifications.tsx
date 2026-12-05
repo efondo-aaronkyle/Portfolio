@@ -16,7 +16,7 @@ const FEATURED_ORGS = ORGANIZATIONS_SUMMARY.filter((org) => org.id !== "codecred
 
 export function CertificationsSection() {
   return (
-    <section id="certifications" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
+    <section id="certifications" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full">
       {/* Section Header */}
       <BlurFade delay={0.05}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
