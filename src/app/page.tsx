@@ -4,7 +4,6 @@ import { SkillsSection } from "@/components/sections/skills";
 import { ProjectsSection } from "@/components/sections/projects";
 import { CertificationsSection } from "@/components/sections/certifications";
 import { ContactSection } from "@/components/sections/contact";
-import { Footer } from "@/components/footer";
 
 export default function Home() {
   return (
@@ -28,9 +27,6 @@ export default function Home() {
         {/* Section 04: Contact & Inquiries */}
         <ContactSection />
       </main>
-
-      {/* Global Footer */}
-      <Footer />
     </div>
   );
 }
