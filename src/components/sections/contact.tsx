@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useTheme } from "next-themes";
+import { motion, AnimatePresence } from "motion/react";
 import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Particles } from "@/components/magicui/particles";
@@ -69,7 +70,7 @@ export function ContactSection() {
 
   const [copied, setCopied] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const [isSent, setIsSent] = React.useState(false);
   const [selectedTopic, setSelectedTopic] = React.useState<string>("Just saying hi");
   const [phTime, setPhTime] = React.useState<string>("");
 
@@ -122,14 +123,27 @@ export function ContactSection() {
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
     try {
-      // Simulate API submission
-      await new Promise((resolve) => setTimeout(resolve, 900));
-      console.log("Contact submission received:", data);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(result?.error || "Failed to send message. Please try again.");
+      }
+
       setIsSubmitting(false);
-      setIsSubmitted(true);
+      setIsSent(true);
+
       toast.success("Message sent successfully!", {
         description: `Thank you for reaching out! ${personalInfo.preferredName} will review your message and reply soon.`,
       });
+
       reset({
         name: "",
         email: "",
@@ -137,11 +151,14 @@ export function ContactSection() {
         topic: selectedTopic,
         message: "",
       });
-      setTimeout(() => setIsSubmitted(false), 6000);
-    } catch {
+
+      setTimeout(() => setIsSent(false), 4000);
+    } catch (err) {
       setIsSubmitting(false);
+      const errorMessage =
+        err instanceof Error ? err.message : `Please try again or email directly at ${personalInfo.email}`;
       toast.error("Failed to send message", {
-        description: `Please try again or email directly at ${personalInfo.email}`,
+        description: errorMessage,
       });
     }
   };
@@ -279,7 +296,7 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                {/* Resume Download Hyperlink */}
+                {/* CV Download Hyperlink */}
                 <div className="pt-1">
                   <a
                     href={personalInfo.resumeUrl}
@@ -287,13 +304,13 @@ export function ContactSection() {
                     rel="noopener noreferrer"
                     className="group/resume inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors cursor-pointer w-fit"
                   >
-                    <Download className="size-4 text-foreground/80 group-hover/resume:text-primary transition-transform group-hover/resume:-translate-y-0.5 shrink-0" />
+                    <Download className="size-4 text-foreground/80 group-hover/resume:text-foreground transition-colors shrink-0" />
                     <span className="underline underline-offset-4 decoration-foreground/30 group-hover/resume:decoration-primary">
-                      Download Resume
+                      Download CV
                     </span>
                     <Badge
                       variant="secondary"
-                      className="text-[10px] font-mono uppercase px-1.5 py-0 rounded text-muted-foreground group-hover/resume:text-foreground transition-colors shrink-0"
+                      className="text-[10px] font-mono uppercase px-1.5 py-0 rounded text-muted-foreground group-hover/resume:text-foreground transition-all group-hover/resume:-translate-y-0.5 shrink-0"
                     >
                       PDF
                     </Badge>
@@ -304,33 +321,11 @@ export function ContactSection() {
 
             {/* Right Column: Interactive Contact Form (6 cols on desktop) */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-              {isSubmitted ? (
-                <div className="py-16 flex flex-col items-center justify-center text-center gap-4 animate-in fade-in zoom-in-95">
-                  <div className="size-14 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20">
-                    <CheckCircle2 className="size-7" />
-                  </div>
-                  <h3 className="text-2xl font-bold tracking-tight text-foreground">
-                    Message Sent Successfully!
-                  </h3>
-                  <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
-                    Thank you for reaching out, {personalInfo.preferredName} will review your message and reply back shortly.
-                  </p>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsSubmitted(false)}
-                    className="mt-2 rounded-full font-mono text-xs cursor-pointer"
-                  >
-                    Send another message
-                  </Button>
-                </div>
-              ) : (
-                <form
-                  suppressHydrationWarning
-                  onSubmit={handleSubmit(onSubmit)}
-                  className="flex flex-col gap-5"
-                >
+              <form
+                suppressHydrationWarning
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-3.5"
+              >
                   {/* Intent Topic Selection Chips */}
                   <div className="space-y-2.5">
                     <span className="text-xs font-medium text-foreground block">
@@ -363,7 +358,7 @@ export function ContactSection() {
                   </div>
 
                   {/* Form Inputs: Name & Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {/* Name */}
                     <div className="space-y-1.5">
                       <Label
@@ -379,7 +374,7 @@ export function ContactSection() {
                         placeholder="Jane Doe"
                         {...register("name")}
                         aria-invalid={!!errors.name}
-                        className="h-10 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                        className="h-10 rounded-lg bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
                       />
                       {errors.name && (
                         <span className="text-[11px] text-destructive">
@@ -404,7 +399,7 @@ export function ContactSection() {
                         placeholder="jane@example.com"
                         {...register("email")}
                         aria-invalid={!!errors.email}
-                        className="h-10 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                        className="h-10 rounded-lg bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
                       />
                       {errors.email && (
                         <span className="text-[11px] text-destructive">
@@ -429,7 +424,7 @@ export function ContactSection() {
                       autoComplete="tel"
                       placeholder="+63 912 345 6789"
                       {...register("phone")}
-                      className="h-10 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                      className="h-10 rounded-lg bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
                     />
                   </div>
 
@@ -461,7 +456,7 @@ export function ContactSection() {
                       placeholder="Tell me about your project, idea, or role..."
                       {...register("message")}
                       aria-invalid={!!errors.message}
-                      className="resize-none min-h-28 rounded-xl bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
+                      className="resize-none min-h-28 rounded-lg bg-background/40 border-border/60 hover:border-border focus-visible:border-foreground transition-colors"
                     />
                     {errors.message && (
                       <span className="text-[11px] text-destructive">
@@ -470,32 +465,60 @@ export function ContactSection() {
                     )}
                   </div>
 
-                  {/* Action Row: Send Button & Privacy Reassurance */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  {/* Action Row: Send Button */}
+                  <div className="flex justify-end">
                     <Button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="group relative h-11 px-7 rounded-full font-semibold text-sm cursor-pointer shadow-md hover:shadow-lg transition-all"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <span className="size-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
-                          <span>Sending Message...</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Send Message</span>
-                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                        </>
+                      disabled={isSubmitting || isSent}
+                      className={cn(
+                        "group relative h-9 px-4 rounded-lg font-semibold text-xs cursor-pointer shadow-sm transition-all duration-300 overflow-hidden min-w-[138px]",
+                        isSent
+                          ? "bg-emerald-600 hover:bg-emerald-600 text-white border-emerald-500 shadow-emerald-500/25 ring-2 ring-emerald-500/20"
+                          : "hover:shadow-md"
                       )}
+                    >
+                      <AnimatePresence mode="wait" initial={false}>
+                        {isSubmitting ? (
+                          <motion.span
+                            key="submitting"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.15 }}
+                            className="flex items-center gap-1.5"
+                          >
+                            <span className="size-3.5 animate-spin rounded-full border-2 border-background border-t-transparent" />
+                            <span>Sending...</span>
+                          </motion.span>
+                        ) : isSent ? (
+                          <motion.span
+                            key="sent"
+                            initial={{ opacity: 0, scale: 0.85 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.85 }}
+                            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                            className="flex items-center gap-1.5 text-white font-semibold"
+                          >
+                            <Check className="size-3.5 stroke-[3]" />
+                            <span>Message Sent!</span>
+                          </motion.span>
+                        ) : (
+                          <motion.span
+                            key="idle"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.15 }}
+                            className="flex items-center gap-1.5"
+                          >
+                            <span>Send Message</span>
+                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
                     </Button>
-
-                    <p className="text-xs text-muted-foreground font-sans">
-                      Your details are only used to reply to you.
-                    </p>
                   </div>
                 </form>
-              )}
             </div>
           </div>
 
