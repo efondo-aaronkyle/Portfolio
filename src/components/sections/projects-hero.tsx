@@ -250,24 +250,24 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                         </div>
                       ) : proj.id === "project-4" ? (
                         // Notion CLI Terminal View
-                        <div className="rounded-lg border border-border/80 bg-zinc-950 p-3 text-zinc-100 font-mono text-[11px] space-y-1.5 h-[195px] sm:h-[210px] flex flex-col justify-center">
-                          <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+                        <div className="rounded-lg border border-[#2A2A30] bg-[#0C0C0F] p-3 text-[#F4F4F5] font-mono text-[11px] space-y-1.5 h-[195px] sm:h-[210px] flex flex-col justify-center">
+                          <div className="flex items-center gap-1.5 text-[#F4F4F5] font-semibold">
                             <Terminal className="size-3.5 shrink-0" />
                             <span>python notion_sync.py --mode offline-first</span>
                           </div>
-                          <div className="text-zinc-400 pl-4 space-y-0.5 text-[10px]">
+                          <div className="text-[#A0A0A8] pl-4 space-y-0.5 text-[10px]">
                             <div>[INFO] Reading local JSON datastore...</div>
-                            <div className="text-zinc-300">
+                            <div className="text-[#CECED4]">
                               [CACHE] 14 offline task entries ready.
                             </div>
-                            <div className="text-sky-400">
+                            <div className="text-[#E4E4E8]">
                               [API] Authenticating with Notion API...
                             </div>
                             <div className="text-emerald-400 font-bold">
                               [SUCCESS] 14 tasks synced (0 conflicts).
                             </div>
                           </div>
-                          <div className="text-zinc-500 pt-1.5 border-t border-zinc-800 text-[9px] flex justify-between">
+                          <div className="text-[#8A8A92] pt-1.5 border-t border-[#2A2A30] text-[9px] flex justify-between">
                             <span>Offline-First Storage</span>
                             <span>Latency: 142ms</span>
                           </div>

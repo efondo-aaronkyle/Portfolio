@@ -39,7 +39,7 @@ export function HeroSection() {
     (_, i) => coreStack.slice(i * CORE_STACK_ITEMS_PER_ROW, i * CORE_STACK_ITEMS_PER_ROW + CORE_STACK_ITEMS_PER_ROW)
   );
 
-  const particleColor = mounted && resolvedTheme === "dark" ? "#ffffff" : "#18181b";
+  const particleColor = mounted && resolvedTheme === "dark" ? "#a0a0a8" : "#737373";
 
   return (
     <section
@@ -230,7 +230,7 @@ export function HeroSection() {
         <BlurFade delay={0.32} className="w-full">
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Separate Horizontal Border + Core Stack */}
-            <div className="lg:col-span-7 border-t border-border/80 dark:border-white/15 pt-3 sm:pt-3.5 flex flex-col sm:flex-row items-start gap-3 sm:gap-6">
+            <div className="lg:col-span-7 border-t border-border pt-3 sm:pt-3.5 flex flex-col sm:flex-row items-start gap-3 sm:gap-6">
               <span className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold sm:pt-0.5 shrink-0">
                 Core Stack
               </span>
@@ -253,7 +253,7 @@ export function HeroSection() {
 
             {/* Right Column: Separate Horizontal Border Under the Photo + Name & Based In */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="w-full max-w-xs sm:max-w-[340px] border-t border-border/80 dark:border-white/15 pt-3 sm:pt-3.5 flex items-center justify-between sm:justify-start gap-8 sm:gap-12">
+              <div className="w-full max-w-xs sm:max-w-[340px] border-t border-border pt-3 sm:pt-3.5 flex items-center justify-between sm:justify-start gap-8 sm:gap-12">
                 <div className="flex flex-col gap-0.5">
                   <span className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold">
                     Name

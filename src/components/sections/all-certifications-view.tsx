@@ -10,7 +10,6 @@ import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   ALL_CERTIFICATIONS,
-  type CertificationItem,
   type CertificationOrg,
 } from "@/data/certifications-data";
 import { cn } from "@/lib/utils";
@@ -169,7 +168,7 @@ export function AllCertificationsView() {
                   <Card className="h-full border-border/60 bg-card/60 backdrop-blur-sm p-4 flex flex-col justify-between hover:border-border transition-all shadow-xs hover:shadow-md group">
                     <div>
                       {/* Certificate Visual Image Preview */}
-                      <div className="relative aspect-[16/11] w-full rounded-lg overflow-hidden border border-border/50 bg-black/40 mb-3 shadow-xs flex items-center justify-center">
+                      <div className="relative aspect-[16/11] w-full rounded-lg overflow-hidden border border-border/70 bg-muted/60 dark:bg-[#0C0C0F]/60 mb-3 shadow-xs flex items-center justify-center">
                         <Image
                           src={cert.imagePreview}
                           alt={`${cert.title} Certificate`}

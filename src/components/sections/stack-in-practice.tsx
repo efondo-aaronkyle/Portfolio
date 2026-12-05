@@ -212,7 +212,7 @@ export function StackInPractice() {
               scaleOnHover={1.015}
               className="w-full"
             >
-              <div className="w-full rounded-2xl border border-border/80 bg-card dark:bg-zinc-950/90 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-primary/50 hover:shadow-primary/10 hover:shadow-2xl">
+              <div className="w-full rounded-2xl border border-border bg-card dark:bg-[#141418]/95 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-foreground/30 hover:shadow-foreground/5 hover:shadow-2xl">
                 {/* Browser Header / Safari Chrome Bar */}
                 <div className="px-4 py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-3">
                   {/* Traffic Light Window Controls */}
@@ -233,7 +233,7 @@ export function StackInPractice() {
                 </div>
 
                 {/* Viewport Screen with Crossfade Animation */}
-                <div className="relative w-full aspect-[1535/742] bg-zinc-50 dark:bg-zinc-950 overflow-hidden flex items-center justify-center">
+                <div className="relative w-full aspect-[1535/742] bg-[#FAFAFA] dark:bg-[#0C0C0F] overflow-hidden flex items-center justify-center">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentWebProject.id}
@@ -296,7 +296,7 @@ export function StackInPractice() {
               scaleOnHover={1.015}
               className="w-full"
             >
-              <div className="w-full rounded-2xl border border-border/80 bg-card dark:bg-zinc-950/90 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-primary/50 hover:shadow-primary/10 hover:shadow-2xl">
+              <div className="w-full rounded-2xl border border-border bg-card dark:bg-[#141418]/95 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-foreground/30 hover:shadow-foreground/5 hover:shadow-2xl">
                 {/* App Frame Header */}
                 <div className="px-4 py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -314,7 +314,7 @@ export function StackInPractice() {
                 </div>
 
                 {/* Viewport Screen */}
-                <div className="relative w-full aspect-[1535/742] bg-zinc-50 dark:bg-zinc-950 overflow-hidden flex items-center justify-center">
+                <div className="relative w-full aspect-[1535/742] bg-[#FAFAFA] dark:bg-[#0C0C0F] overflow-hidden flex items-center justify-center">
                   <Image
                     src={currentPlatformProject.image}
                     alt={currentPlatformProject.title}
@@ -452,7 +452,7 @@ export function StackInPractice() {
               scaleOnHover={1.015}
               className="w-full"
             >
-              <div className="w-full rounded-2xl border border-border/80 bg-card dark:bg-zinc-950/95 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-primary/50 hover:shadow-primary/10 hover:shadow-2xl">
+              <div className="w-full rounded-2xl border border-border bg-card dark:bg-[#141418]/95 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-foreground/30 hover:shadow-foreground/5 hover:shadow-2xl">
                 {/* Window Chrome Header */}
                 <div className="px-4 py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -470,7 +470,7 @@ export function StackInPractice() {
                 </div>
 
                 {/* Viewport: Full Real Screenshot */}
-                <div className="relative w-full aspect-[1535/832] bg-zinc-950 overflow-hidden flex items-center justify-center">
+                <div className="relative w-full aspect-[1535/832] bg-[#0C0C0F] overflow-hidden flex items-center justify-center">
                   <Image
                     src="/NOTION_TASK.png"
                     alt="Notion Task Script Screenshot"

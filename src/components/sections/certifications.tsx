@@ -11,7 +11,6 @@ import {
   ORGANIZATIONS_SUMMARY,
   type OrganizationSummary,
 } from "@/data/certifications-data";
-import { cn } from "@/lib/utils";
 
 const FEATURED_ORGS = ORGANIZATIONS_SUMMARY.filter((org) => org.id !== "codecred");
 
@@ -57,7 +56,7 @@ export function CertificationsSection() {
               >
                 <div className="h-full rounded-2xl border border-border/60 bg-card/60 backdrop-blur-md p-3 sm:p-3.5 flex flex-col hover:border-primary/50 transition-all shadow-xs hover:shadow-xl group/card">
                   {/* Company Logo Image (Cisco, DataCamp, HackerRank) */}
-                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-border/50 bg-black/40 shadow-sm group-hover/card:border-primary/40 transition-all duration-300">
+                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-border/70 bg-muted/60 dark:bg-[#0C0C0F]/60 shadow-sm group-hover/card:border-primary/40 transition-all duration-300">
                     <Image
                       src={org.logoImage}
                       alt={`${org.name} Logo`}
@@ -70,7 +69,7 @@ export function CertificationsSection() {
                     <div className="absolute top-2.5 right-2.5">
                       <Badge
                         variant="outline"
-                        className="bg-black/80 hover:bg-black/80 text-white border border-white/20 backdrop-blur-md px-2.5 py-0.5 font-mono text-[11px] font-medium shadow-md pointer-events-none"
+                        className="bg-[#0C0C0F]/85 hover:bg-[#0C0C0F]/85 text-[#F4F4F5] border border-white/15 backdrop-blur-md px-2.5 py-0.5 font-mono text-[11px] font-medium shadow-md pointer-events-none"
                       >
                         <span>{org.count} {org.countLabel}</span>
                       </Badge>

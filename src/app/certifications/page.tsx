@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function CertificationsPage() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20 selection:text-primary">
+    <div className="relative min-h-screen bg-background text-foreground flex flex-col">
       {/* Top Sticky Navigation */}
       <Navbar />
 

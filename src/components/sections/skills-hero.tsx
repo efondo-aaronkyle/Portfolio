@@ -274,14 +274,14 @@ export function SkillsHero() {
                 {STACK_LAYERS.map((layer, layerIdx) => (
                   <Card
                     key={layer.id}
-                    className="p-3.5 sm:p-4 flex flex-col justify-between h-full border border-border/70 select-none shadow-2xl bg-zinc-950 dark:bg-[#09090b]"
+                    className="p-3.5 sm:p-4 flex flex-col justify-between h-full border border-border/80 select-none shadow-2xl bg-card dark:bg-[#0C0C0F]"
                     style={{
                       background:
                         currentTheme === "dark"
-                          ? "linear-gradient(180deg, #18181b 0%, #09090b 100%)"
-                          : "linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%)",
+                          ? "linear-gradient(180deg, #18181B 0%, #0C0C0F 100%)"
+                          : "linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%)",
                       backgroundColor:
-                        currentTheme === "dark" ? "#09090b" : "#ffffff",
+                        currentTheme === "dark" ? "#0C0C0F" : "#FFFFFF",
                     }}
                   >
                     {/* Card Window Header */}
@@ -329,7 +329,7 @@ export function SkillsHero() {
 
                     {/* Card Terminal Drawer: Magic UI Live Animated Output Bar */}
                     <div className="mt-2">
-                      <Terminal className="p-2 sm:px-2.5 sm:py-2 bg-zinc-100/90 dark:bg-black/85 border border-border/60 shadow-2xs">
+                      <Terminal className="p-2 sm:px-2.5 sm:py-2 bg-secondary/90 dark:bg-[#121216]/90 border border-border shadow-2xs">
                         <div className="flex flex-col gap-1 text-[10.5px]">
                           <div className="flex items-center gap-1.5 text-muted-foreground min-w-0">
                             <span className="text-primary font-bold select-none text-xs leading-none shrink-0">&gt;</span>

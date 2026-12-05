@@ -27,26 +27,26 @@ const useIsomorphicLayoutEffect =
 
 const THEMES = {
   dark: {
-    "--swap-tile": "linear-gradient(180deg, #18181b 0%, #09090b 100%)",
-    "--swap-tile-edge": "rgba(255, 255, 255, 0.08)",
-    "--swap-tile-highlight": "rgba(255, 255, 255, 0.12)",
+    "--swap-tile": "linear-gradient(180deg, #18181B 0%, #0C0C0F 100%)",
+    "--swap-tile-edge": "rgba(244, 244, 245, 0.09)",
+    "--swap-tile-highlight": "rgba(244, 244, 245, 0.13)",
     "--swap-shadow":
-      "0 30px 60px -24px rgba(0, 0, 0, 0.8), 0 10px 24px -12px rgba(0, 0, 0, 0.55)",
-    "--swap-media-edge": "rgba(255, 255, 255, 0.06)",
-    "--swap-ink": "#f4f4f5",
-    "--swap-badge": "rgba(255, 255, 255, 0.08)",
-    "--swap-shade": "#09090b",
+      "0 30px 60px -24px rgba(0, 0, 0, 0.85), 0 10px 24px -12px rgba(0, 0, 0, 0.6)",
+    "--swap-media-edge": "rgba(244, 244, 245, 0.07)",
+    "--swap-ink": "#F4F4F5",
+    "--swap-badge": "rgba(244, 244, 245, 0.08)",
+    "--swap-shade": "#0C0C0F",
   },
   light: {
-    "--swap-tile": "linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%)",
-    "--swap-tile-edge": "rgba(0, 0, 0, 0.08)",
+    "--swap-tile": "linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 100%)",
+    "--swap-tile-edge": "rgba(10, 10, 10, 0.08)",
     "--swap-tile-highlight": "rgba(255, 255, 255, 1)",
     "--swap-shadow":
-      "0 30px 60px -28px rgba(0, 0, 0, 0.15), 0 10px 24px -14px rgba(0, 0, 0, 0.08)",
-    "--swap-media-edge": "rgba(0, 0, 0, 0.06)",
-    "--swap-ink": "#09090b",
-    "--swap-badge": "rgba(0, 0, 0, 0.05)",
-    "--swap-shade": "#ffffff",
+      "0 30px 60px -28px rgba(10, 10, 10, 0.14), 0 10px 24px -14px rgba(10, 10, 10, 0.07)",
+    "--swap-media-edge": "rgba(10, 10, 10, 0.06)",
+    "--swap-ink": "#0A0A0A",
+    "--swap-badge": "rgba(10, 10, 10, 0.05)",
+    "--swap-shade": "#FFFFFF",
   },
 } as const;
 

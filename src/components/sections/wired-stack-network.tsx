@@ -230,7 +230,7 @@ export function WiredStackNetwork() {
                 <path
                   d={p.d}
                   fill="none"
-                  stroke={active ? (isDark ? "var(--primary)" : "#0284c7") : (isDark ? "#ffffff" : "#09090b")}
+                  stroke={isDark ? "#F4F4F5" : "#0A0A0A"}
                   strokeWidth={active ? 2.5 : 1}
                   strokeOpacity={active ? 1 : dimmed ? (isDark ? 0.04 : 0.07) : (isDark ? 0.15 : 0.16)}
                   className="transition-all duration-300"
@@ -242,7 +242,7 @@ export function WiredStackNetwork() {
                   <path
                     d={p.d}
                     fill="none"
-                    stroke={isDark ? "var(--primary)" : "#38bdf8"}
+                    stroke={isDark ? "#F0F0F3" : "#171717"}
                     strokeWidth={5}
                     strokeOpacity={isDark ? 0.35 : 0.3}
                     strokeLinecap="round"
@@ -255,7 +255,7 @@ export function WiredStackNetwork() {
                   <motion.path
                     d={p.d}
                     fill="none"
-                    stroke={isDark ? "#38bdf8" : "#0284c7"}
+                    stroke={isDark ? "#FAFAFA" : "#0A0A0A"}
                     strokeWidth={2.5}
                     strokeLinecap="round"
                     strokeDasharray="40 160"
@@ -275,7 +275,7 @@ export function WiredStackNetwork() {
                   <motion.path
                     d={p.d}
                     fill="none"
-                    stroke={isDark ? "#ffffff" : "#09090b"}
+                    stroke={isDark ? "#F4F4F5" : "#0A0A0A"}
                     strokeWidth={1.5}
                     strokeOpacity={isDark ? 0.35 : 0.22}
                     strokeLinecap="round"

@@ -16,9 +16,6 @@ import { cn } from "@/lib/utils";
 import {
   ArrowDown,
   ArrowUpRight,
-  Award,
-  Calendar,
-  ExternalLink,
   ShieldCheck,
 } from "lucide-react";
 
@@ -270,7 +267,7 @@ export function CertificationsHero({
                     </div>
 
                     {/* Certificate Preview Image Frame */}
-                    <div className="relative aspect-[16/10] w-full rounded-md overflow-hidden border border-border/60 bg-black/60 my-auto shadow-xs flex items-center justify-center">
+                    <div className="relative aspect-[16/10] w-full rounded-md overflow-hidden border border-border/70 bg-muted/60 dark:bg-[#0C0C0F]/60 my-auto shadow-xs flex items-center justify-center">
                       <Image
                         src={cert.imagePreview}
                         alt={`${cert.title} Certificate`}

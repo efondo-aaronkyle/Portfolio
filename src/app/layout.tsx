@@ -80,7 +80,7 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary"
+        className="min-h-full flex flex-col bg-background text-foreground antialiased"
       >
         {/* Skip to Main Content Link for Keyboard Accessibility (WCAG 2.1 AA) */}
         <a

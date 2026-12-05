@@ -7,7 +7,7 @@ import { ContactSection } from "@/components/sections/contact";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20 selection:text-primary">
+    <div className="relative min-h-screen bg-background text-foreground flex flex-col">
       {/* Top Sticky Navigation */}
       <Navbar />
 

@@ -157,19 +157,19 @@ export function Safari({
         >
           <path
             d={`M0 52H${SAFARI_WIDTH - 1}V${cornerY}C${SAFARI_WIDTH - 1} ${cornerY + 6.627} ${SAFARI_WIDTH - 6.37} ${bottomY} ${SAFARI_WIDTH - 13} ${bottomY}H12C5.37258 ${bottomY} 0 ${cornerY + 6.627} 0 ${cornerY}V52Z`}
-            className="fill-[#E5E5E5] dark:fill-[#202022]"
+            className="fill-[#E9E9E9] dark:fill-[#2A2A30]"
           />
           <path
             fillRule="evenodd"
             clipRule="evenodd"
             d={`M0 12C0 5.37258 5.37258 0 12 0H${SAFARI_WIDTH - 13}C${SAFARI_WIDTH - 6.37} 0 ${SAFARI_WIDTH - 1} 5.37258 ${SAFARI_WIDTH - 1} 12V52H0L0 12Z`}
-            className="fill-[#E5E5E5] dark:fill-[#202022]"
+            className="fill-[#E9E9E9] dark:fill-[#2A2A30]"
           />
           <path
             fillRule="evenodd"
             clipRule="evenodd"
             d={`M1.06738 12C1.06738 5.92487 5.99225 1 12.0674 1H${SAFARI_WIDTH - 13.07}C${SAFARI_WIDTH - 6.99} 1 ${SAFARI_WIDTH - 2.07} 5.92487 ${SAFARI_WIDTH - 2.07} 12V51H1.06738V12Z`}
-            className="fill-white dark:fill-[#161618]"
+            className="fill-white dark:fill-[#18181B]"
           />
           <circle
             cx="27"
@@ -191,7 +191,7 @@ export function Safari({
           />
           <path
             d="M286 17C286 13.6863 288.686 11 292 11H946C949.314 11 952 13.6863 952 17V35C952 38.3137 949.314 41 946 41H292C288.686 41 286 38.3137 286 35V17Z"
-            className="fill-[#E5E5E5] dark:fill-[#202022]"
+            className="fill-[#E9E9E9] dark:fill-[#2A2A30]"
           />
           <g className="mix-blend-luminosity">
             <path

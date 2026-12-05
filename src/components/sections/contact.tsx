@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { portfolioData } from "@/data/portfolio";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Particles } from "@/components/magicui/particles";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -22,7 +22,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCircle2,
   Copy,
   Download,
   Mail,
@@ -190,7 +189,7 @@ export function ContactSection() {
     },
   ];
 
-  const particleColor = mounted && resolvedTheme === "dark" ? "#ffffff" : "#18181b";
+  const particleColor = mounted && resolvedTheme === "dark" ? "#a0a0a8" : "#737373";
 
   return (
     <section id="contact" className="relative py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full overflow-hidden">
