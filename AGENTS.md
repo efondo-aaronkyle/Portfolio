@@ -24,8 +24,9 @@ You act as a **Staff / Senior Full-Stack Software Engineer & UI/UX Architect**. 
 - Validate dynamic runtime data (such as contact forms) using **Zod** schemas.
 
 ### 4. Component Architecture & Separation of Concerns
-- **UI Primitives (`src/components/ui`)**: Unstyled or base headless components powered by Shadcn UI. Kept purely presentational.
-- **Composite Blocks (`src/components/blocks` / `src/components/sections`)**: Composed sections (Hero, About, Projects, Skills, Certifications, Contact) utilizing reUI patterns and Magic UI animations.
+- **UI Primitives (`src/components/ui`)**: Unstyled or base headless components powered by Shadcn UI and Base UI. Kept purely presentational.
+- **Composite Blocks (`src/components/blocks` / `src/components/sections`)**: Composed sections (Hero, About, Projects, Skills, Certifications, Contact) utilizing reUI patterns, Magic UI, and React Bits animations.
+- **Interactive Micro-Interactions (`src/components/magicui`, `src/components/reactbits`)**: High-craft interactive components, animated typography, and physics-driven cards powered by Magic UI, React Bits, and Motion.
 - **Data & Configuration (`src/data`)**: Separate content/data entirely from presentation logic. Updating portfolio items should only require editing TypeScript data arrays, never JSX.
 - **Hooks & Utilities (`src/hooks`, `src/lib`)**: Reusable logic and helper functions (e.g., `cn()` Tailwind utility, animation presets).
 
@@ -51,8 +52,8 @@ You act as a **Staff / Senior Full-Stack Software Engineer & UI/UX Architect**. 
 
 ---
 
-## Tooling & MCP Integration Rule
-- When adding or modifying UI components, prioritize available MCP registries (**reui**, **magicui**, **shadcn**).
+## Tooling & Component Integration Rule
+- When adding or modifying UI components, prioritize available component registries (**shadcn**, **reui**, **magicui**) and **React Bits** motion patterns.
 - Verify all dependencies before writing imports; maintain a clean, warning-free terminal build.
 - **Strict Git Policy**: Do NOT commit or push automatically. The developer will inspect changes and handle git commits/pushing manually.
 

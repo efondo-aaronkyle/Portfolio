@@ -1,121 +1,89 @@
 "use client";
 
 import * as React from "react";
-import { portfolioData, Certification } from "@/data/portfolio";
+import Image from "next/image";
+import Link from "next/link";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
+import { TiltedCard } from "@/components/reactbits/tilted-card";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import {
-  Award,
-  Calendar,
-  CheckCircle2,
-  ExternalLink,
-  GraduationCap,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+  ORGANIZATIONS_SUMMARY,
+  type OrganizationSummary,
+} from "@/data/certifications-data";
+import { cn } from "@/lib/utils";
+
+const FEATURED_ORGS = ORGANIZATIONS_SUMMARY.filter((org) => org.id !== "codecred");
 
 export function CertificationsSection() {
-  const { certifications } = portfolioData;
-
   return (
     <section id="certifications" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto w-full">
       {/* Section Header */}
       <BlurFade delay={0.05}>
-        <div className="flex flex-col gap-2 mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
-            <span>04 // Certifications & Credentials</span>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
+              <span>Certifications</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              Verified skills and continuous learning.
+            </h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Certificates that back up my hands-on development skills.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            Verified expertise and continuous learning.
-          </h2>
-          <p className="text-base text-muted-foreground max-w-2xl">
-            Industry-recognized credentials validating core competencies in frontend architecture, cloud systems, and software fundamentals.
-          </p>
+
+          <div className="shrink-0 self-start md:self-center">
+            <InteractiveHoverButton
+              text="All Certifications"
+              href="/certifications"
+            />
+          </div>
         </div>
       </BlurFade>
 
-      {/* Certifications Grid */}
+      {/* 3 Organization Cards using TiltedCard & Company Logos */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {certifications.map((cert, index) => (
-          <BlurFade key={cert.id} delay={0.1 + index * 0.06}>
-            <Card className="h-full border-border/60 bg-card/60 backdrop-blur-sm p-6 flex flex-col justify-between hover:border-border transition-all shadow-xs hover:shadow-md group">
-              <div>
-                {/* Top Badge & Issue Date */}
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <Badge
-                    variant="secondary"
-                    className="gap-1.5 py-0.5 px-2 font-mono text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                  >
-                    <ShieldCheck className="size-3.5" />
-                    <span>Verified</span>
-                  </Badge>
+        {FEATURED_ORGS.map((org: OrganizationSummary, index: number) => (
+          <BlurFade key={org.id} delay={0.1 + index * 0.06} className="h-full">
+            <Link
+              href={`/certifications?org=${org.id}`}
+              className="group block h-full focus:outline-hidden"
+            >
+              <TiltedCard
+                rotateAmplitude={14}
+                scaleOnHover={1.03}
+                className="h-full"
+              >
+                <div className="h-full rounded-2xl border border-border/60 bg-card/60 backdrop-blur-md p-3 sm:p-3.5 flex flex-col hover:border-primary/50 transition-all shadow-xs hover:shadow-xl group/card">
+                  {/* Company Logo Image (Cisco, DataCamp, HackerRank) */}
+                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-border/50 bg-black/40 shadow-sm group-hover/card:border-primary/40 transition-all duration-300">
+                    <Image
+                      src={org.logoImage}
+                      alt={`${org.name} Logo`}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover/card:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
 
-                  <div className="flex items-center gap-1 text-xs font-mono text-muted-foreground">
-                    <Calendar className="size-3" />
-                    <span>{cert.issueDate}</span>
-                  </div>
-                </div>
-
-                {/* Title & Issuer */}
-                <h3 className="text-lg font-bold text-foreground tracking-tight group-hover:text-primary transition-colors leading-snug mb-1">
-                  {cert.title}
-                </h3>
-                <p className="text-xs font-medium text-muted-foreground mb-3 flex items-center gap-1.5">
-                  <Award className="size-3.5 text-primary" />
-                  <span>{cert.issuer}</span>
-                </p>
-
-                {/* Credential ID if present */}
-                {cert.credentialId && (
-                  <div className="mb-4">
-                    <span className="text-[11px] font-mono text-muted-foreground bg-muted/50 px-2 py-0.5 rounded border border-border/40 inline-block">
-                      ID: {cert.credentialId}
-                    </span>
-                  </div>
-                )}
-
-                {/* Validated Skills */}
-                <div className="space-y-2 mb-6">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
-                    Validated Competencies
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {cert.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-muted/60 text-muted-foreground border border-border/40"
+                    {/* High-Contrast Readable Badge */}
+                    <div className="absolute top-2.5 right-2.5">
+                      <Badge
+                        variant="outline"
+                        className="bg-black/80 hover:bg-black/80 text-white border border-white/20 backdrop-blur-md px-2.5 py-0.5 font-mono text-[11px] font-medium shadow-md pointer-events-none"
                       >
-                        {skill}
-                      </span>
-                    ))}
+                        <span>{org.count} {org.countLabel}</span>
+                      </Badge>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              {/* External Verification Link */}
-              {cert.credentialUrl && (
-                <div className="pt-4 border-t border-border/40">
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      buttonVariants({ variant: "outline", size: "sm" }),
-                      "w-full justify-center gap-2 text-xs font-medium group/btn"
-                    )}
-                  >
-                    <span>Verify Credential</span>
-                    <ExternalLink className="size-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                  </a>
-                </div>
-              )}
-            </Card>
+              </TiltedCard>
+            </Link>
           </BlurFade>
         ))}
       </div>
     </section>
   );
 }
+
+export default CertificationsSection;
