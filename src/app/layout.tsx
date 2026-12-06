@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aaronkyle.dev"),
+  metadataBase: new URL("https://kyleefondo.dev"),
   title: {
     default: "Kyle Efondo — Portfolio",
     template: "%s — Kyle Efondo",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Kyle Efondo — Portfolio",
     description:
       "Crafting modern, accessible, and high-performance web applications with React, Next.js, and TypeScript.",
-    url: "https://aaronkyle.dev",
+    url: "https://kyleefondo.dev",
     siteName: "Kyle Efondo — Portfolio",
     locale: "en_US",
     type: "website",
