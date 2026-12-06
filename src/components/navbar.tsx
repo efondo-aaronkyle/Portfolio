@@ -66,6 +66,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                data-tour={`nav-${link.label.toLowerCase()}`}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "px-3 py-1.5 rounded-md transition-colors hover:text-foreground hover:bg-muted/50",
@@ -112,20 +113,22 @@ export function Navbar() {
 
           <div className="h-4 w-px bg-border/60 mx-1" />
 
-          <ThemeToggle />
+          <div data-tour="nav-actions" className="inline-flex items-center gap-1">
+            <ThemeToggle />
 
-          <a
-            href={personalInfo.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              buttonVariants({ size: "sm" }),
-              "gap-1.5 text-xs font-medium ml-1 cursor-pointer"
-            )}
-          >
-            <FileText className="size-3.5" />
-            <span>CV</span>
-          </a>
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "gap-1.5 text-xs font-medium ml-1 cursor-pointer"
+              )}
+            >
+              <FileText className="size-3.5" />
+              <span>CV</span>
+            </a>
+          </div>
         </div>
 
         {/* Mobile Menu Button */}

@@ -213,3 +213,15 @@ html[data-magicui-theme-vt="active"]::view-transition-new(root) {
 .animate-blink-cursor {
   animation: blink-cursor 1.2s step-end infinite;
 }
+
+/* Guided cursor tour target highlight */
+[data-tour-active="true"] {
+  color: var(--foreground) !important;
+  text-decoration-color: var(--foreground) !important;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+[data-tour-active="true"] svg:last-child {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
