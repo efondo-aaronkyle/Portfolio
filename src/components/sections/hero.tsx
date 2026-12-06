@@ -96,7 +96,10 @@ export function HeroSection() {
 
             {/* Primary Call to Actions */}
             <BlurFade delay={0.24}>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div
+                data-tour="hero-ctas"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-3"
+              >
                 <Link
                   href="#projects"
                   className={cn(
@@ -125,9 +128,13 @@ export function HeroSection() {
 
             {/* Direct Social Links with Underlines */}
             <BlurFade delay={0.28}>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-1 text-sm font-medium text-muted-foreground">
+              <div
+                data-tour="hero-socials"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-1 text-sm font-medium text-muted-foreground"
+              >
                 {githubUrl && (
                   <a
+                    data-tour="social-github"
                     href={githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -142,6 +149,7 @@ export function HeroSection() {
 
                 {linkedinUrl && (
                   <a
+                    data-tour="social-linkedin"
                     href={linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -155,6 +163,7 @@ export function HeroSection() {
                 )}
 
                 <a
+                  data-tour="social-email"
                   href={`mailto:${personalInfo.email}`}
                   className="group inline-flex items-center gap-1.5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground"
                   aria-label="Send an Email"
@@ -231,7 +240,10 @@ export function HeroSection() {
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Separate Horizontal Border + Core Stack */}
             <div className="lg:col-span-7 border-t border-border pt-3 sm:pt-3.5 flex flex-col sm:flex-row items-start gap-3 sm:gap-6">
-              <span className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold sm:pt-0.5 shrink-0">
+              <span
+                data-tour="hero-stack"
+                className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold sm:pt-0.5 shrink-0"
+              >
                 Core Stack
               </span>
               <div className="flex flex-col gap-2.5">
@@ -254,7 +266,7 @@ export function HeroSection() {
             {/* Right Column: Separate Horizontal Border Under the Photo + Name & Based In */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <div className="w-full max-w-xs sm:max-w-[340px] border-t border-border pt-3 sm:pt-3.5 flex items-center justify-between sm:justify-start gap-8 sm:gap-12">
-                <div className="flex flex-col gap-0.5">
+                <div data-tour="hero-name" className="flex flex-col gap-0.5">
                   <span className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold">
                     Name
                   </span>

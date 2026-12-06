@@ -4,6 +4,7 @@ import { SkillsSection } from "@/components/sections/skills";
 import { ProjectsSection } from "@/components/sections/projects";
 import { CertificationsSection } from "@/components/sections/certifications";
 import { ContactSection } from "@/components/sections/contact";
+import { HomepageGuideTour } from "@/components/homepage-guide-tour";
 
 export default function Home() {
   return (
@@ -27,6 +28,9 @@ export default function Home() {
         {/* Section 04: Contact & Inquiries */}
         <ContactSection />
       </main>
+
+      {/* Interactive Guided Cursor Tour (Homepage Desktop) */}
+      <HomepageGuideTour />
     </div>
   );
 }
