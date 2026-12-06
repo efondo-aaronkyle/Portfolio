@@ -3,9 +3,10 @@
 import * as React from "react";
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValue,
-  useSpring,
+  type AnimationPlaybackControls,
 } from "motion/react";
 import { MagicPointerIcon } from "@/components/magicui/pointer";
 import { useMounted } from "@/hooks/use-mounted";
@@ -34,8 +35,8 @@ const TOUR_STEPS: TourStep[] = [
     selector: '[data-tour="hero-name"]',
     message: "Hi! I'm Kyle, welcome to my portfolio!",
     placement: "bottom-right",
-    anchorX: 0.25,
-    anchorY: 0.78,
+    anchorX: 0.12,
+    anchorY: 1.18,
     holdMs: 2200,
   },
   {
@@ -120,17 +121,26 @@ export function HomepageGuideTour() {
 
   const [phase, setPhase] = React.useState<"idle" | "running" | "done" | "dismissed">("idle");
   const [stepIndex, setStepIndex] = React.useState(0);
+  const [showTooltip, setShowTooltip] = React.useState(false);
   const [isTalking, setIsTalking] = React.useState(false);
   const [pulseKey, setPulseKey] = React.useState(0);
 
-  // Physics-driven spring coordinates for natural human-like cursor gliding
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 185, damping: 25, mass: 0.6 });
-  const springY = useSpring(rawY, { stiffness: 185, damping: 25, mass: 0.6 });
+  // Direct motion values animated via motion/react animate() for reliable gliding & 1:1 scroll pinning
+  const cursorX = useMotionValue(-32);
+  const cursorY = useMotionValue(-32);
+  const xAnimRef = React.useRef<AnimationPlaybackControls | null>(null);
+  const yAnimRef = React.useRef<AnimationPlaybackControls | null>(null);
+  const isEdgeGlidingRef = React.useRef(false);
 
   const activeTargetRef = React.useRef<HTMLElement | null>(null);
   const activeSelectorRef = React.useRef<string | null>(null);
+
+  const stopAnimations = React.useCallback(() => {
+    xAnimRef.current?.stop();
+    yAnimRef.current?.stop();
+    xAnimRef.current = null;
+    yAnimRef.current = null;
+  }, []);
 
   const clearActiveTarget = React.useCallback(() => {
     if (activeTargetRef.current) {
@@ -140,46 +150,95 @@ export function HomepageGuideTour() {
     activeSelectorRef.current = null;
   }, []);
 
-  const positionCursorForSelector = React.useCallback(
-    (selector: string, anchorX: number, anchorY: number, instant = false) => {
+  const getTargetCoords = React.useCallback(
+    (selector: string, anchorX: number, anchorY: number) => {
       const el = document.querySelector<HTMLElement>(selector);
-      if (!el) return false;
-
-      if (activeTargetRef.current && activeTargetRef.current !== el) {
-        activeTargetRef.current.removeAttribute("data-tour-active");
-      }
-      el.setAttribute("data-tour-active", "true");
-      activeTargetRef.current = el;
-      activeSelectorRef.current = selector;
-
+      if (!el) return null;
       const rect = el.getBoundingClientRect();
       const targetX = Math.max(
         16,
         Math.min(window.innerWidth - 16, rect.left + rect.width * anchorX)
       );
       const targetY = rect.top + rect.height * anchorY;
+      return { el, targetX, targetY };
+    },
+    []
+  );
 
-      if (instant) {
-        rawX.jump(targetX);
-        rawY.jump(targetY);
-        springX.jump(targetX);
-        springY.jump(targetY);
+  const highlightSelector = React.useCallback((selector: string) => {
+    const el = document.querySelector<HTMLElement>(selector);
+    if (!el) return;
+    if (activeTargetRef.current && activeTargetRef.current !== el) {
+      activeTargetRef.current.removeAttribute("data-tour-active");
+    }
+    el.setAttribute("data-tour-active", "true");
+    activeTargetRef.current = el;
+    activeSelectorRef.current = selector;
+  }, []);
+
+  const positionCursorForSelector = React.useCallback(
+    (
+      selector: string,
+      anchorX: number,
+      anchorY: number,
+      options?: { instant?: boolean; duration?: number; highlight?: boolean }
+    ) => {
+      const coords = getTargetCoords(selector, anchorX, anchorY);
+      if (!coords) return false;
+
+      if (options?.highlight ?? true) {
+        highlightSelector(selector);
       } else {
-        rawX.set(targetX);
-        rawY.set(targetY);
+        activeSelectorRef.current = selector;
+      }
+
+      stopAnimations();
+
+      if (options?.instant) {
+        cursorX.set(coords.targetX);
+        cursorY.set(coords.targetY);
+      } else {
+        const duration = options?.duration ?? 0.85;
+        const ease = [0.22, 1, 0.36, 1] as const;
+        xAnimRef.current = animate(cursorX, coords.targetX, { duration, ease });
+        yAnimRef.current = animate(cursorY, coords.targetY, { duration, ease });
       }
       return true;
     },
-    [rawX, rawY, springX, springY]
+    [cursorX, cursorY, getTargetCoords, highlightSelector, stopAnimations]
   );
 
   const positionCursorForStep = React.useCallback(
-    (step: TourStep, instant = false) => {
+    (
+      step: TourStep,
+      options?: { instant?: boolean; duration?: number; highlight?: boolean }
+    ) => {
       const selector = step.sweepSelectors?.[0] ?? step.selector;
-      return positionCursorForSelector(selector, step.anchorX, step.anchorY, instant);
+      return positionCursorForSelector(selector, step.anchorX, step.anchorY, options);
     },
     [positionCursorForSelector]
   );
+
+  const beginTour = React.useCallback(() => {
+    const first = TOUR_STEPS[0];
+    if (!first) return;
+    const coords = getTargetCoords(first.selector, first.anchorX, first.anchorY);
+    if (!coords) return;
+
+    stopAnimations();
+    clearActiveTarget();
+
+    // Place bare cursor off-screen at the top-left corner (no tooltip yet)
+    cursorX.set(-32);
+    cursorY.set(-32);
+
+    isEdgeGlidingRef.current = true;
+    setShowTooltip(false);
+    setIsTalking(false);
+    setPulseKey(0);
+    setStepIndex(0);
+    setPhase("running");
+  }, [clearActiveTarget, cursorX, cursorY, getTargetCoords, stopAnimations]);
 
   // Auto-start once on desktop after initial hero entrance settles
   React.useEffect(() => {
@@ -192,27 +251,13 @@ export function HomepageGuideTour() {
     if (reducedMotion || !isDesktop) return;
 
     const timer = window.setTimeout(() => {
-      const first = TOUR_STEPS[0];
-      if (positionCursorForStep(first, true)) {
-        // Start slightly offset right beside the first target so it glides cleanly into place
-        const startX = rawX.get() - 28;
-        const startY = rawY.get() + 20;
-        rawX.jump(startX);
-        rawY.jump(startY);
-        springX.jump(startX);
-        springY.jump(startY);
-        setStepIndex(0);
-        setPhase("running");
-        window.requestAnimationFrame(() => {
-          positionCursorForStep(first, false);
-        });
-      }
+      beginTour();
     }, 1150);
 
     return () => window.clearTimeout(timer);
-  }, [mounted, positionCursorForStep, rawX, rawY, springX, springY]);
+  }, [mounted, beginTour]);
 
-  // Step choreography: glide (compact pill) -> unfold & smooth opacity reveal -> hold -> tuck -> advance
+  // Step choreography: glide -> tooltip -> unfold & smooth opacity reveal -> hold -> tuck -> advance
   React.useEffect(() => {
     if (phase !== "running") return;
 
@@ -223,30 +268,25 @@ export function HomepageGuideTour() {
       return () => window.clearTimeout(doneTimer);
     }
 
-    positionCursorForStep(currentStep, false);
-
     const sweepTimers: number[] = [];
-
-    // Schedule smooth left-to-right hover sweep across sub-targets (e.g. GitHub -> LinkedIn -> Email)
-    if (currentStep.sweepSelectors && currentStep.sweepSelectors.length > 1) {
-      const sweepStepMs = 820;
-      currentStep.sweepSelectors.slice(1).forEach((sel, idx) => {
-        const timerId = window.setTimeout(() => {
-          positionCursorForSelector(sel, currentStep.anchorX, currentStep.anchorY, false);
-        }, 850 + idx * sweepStepMs);
-        sweepTimers.push(timerId);
-      });
-    }
+    let raf1: number | undefined;
+    let raf2: number | undefined;
+    let tooltipTimer: number | undefined;
+    let openTimer: number | undefined;
+    let tuckTimer: number | undefined;
+    let nextTimer: number | undefined;
+    let outroGlideTimer: number | undefined;
+    let outroDoneTimer: number | undefined;
 
     const revealMs = currentStep.message.length * 28 + 220;
     const holdMs = currentStep.holdMs ?? 2100;
+    const isInitialEntrance = stepIndex === 0;
 
-    let tuckTimer: number | undefined;
-    let nextTimer: number | undefined;
-
-    const openTimer = window.setTimeout(() => {
+    const startTalking = (triggerPulse: boolean) => {
       setIsTalking(true);
-      setPulseKey((k) => k + 1);
+      if (triggerPulse) {
+        setPulseKey((k) => k + 1);
+      }
 
       tuckTimer = window.setTimeout(() => {
         setIsTalking(false);
@@ -255,35 +295,131 @@ export function HomepageGuideTour() {
           if (stepIndex + 1 < TOUR_STEPS.length) {
             setStepIndex((i) => i + 1);
           } else {
+            // Outro: hide tooltip first, then glide bare cursor off-screen to top-right
             clearActiveTarget();
-            setPhase("done");
+            setShowTooltip(false);
+            isEdgeGlidingRef.current = true;
+
+            outroGlideTimer = window.setTimeout(() => {
+              const exitSeconds = 0.95;
+              const ease = [0.22, 1, 0.36, 1] as const;
+              stopAnimations();
+              xAnimRef.current = animate(cursorX, window.innerWidth + 32, {
+                duration: exitSeconds,
+                ease,
+              });
+              yAnimRef.current = animate(cursorY, -32, {
+                duration: exitSeconds,
+                ease,
+              });
+
+              outroDoneTimer = window.setTimeout(() => {
+                isEdgeGlidingRef.current = false;
+                setPhase("done");
+              }, exitSeconds * 1000 + 20);
+            }, 260);
           }
         }, 420);
       }, revealMs + holdMs);
-    }, 320);
+    };
+
+    if (isInitialEntrance) {
+      // Beat 1: Start bare cursor off-screen at top-left, then glide smoothly across to Name
+      const coords = getTargetCoords(
+        currentStep.selector,
+        currentStep.anchorX,
+        currentStep.anchorY
+      );
+      if (coords) {
+        stopAnimations();
+        isEdgeGlidingRef.current = true;
+        cursorX.set(-32);
+        cursorY.set(-32);
+
+        raf1 = window.requestAnimationFrame(() => {
+          raf2 = window.requestAnimationFrame(() => {
+            const glideSeconds = 1.55;
+            positionCursorForStep(currentStep, {
+              duration: glideSeconds,
+              highlight: false,
+            });
+
+            // Beat 2: Upon arriving at Name, highlight it and reveal the compact tooltip
+            tooltipTimer = window.setTimeout(() => {
+              isEdgeGlidingRef.current = false;
+              highlightSelector(currentStep.selector);
+              setShowTooltip(true);
+              setPulseKey((k) => k + 1);
+
+              // Beat 3: Expand tooltip and reveal the welcome message
+              openTimer = window.setTimeout(() => startTalking(false), 260);
+            }, glideSeconds * 1000 + 20);
+          });
+        });
+      }
+    } else {
+      isEdgeGlidingRef.current = false;
+      positionCursorForStep(currentStep, { duration: 0.85 });
+
+      // Schedule smooth left-to-right hover sweep across sub-targets (e.g. GitHub -> LinkedIn -> Email)
+      if (currentStep.sweepSelectors && currentStep.sweepSelectors.length > 1) {
+        const sweepStepMs = 920;
+        currentStep.sweepSelectors.slice(1).forEach((sel, idx) => {
+          const timerId = window.setTimeout(() => {
+            positionCursorForSelector(sel, currentStep.anchorX, currentStep.anchorY, {
+              duration: 0.62,
+            });
+          }, 1050 + idx * sweepStepMs);
+          sweepTimers.push(timerId);
+        });
+      }
+
+      openTimer = window.setTimeout(() => startTalking(true), 580);
+    }
 
     return () => {
-      window.clearTimeout(openTimer);
+      if (raf1 !== undefined) window.cancelAnimationFrame(raf1);
+      if (raf2 !== undefined) window.cancelAnimationFrame(raf2);
+      if (tooltipTimer) window.clearTimeout(tooltipTimer);
+      if (openTimer) window.clearTimeout(openTimer);
       sweepTimers.forEach((id) => window.clearTimeout(id));
       if (tuckTimer) window.clearTimeout(tuckTimer);
       if (nextTimer) window.clearTimeout(nextTimer);
+      if (outroGlideTimer) window.clearTimeout(outroGlideTimer);
+      if (outroDoneTimer) window.clearTimeout(outroDoneTimer);
     };
-  }, [phase, stepIndex, positionCursorForStep, positionCursorForSelector, clearActiveTarget]);
+  }, [
+    phase,
+    stepIndex,
+    cursorX,
+    cursorY,
+    getTargetCoords,
+    highlightSelector,
+    positionCursorForStep,
+    positionCursorForSelector,
+    clearActiveTarget,
+    stopAnimations,
+  ]);
 
   // Keep cursor pinned 1:1 to its target during scroll, and handle Escape / resize
   React.useEffect(() => {
     if (phase !== "running") return;
 
     const stopTour = () => {
+      stopAnimations();
       clearActiveTarget();
+      setShowTooltip(false);
       setPhase("done");
     };
 
     const syncCurrentTarget = () => {
+      if (isEdgeGlidingRef.current) return;
       const currentStep = TOUR_STEPS[stepIndex];
       if (!currentStep) return;
       const selector = activeSelectorRef.current ?? currentStep.selector;
-      positionCursorForSelector(selector, currentStep.anchorX, currentStep.anchorY, true);
+      positionCursorForSelector(selector, currentStep.anchorX, currentStep.anchorY, {
+        instant: true,
+      });
     };
 
     const handleScroll = () => {
@@ -313,38 +449,22 @@ export function HomepageGuideTour() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleResize);
     };
-  }, [phase, stepIndex, clearActiveTarget, positionCursorForSelector]);
+  }, [phase, stepIndex, clearActiveTarget, positionCursorForSelector, stopAnimations]);
 
-  // Clean up highlight attribute on unmount
+  // Clean up highlight attribute and active animations on unmount
   React.useEffect(() => {
-    return () => clearActiveTarget();
-  }, [clearActiveTarget]);
+    return () => {
+      stopAnimations();
+      clearActiveTarget();
+    };
+  }, [clearActiveTarget, stopAnimations]);
 
   const handleReplay = () => {
-    const startNow = () => {
-      const first = TOUR_STEPS[0];
-      if (!first) return;
-      if (positionCursorForStep(first, true)) {
-        const startX = rawX.get() - 28;
-        const startY = rawY.get() + 20;
-        rawX.jump(startX);
-        rawY.jump(startY);
-        springX.jump(startX);
-        springY.jump(startY);
-        setIsTalking(false);
-        setStepIndex(0);
-        setPhase("running");
-        window.requestAnimationFrame(() => {
-          positionCursorForStep(first, false);
-        });
-      }
-    };
-
     if (window.scrollY > 60) {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      window.setTimeout(startNow, 520);
+      window.setTimeout(beginTour, 520);
     } else {
-      startNow();
+      beginTour();
     }
   };
 
@@ -365,97 +485,108 @@ export function HomepageGuideTour() {
               currentStep.id.startsWith("nav-") ? "z-[60]" : "z-30"
             )}
             style={{
-              x: springX,
-              y: springY,
+              x: cursorX,
+              y: cursorY,
             }}
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.75 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
           >
             <div className="relative">
               {/* Subtle sonar ring on arrival */}
-              <motion.span
-                key={pulseKey}
-                aria-hidden="true"
-                initial={{ scale: 0.4, opacity: 0.55 }}
-                animate={{ scale: 2.2, opacity: 0 }}
-                transition={{ duration: 0.65, ease: "easeOut" }}
-                className="absolute -left-2 -top-2 size-4 rounded-full border border-foreground/60"
-              />
+              {pulseKey > 0 && (
+                <motion.span
+                  key={pulseKey}
+                  aria-hidden="true"
+                  initial={{ scale: 0.4, opacity: 0.55 }}
+                  animate={{ scale: 2.2, opacity: 0 }}
+                  transition={{ duration: 0.65, ease: "easeOut" }}
+                  className="absolute -left-2 -top-2 size-4 rounded-full border border-foreground/60"
+                />
+              )}
 
               {/* Magic UI Directional Pointer Icon */}
               <div className="-translate-x-1 -translate-y-1">
                 <MagicPointerIcon />
               </div>
 
-              {/* Studio Monochrome Tooltip Bubble */}
-              <div
-                className={cn(
-                  "absolute w-max px-3.5 py-2 bg-primary text-primary-foreground shadow-[0_16px_36px_-10px_rgba(0,0,0,0.45)] ring-1 ring-border/25 overflow-hidden",
-                  PLACEMENT_CLASSES[currentStep.placement]
-                )}
-              >
-                {/* Header: Name */}
-                <div>
-                  <span
+              {/* Studio Monochrome Tooltip Bubble (appears after cursor lands on Name) */}
+              <AnimatePresence>
+                {showTooltip && (
+                  <motion.div
+                    key="tour-tooltip-shell"
+                    initial={{ opacity: 0, scale: 0.86, y: 4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.88, y: 2 }}
+                    transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}
                     className={cn(
-                      "text-[10.5px] font-mono font-semibold tracking-tight transition-opacity duration-300",
-                      isTalking ? "opacity-60" : "opacity-90"
+                      "absolute w-max px-3.5 py-2 bg-primary text-primary-foreground shadow-[0_16px_36px_-10px_rgba(0,0,0,0.45)] ring-1 ring-border/25 overflow-hidden",
+                      PLACEMENT_CLASSES[currentStep.placement]
                     )}
                   >
-                    Kyle
-                  </span>
-                </div>
+                    {/* Header: Name */}
+                    <div>
+                      <span
+                        className={cn(
+                          "text-[10.5px] font-mono font-semibold tracking-tight transition-opacity duration-300",
+                          isTalking ? "opacity-60" : "opacity-90"
+                        )}
+                      >
+                        Kyle
+                      </span>
+                    </div>
 
-                {/* Synchronized Smooth Expand & Shrink (Width + Height + Opacity together) */}
-                <AnimatePresence mode="wait">
-                  {isTalking && (
-                    <motion.div
-                      key={currentStep.id}
-                      initial={{ opacity: 0, width: 0, height: 0 }}
-                      animate={{
-                        opacity: 1,
-                        width: "auto",
-                        height: "auto",
-                        transition: {
-                          width: { duration: 0.34, ease: [0.2, 0.8, 0.2, 1] },
-                          height: { duration: 0.34, ease: [0.2, 0.8, 0.2, 1] },
-                          opacity: { duration: 0.24, ease: "easeOut" },
-                        },
-                      }}
-                      exit={{
-                        opacity: 0,
-                        width: 0,
-                        height: 0,
-                        transition: {
-                          width: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
-                          height: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
-                          opacity: { duration: 0.32, ease: "easeInOut" },
-                        },
-                      }}
-                      className="overflow-hidden"
-                    >
-                      <p className="w-max max-w-[236px] pt-0.5 pb-0.5 text-[12.5px] font-medium leading-snug tracking-tight">
-                        {Array.from(currentStep.message).map((ch, idx) => (
-                          <motion.span
-                            key={`${currentStep.id}-${idx}`}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{
-                              duration: 0.2,
-                              delay: idx * 0.028,
-                              ease: "easeOut",
-                            }}
-                          >
-                            {ch}
-                          </motion.span>
-                        ))}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                    {/* Synchronized Smooth Expand & Shrink (Width + Height + Opacity together) */}
+                    <AnimatePresence mode="wait">
+                      {isTalking && (
+                        <motion.div
+                          key={currentStep.id}
+                          initial={{ opacity: 0, width: 0, height: 0 }}
+                          animate={{
+                            opacity: 1,
+                            width: "auto",
+                            height: "auto",
+                            transition: {
+                              width: { duration: 0.34, ease: [0.2, 0.8, 0.2, 1] },
+                              height: { duration: 0.34, ease: [0.2, 0.8, 0.2, 1] },
+                              opacity: { duration: 0.24, ease: "easeOut" },
+                            },
+                          }}
+                          exit={{
+                            opacity: 0,
+                            width: 0,
+                            height: 0,
+                            transition: {
+                              width: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+                              height: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+                              opacity: { duration: 0.32, ease: "easeInOut" },
+                            },
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <p className="w-max max-w-[236px] pt-0.5 pb-0.5 text-[12.5px] font-medium leading-snug tracking-tight">
+                            {Array.from(currentStep.message).map((ch, idx) => (
+                              <motion.span
+                                key={`${currentStep.id}-${idx}`}
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{
+                                  duration: 0.2,
+                                  delay: idx * 0.028,
+                                  ease: "easeOut",
+                                }}
+                              >
+                                {ch}
+                              </motion.span>
+                            ))}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </motion.div>
         )}

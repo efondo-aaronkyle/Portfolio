@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaronkyle.dev"),
   title: {
-    default: "Aaron Kyle Efondo | Software Engineer & Web Developer",
-    template: "%s | Aaron Kyle Efondo",
+    default: "Kyle Efondo — Portfolio",
+    template: "%s — Kyle Efondo",
   },
   description:
     "Portfolio of Aaron Kyle Efondo — Full-Stack Software Engineer crafting clean, resilient, and accessible web systems with React, Next.js, and TypeScript.",
@@ -39,17 +39,17 @@ export const metadata: Metadata = {
   authors: [{ name: "Aaron Kyle Efondo", url: "https://github.com/efondo-aaronkyle" }],
   creator: "Aaron Kyle Efondo",
   openGraph: {
-    title: "Aaron Kyle Efondo | Full-Stack Software Engineer",
+    title: "Kyle Efondo — Portfolio",
     description:
       "Crafting modern, accessible, and high-performance web applications with React, Next.js, and TypeScript.",
     url: "https://aaronkyle.dev",
-    siteName: "Aaron Kyle Efondo Portfolio",
+    siteName: "Kyle Efondo — Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aaron Kyle Efondo | Software Engineer",
+    title: "Kyle Efondo — Portfolio",
     description:
       "Full-Stack Software Engineer crafting clean, resilient, and accessible web experiences.",
     creator: "@efondo-aaronkyle",

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "A complete archive of professional certifications and verified credentials earned by Aaron Kyle Efondo.",
   openGraph: {
-    title: "Certifications | Aaron Kyle Efondo",
+    title: "Certifications | Kyle Efondo",
     description:
       "A complete archive of professional certifications and verified credentials earned by Aaron Kyle Efondo.",
     url: "https://aaronkyle.dev/certifications",

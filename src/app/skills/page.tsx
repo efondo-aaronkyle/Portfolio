@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "A complete inventory of programming languages, frameworks, libraries, databases, and developer tools mastered by Aaron Kyle Efondo.",
   openGraph: {
-    title: "Skills | Aaron Kyle Efondo",
+    title: "Skills | Kyle Efondo",
     description:
       "A complete inventory of programming languages, frameworks, libraries, databases, and developer tools mastered by Aaron Kyle Efondo.",
     url: "https://aaronkyle.dev/skills",
