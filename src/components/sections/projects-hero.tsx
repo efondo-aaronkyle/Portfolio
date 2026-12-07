@@ -51,11 +51,20 @@ function getCategoryShortLabel(project: Project): string {
 export function ProjectsHero({ projects }: ProjectsHeroProps) {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [caseStudyOpen, setCaseStudyOpen] = React.useState(false);
+  const [isMobile, setIsMobile] = React.useState(false);
   const cardSwapRef = React.useRef<CardSwapHandle>(null);
 
   const { resolvedTheme } = useTheme();
   const mounted = useMounted();
   const currentTheme = mounted && resolvedTheme === "light" ? "light" : "dark";
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const activeProject = projects[activeIndex] || projects[0];
 
@@ -66,12 +75,12 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
   };
 
   return (
-    <section id="projects-hero" className="relative w-full pt-8 pb-16 border-b border-border/40">
+    <section id="projects-hero" className="relative w-full pt-6 pb-12 sm:pt-8 sm:pb-16 border-b border-border/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-mono text-muted-foreground mb-8"
+          className="flex items-center gap-2 text-xs font-mono text-muted-foreground mb-5 sm:mb-8"
         >
           <Link
             href="/"
@@ -83,112 +92,33 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
           <span className="text-foreground font-medium">Projects</span>
         </nav>
 
-        {/* Hero Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Heading, Subtitle & Interactive List */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <div>
-              {/* Bold Editorial Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-5.5xl font-bold tracking-tight text-foreground leading-[1.08] mb-8">
-                <span>Featured Systems,</span>
-                <br />
-                <span className="italic font-serif font-normal text-primary">
-                  built with purpose.
-                </span>
-              </h1>
-            </div>
-
-            {/* Interactive Numbered Projects Index */}
-            <div className="border-t border-b border-border/50 divide-y divide-border/40">
-              {projects.map((proj, idx) => {
-                const isSelected = idx === activeIndex;
-                const itemNum = String(idx + 1).padStart(2, "0");
-
-                return (
-                  <button
-                    key={proj.id}
-                    type="button"
-                    onClick={() => handleSelectProject(idx)}
-                    onMouseEnter={() => handleSelectProject(idx)}
-                    className={cn(
-                      "w-full py-3.5 sm:py-4 text-left flex items-center justify-between gap-3 transition-all duration-200 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1",
-                      isSelected
-                        ? "text-primary"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                    aria-label={`Select ${proj.title}`}
-                    aria-current={isSelected ? "true" : undefined}
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span
-                        className={cn(
-                          "text-xs font-mono transition-colors shrink-0",
-                          isSelected
-                            ? "text-primary font-bold"
-                            : "text-muted-foreground/60 group-hover:text-foreground"
-                        )}
-                      >
-                        {itemNum}
-                      </span>
-                      <span
-                        className={cn(
-                          "text-sm sm:text-base font-semibold tracking-tight truncate transition-colors",
-                          isSelected
-                            ? "text-foreground"
-                            : "text-muted-foreground group-hover:text-foreground"
-                        )}
-                      >
-                        {proj.title}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <Badge
-                        variant={isSelected ? "default" : "outline"}
-                        className="text-[10px] font-mono hidden sm:inline-flex"
-                      >
-                        {getCategoryShortLabel(proj)}
-                      </Badge>
-                      <ArrowUpRight
-                        className={cn(
-                          "size-3.5 sm:size-4 transition-all duration-200",
-                          isSelected
-                            ? "text-primary translate-x-0.5 -translate-y-0.5 opacity-100"
-                            : "opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        )}
-                      />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Quick jump to complete archive */}
-            <div className="mt-8 pt-2">
-              <a
-                href="#archive"
-                className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors group"
-              >
-                <span>View all projects</span>
-                <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" />
-              </a>
-            </div>
+        {/* Hero Main Grid: Headline -> CardSwap -> Index on Mobile/Tablet; 2-Column Split on Desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-x-10 lg:gap-y-0 items-start">
+          {/* Block 1: Bold Editorial Headline */}
+          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+            <h1 className="text-3xl sm:text-5xl lg:text-5.5xl font-bold tracking-tight text-foreground leading-[1.08] mb-0 lg:mb-8">
+              <span>Featured Systems,</span>
+              <br />
+              <span className="italic font-serif font-normal text-primary">
+                built with purpose.
+              </span>
+            </h1>
           </div>
 
-          {/* Right Column: 3D Interactive CardStack via React Bits CardSwap */}
-          <div className="lg:col-span-7 relative flex items-stretch">
-            {/* 3D Interactive CardStack Container eating reclaimed space */}
-            <div className="w-full flex-1 flex items-center justify-center min-h-[500px] sm:min-h-[560px]">
+          {/* Block 2: 3D Interactive CardStack (Directly under headline on Mobile/Tablet, Right Column on Desktop) */}
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 relative flex items-stretch lg:self-stretch">
+            {/* 3D Interactive CardStack Container */}
+            <div className="w-full flex-1 flex items-center justify-center h-[285px] sm:h-[410px] md:h-[460px] lg:h-auto lg:min-h-[560px]">
               <CardSwap
                 ref={cardSwapRef}
                 theme={currentTheme}
                 width={500}
                 height={350}
-                cardDistance={46}
-                verticalDistance={36}
-                depth={68}
+                cardDistance={isMobile ? 24 : 46}
+                verticalDistance={isMobile ? 22 : 36}
+                depth={isMobile ? 48 : 68}
                 skewAmount={4}
-                visibleCards={4}
+                visibleCards={isMobile ? 3 : 4}
                 delay={4500}
                 autoplay={false}
                 pauseOnHover={true}
@@ -199,7 +129,7 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                   }
                 }}
                 onChange={(index) => setActiveIndex(index)}
-                className="w-full h-full flex items-center justify-center cursor-pointer"
+                className="w-full h-full cursor-pointer"
               >
                 {projects.map((proj) => (
                   <Card
@@ -385,9 +315,9 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                       )}
                     </div>
 
-                    {/* Card Footer: Complete Tech Stack Badges */}
-                    <div className="flex flex-wrap items-center gap-1">
-                      {proj.techStack.map((tech) => (
+                    {/* Card Footer: Compact Single-Row Tech Stack Badges (prevents bottom clipping) */}
+                    <div className="flex flex-wrap items-center gap-1 overflow-hidden">
+                      {proj.techStack.slice(0, 5).map((tech) => (
                         <Badge
                           key={tech}
                           variant="outline"
@@ -397,6 +327,14 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                           <span>{tech}</span>
                         </Badge>
                       ))}
+                      {proj.techStack.length > 5 && (
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] font-mono bg-muted/50 text-muted-foreground py-0.5 px-2"
+                        >
+                          +{proj.techStack.length - 5}
+                        </Badge>
+                      )}
                     </div>
                   </Card>
                 ))}
@@ -439,6 +377,84 @@ export function ProjectsHero({ projects }: ProjectsHeroProps) {
                   );
                 })}
               </div>
+            </div>
+          </div>
+
+          {/* Block 3: Interactive Numbered Projects Index + Quick Jump (Below CardSwap on Mobile/Tablet, Left Col Row 2 on Desktop) */}
+          <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 flex flex-col justify-between">
+            <div className="border-t border-b border-border/50 divide-y divide-border/40">
+              {projects.map((proj, idx) => {
+                const isSelected = idx === activeIndex;
+                const itemNum = String(idx + 1).padStart(2, "0");
+
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    onClick={() => handleSelectProject(idx)}
+                    onMouseEnter={() => handleSelectProject(idx)}
+                    className={cn(
+                      "w-full py-3 sm:py-3.5 lg:py-4 text-left flex items-center justify-between gap-3 transition-all duration-200 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm px-1",
+                      isSelected
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                    aria-label={`Select ${proj.title}`}
+                    aria-current={isSelected ? "true" : undefined}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span
+                        className={cn(
+                          "text-xs font-mono transition-colors shrink-0",
+                          isSelected
+                            ? "text-primary font-bold"
+                            : "text-muted-foreground/60 group-hover:text-foreground"
+                        )}
+                      >
+                        {itemNum}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-sm sm:text-base font-semibold tracking-tight truncate transition-colors",
+                          isSelected
+                            ? "text-foreground"
+                            : "text-muted-foreground group-hover:text-foreground"
+                        )}
+                      >
+                        {proj.title}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Badge
+                        variant={isSelected ? "default" : "outline"}
+                        className="text-[10px] font-mono hidden sm:inline-flex"
+                      >
+                        {getCategoryShortLabel(proj)}
+                      </Badge>
+                      <ArrowUpRight
+                        className={cn(
+                          "size-3.5 sm:size-4 transition-all duration-200",
+                          isSelected
+                            ? "text-primary translate-x-0.5 -translate-y-0.5 opacity-100"
+                            : "opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        )}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Quick jump to complete archive */}
+            <div className="mt-6 lg:mt-8 pt-2">
+              <a
+                href="#archive"
+                className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors group"
+              >
+                <span>View all projects</span>
+                <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" />
+              </a>
             </div>
           </div>
         </div>
