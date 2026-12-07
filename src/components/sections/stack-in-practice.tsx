@@ -104,7 +104,7 @@ export function StackInPractice() {
   const currentPlatformProject = PLATFORM_PROJECTS[0];
 
   return (
-    <div className="w-full flex flex-col gap-20">
+    <div className="w-full flex flex-col gap-12 sm:gap-16 lg:gap-20">
       {/* =========================================================================
           SECTION 01: Web Application Development
          ========================================================================= */}
@@ -112,15 +112,15 @@ export function StackInPractice() {
         {/* Subtle Decorative Background Glow */}
         <div className="pointer-events-none absolute -left-20 top-0 size-96 rounded-full bg-primary/5 blur-3xl" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
           {/* Left Column: Number + Title + Stack + Interactive Projects List */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-4 sm:gap-5">
-                <span className="text-5xl sm:text-6xl font-black font-sans tracking-tighter select-none bg-gradient-to-br from-primary via-primary/90 to-primary/30 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] shrink-0">
+          <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5 lg:gap-6">
+            <div className="flex flex-col gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-3.5 sm:gap-5">
+                <span className="text-4xl sm:text-5xl lg:text-6xl font-black font-sans tracking-tighter select-none bg-gradient-to-br from-primary via-primary/90 to-primary/30 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] shrink-0">
                   01
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
                   Web Application Development
                 </h3>
               </div>
@@ -130,7 +130,7 @@ export function StackInPractice() {
             </div>
 
             {/* Core Tech Stack Badges */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
               {[
                 { name: "React", icon: "React" },
                 { name: "JavaScript", icon: "JavaScript" },
@@ -152,17 +152,40 @@ export function StackInPractice() {
             </div>
 
             {/* Practices Tagline */}
-            <div className="text-[11px] font-mono text-muted-foreground/80 tracking-wide border-b border-border/40 pb-4">
+            <div className="text-[11px] font-mono text-muted-foreground/80 tracking-wide border-b border-border/40 pb-3.5 lg:pb-4">
               responsive interfaces / reusable components / accessible layouts
             </div>
 
-            {/* Interactive "USED IN" List (Image 2 style) */}
-            <div className="flex flex-col gap-1 pt-1">
-              <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground/80 mb-1">
+            {/* Interactive "USED IN" Switcher: Compact Horizontal Pills on < lg, Vertical List on lg+ */}
+            <div className="flex flex-col gap-2 lg:gap-1 pt-0.5 lg:pt-1">
+              <span className="text-[10.5px] lg:text-xs font-mono uppercase tracking-widest text-muted-foreground/80 lg:mb-1">
                 Used In
               </span>
 
-              <div className="flex flex-col divide-y divide-border/40 border-t border-b border-border/40">
+              {/* Mobile & Tablet Compact Pill Switcher (< lg) */}
+              <div className="flex lg:hidden flex-wrap items-center gap-1.5">
+                {WEB_PROJECTS.map((proj, idx) => {
+                  const isSelected = selectedWebIndex === idx;
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      onClick={() => setSelectedWebIndex(idx)}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer select-none",
+                        isSelected
+                          ? "bg-primary text-primary-foreground border-primary shadow-xs font-semibold"
+                          : "bg-card/60 border-border/60 text-muted-foreground hover:text-foreground hover:border-border"
+                      )}
+                    >
+                      <span>{proj.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Vertical Interactive List (lg+) */}
+              <div className="hidden lg:flex flex-col divide-y divide-border/40 border-t border-b border-border/40">
                 {WEB_PROJECTS.map((proj, idx) => {
                   const isSelected = selectedWebIndex === idx;
 
@@ -214,22 +237,22 @@ export function StackInPractice() {
             >
               <div className="w-full rounded-2xl border border-border bg-card dark:bg-[#141418]/95 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-foreground/30 hover:shadow-foreground/5 hover:shadow-2xl">
                 {/* Browser Header / Safari Chrome Bar */}
-                <div className="px-4 py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-3">
+                <div className="px-3 py-2 sm:px-4 sm:py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-2.5 sm:gap-3">
                   {/* Traffic Light Window Controls */}
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="size-3 rounded-full bg-red-500/80 border border-red-600/40 inline-block" />
-                    <span className="size-3 rounded-full bg-yellow-500/80 border border-yellow-600/40 inline-block" />
-                    <span className="size-3 rounded-full bg-green-500/80 border border-green-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-red-500/80 border border-red-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-yellow-500/80 border border-yellow-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-green-500/80 border border-green-600/40 inline-block" />
                   </div>
 
                   {/* URL Address Bar */}
-                  <div className="flex-1 max-w-md mx-auto flex items-center justify-center gap-2 px-3 py-1 rounded-lg bg-background dark:bg-background/60 border border-border/60 dark:border-border/50 text-[11px] font-mono text-foreground/80 dark:text-muted-foreground select-none truncate shadow-xs">
+                  <div className="flex-1 max-w-md mx-auto flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-lg bg-background dark:bg-background/60 border border-border/60 dark:border-border/50 text-[10.5px] sm:text-[11px] font-mono text-foreground/80 dark:text-muted-foreground select-none truncate shadow-xs">
                     <Lock className="size-3 text-emerald-600 dark:text-emerald-500 shrink-0" />
                     <span className="truncate">{currentWebProject.url}</span>
                   </div>
 
                   {/* Balanced spacer for centered URL bar */}
-                  <div className="w-10 shrink-0" aria-hidden="true" />
+                  <div className="hidden sm:block w-10 shrink-0" aria-hidden="true" />
                 </div>
 
                 {/* Viewport Screen with Crossfade Animation */}
@@ -257,9 +280,9 @@ export function StackInPractice() {
             </TiltedCard>
 
             {/* Mockup Bottom Controls & Case Study Jump */}
-            <div className="px-2 pt-1 flex items-center justify-end gap-3 text-xs">
+            <div className="px-1 sm:px-2 pt-1 flex items-center justify-between sm:justify-end gap-3 text-xs">
               {/* Action Links */}
-              <div className="flex items-center gap-4">
+              <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
                 {currentWebProject.githubUrl && (
                   <Link
                     href={currentWebProject.githubUrl}
@@ -287,8 +310,8 @@ export function StackInPractice() {
       {/* =========================================================================
           SECTION 02: Full-Stack Platforms & Transactional Systems
          ========================================================================= */}
-      <section className="relative w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <section className="relative w-full pt-10 border-t border-border/40 lg:pt-0 lg:border-t-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
           {/* Left Column: Device Showcase Frame with ReactBits 3D Tilt */}
           <div className="lg:col-span-7 flex flex-col gap-3 order-2 lg:order-1">
             <TiltedCard
@@ -298,19 +321,19 @@ export function StackInPractice() {
             >
               <div className="w-full rounded-2xl border border-border bg-card dark:bg-[#141418]/95 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-foreground/30 hover:shadow-foreground/5 hover:shadow-2xl">
                 {/* App Frame Header */}
-                <div className="px-4 py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-3">
+                <div className="px-3 py-2 sm:px-4 sm:py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-2.5 sm:gap-3">
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="size-3 rounded-full bg-red-500/80 border border-red-600/40 inline-block" />
-                    <span className="size-3 rounded-full bg-yellow-500/80 border border-yellow-600/40 inline-block" />
-                    <span className="size-3 rounded-full bg-green-500/80 border border-green-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-red-500/80 border border-red-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-yellow-500/80 border border-yellow-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-green-500/80 border border-green-600/40 inline-block" />
                   </div>
 
-                  <div className="flex-1 max-w-xs mx-auto flex items-center justify-center gap-2 px-3 py-1 rounded-lg bg-background dark:bg-background/60 border border-border/60 dark:border-border/50 text-[11px] font-mono text-foreground/80 dark:text-muted-foreground select-none truncate shadow-xs">
+                  <div className="flex-1 max-w-xs mx-auto flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-lg bg-background dark:bg-background/60 border border-border/60 dark:border-border/50 text-[10.5px] sm:text-[11px] font-mono text-foreground/80 dark:text-muted-foreground select-none truncate shadow-xs">
                     <span className="truncate">love-cee-pos.app — Live Inventory</span>
                   </div>
 
                   {/* Balanced spacer for centered title bar */}
-                  <div className="w-10 shrink-0" aria-hidden="true" />
+                  <div className="hidden sm:block w-10 shrink-0" aria-hidden="true" />
                 </div>
 
                 {/* Viewport Screen */}
@@ -327,8 +350,8 @@ export function StackInPractice() {
             </TiltedCard>
 
             {/* Bottom Project Details Bar */}
-            <div className="px-2 pt-1 flex items-center justify-end gap-3 text-xs">
-              <div className="flex items-center gap-4">
+            <div className="px-1 sm:px-2 pt-1 flex items-center justify-between sm:justify-end gap-3 text-xs">
+              <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
                 <Link
                   href={currentPlatformProject.githubUrl}
                   target="_blank"
@@ -350,13 +373,13 @@ export function StackInPractice() {
           </div>
 
           {/* Right Column: Number + Title + Details + Practices */}
-          <div className="lg:col-span-5 flex flex-col gap-6 order-1 lg:order-2">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-4 sm:gap-5">
-                <span className="text-5xl sm:text-6xl font-black font-sans tracking-tighter select-none bg-gradient-to-br from-primary via-primary/90 to-primary/30 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] shrink-0">
+          <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5 lg:gap-6 order-1 lg:order-2">
+            <div className="flex flex-col gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-3.5 sm:gap-5">
+                <span className="text-4xl sm:text-5xl lg:text-6xl font-black font-sans tracking-tighter select-none bg-gradient-to-br from-primary via-primary/90 to-primary/30 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] shrink-0">
                   02
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
                   Full-Stack Platforms & Business Systems
                 </h3>
               </div>
@@ -366,7 +389,7 @@ export function StackInPractice() {
             </div>
 
             {/* Core Tech Stack Badges */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
               {[
                 { name: "Node.js", icon: "Node.js" },
                 { name: "Express.js", icon: "Express.js" },
@@ -399,16 +422,16 @@ export function StackInPractice() {
       {/* =========================================================================
           SECTION 03: Automation, CLI Tools & Cloud Infrastructure
          ========================================================================= */}
-      <section className="relative w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <section className="relative w-full pt-10 border-t border-border/40 lg:pt-0 lg:border-t-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
           {/* Left Column: Number + Title + Stack + Description */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-4 sm:gap-5">
-                <span className="text-5xl sm:text-6xl font-black font-sans tracking-tighter select-none bg-gradient-to-br from-primary via-primary/90 to-primary/30 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] shrink-0">
+          <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5 lg:gap-6">
+            <div className="flex flex-col gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-3.5 sm:gap-5">
+                <span className="text-4xl sm:text-5xl lg:text-6xl font-black font-sans tracking-tighter select-none bg-gradient-to-br from-primary via-primary/90 to-primary/30 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] shrink-0">
                   03
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
                   Automation, Developer Tools & Cloud CI/CD
                 </h3>
               </div>
@@ -418,7 +441,7 @@ export function StackInPractice() {
             </div>
 
             {/* Core Tech Stack Badges */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
               {[
                 { name: "Python", icon: "Python" },
                 { name: "Notion API", icon: "Notion" },
@@ -454,19 +477,19 @@ export function StackInPractice() {
             >
               <div className="w-full rounded-2xl border border-border bg-card dark:bg-[#141418]/95 shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-md transition-all hover:border-foreground/30 hover:shadow-foreground/5 hover:shadow-2xl">
                 {/* Window Chrome Header */}
-                <div className="px-4 py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-3">
+                <div className="px-3 py-2 sm:px-4 sm:py-3 border-b border-border/60 bg-muted/60 dark:bg-muted/20 flex items-center justify-between gap-2.5 sm:gap-3">
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="size-3 rounded-full bg-red-500/80 border border-red-600/40 inline-block" />
-                    <span className="size-3 rounded-full bg-yellow-500/80 border border-yellow-600/40 inline-block" />
-                    <span className="size-3 rounded-full bg-green-500/80 border border-green-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-red-500/80 border border-red-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-yellow-500/80 border border-yellow-600/40 inline-block" />
+                    <span className="size-2.5 sm:size-3 rounded-full bg-green-500/80 border border-green-600/40 inline-block" />
                   </div>
 
-                  <div className="flex-1 max-w-xs mx-auto flex items-center justify-center gap-2 px-3 py-1 rounded-lg bg-background dark:bg-background/60 border border-border/60 dark:border-border/50 text-[11px] font-mono text-foreground/80 dark:text-muted-foreground select-none truncate shadow-xs">
+                  <div className="flex-1 max-w-xs mx-auto flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-lg bg-background dark:bg-background/60 border border-border/60 dark:border-border/50 text-[10.5px] sm:text-[11px] font-mono text-foreground/80 dark:text-muted-foreground select-none truncate shadow-xs">
                     <span className="truncate">notion_task.py — Automation Tool</span>
                   </div>
 
                   {/* Balanced spacer for centered title bar */}
-                  <div className="w-10 shrink-0" aria-hidden="true" />
+                  <div className="hidden sm:block w-10 shrink-0" aria-hidden="true" />
                 </div>
 
                 {/* Viewport: Full Real Screenshot */}
@@ -483,8 +506,8 @@ export function StackInPractice() {
             </TiltedCard>
 
             {/* Bottom Footer */}
-            <div className="px-2 pt-1 flex items-center justify-end gap-3 text-xs">
-              <div className="flex items-center gap-4">
+            <div className="px-1 sm:px-2 pt-1 flex items-center justify-between sm:justify-end gap-3 text-xs">
+              <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
                 <Link
                   href="https://github.com/Aaron-El/notion-task-script"
                   target="_blank"

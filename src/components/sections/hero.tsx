@@ -20,6 +20,15 @@ export function HeroSection() {
   const { personalInfo } = portfolioData;
   const { resolvedTheme } = useTheme();
   const mounted = useMounted();
+  const [isDesktop, setIsDesktop] = React.useState(true);
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const githubUrl = personalInfo.socials.find((s) => s.icon === "github")?.url;
   const linkedinUrl = personalInfo.socials.find((s) => s.icon === "linkedin")?.url;
@@ -44,7 +53,7 @@ export function HeroSection() {
   return (
     <section
       id="about"
-      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center overflow-hidden pt-12 pb-16 sm:pb-20"
+      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center overflow-hidden pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20"
     >
       {/* Background Particles Canvas */}
       <Particles
@@ -55,22 +64,22 @@ export function HeroSection() {
         refresh={mounted}
       />
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-3 sm:gap-4">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-5 sm:gap-6 lg:gap-4">
         {/* Top Hero Grid: Copy & Portrait */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
           {/* Left Column: Intro Copy & CTAs */}
-          <div className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-6">
+          <div className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-5 sm:gap-6">
             {/* Main Headline with React Bits TechText */}
             <BlurFade delay={0.12} className="w-full">
-              <div className="-ml-6 w-[calc(100%+1.5rem)] h-[130px] sm:h-[155px] lg:h-[170px] relative">
+              <div className="w-full lg:-ml-6 lg:w-[calc(100%+1.5rem)] h-[108px] sm:h-[132px] lg:h-[170px] relative">
                 <TechText
                   text={"I build modern web\napplications."}
                   fontWeight={800}
                   fontSize={58}
                   letterSpacing={-0.03}
-                  align="left"
-                  paddingX={24}
-                  paddingY={20}
+                  align={isDesktop ? "left" : "center"}
+                  paddingX={isDesktop ? 24 : 8}
+                  paddingY={isDesktop ? 20 : 12}
                   reveal="letter"
                   dashLength={4}
                   dashGap={2}
@@ -98,13 +107,13 @@ export function HeroSection() {
             <BlurFade delay={0.24}>
               <div
                 data-tour="hero-ctas"
-                className="flex flex-wrap items-center justify-center lg:justify-start gap-3"
+                className="flex flex-nowrap sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3"
               >
                 <Link
                   href="#projects"
                   className={cn(
                     buttonVariants({ size: "lg" }),
-                    "gap-2 font-medium px-6 shadow-sm hover:shadow transition-all"
+                    "gap-2 font-medium px-4 sm:px-6 whitespace-nowrap shadow-sm hover:shadow transition-all"
                   )}
                 >
                   <span>Explore Projects</span>
@@ -117,7 +126,7 @@ export function HeroSection() {
                   rel="noopener noreferrer"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "lg" }),
-                    "gap-2 font-medium px-6 hover:bg-accent transition-all cursor-pointer"
+                    "gap-2 font-medium px-4 sm:px-6 whitespace-nowrap hover:bg-accent transition-all cursor-pointer"
                   )}
                 >
                   <FileText className="size-4" />
@@ -178,7 +187,7 @@ export function HeroSection() {
 
           {/* Right Column: Rectangular Portrait with React Bits TiltedCard & CircularText Overlay */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <BlurFade delay={0.16} className="w-full max-w-xs sm:max-w-[340px]">
+            <BlurFade delay={0.16} className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[340px]">
               {/* React Bits 3D Tilted Card Container */}
               <TiltedCard
                 rotateAmplitude={8}
@@ -235,18 +244,33 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Bottom Metadata Section: Two Separate Column Dividers */}
+        {/* Bottom Metadata Section: Reordered on Mobile/Tablet so Name & Based In sit directly under the Portrait */}
         <BlurFade delay={0.32} className="w-full">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column: Separate Horizontal Border + Core Stack */}
-            <div className="lg:col-span-7 border-t border-border pt-3 sm:pt-3.5 flex flex-col sm:flex-row items-start gap-3 sm:gap-6">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+            {/* Left Column: Core Stack (Centered & Balanced on Mobile/Tablet, Two-Row Left-Aligned on Desktop) */}
+            <div className="lg:col-span-7 w-full max-w-md mx-auto lg:max-w-none lg:mx-0 border-t border-border/60 lg:border-border pt-5 lg:pt-3.5 flex flex-col lg:flex-row items-center lg:items-start gap-3.5 lg:gap-6">
               <span
                 data-tour="hero-stack"
-                className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold sm:pt-0.5 shrink-0"
+                className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold lg:pt-0.5 shrink-0"
               >
                 Core Stack
               </span>
-              <div className="flex flex-col gap-2.5">
+
+              {/* Mobile & Tablet: Single Centered Wrapping Row (3+3 on phones, 1 row on tablets) */}
+              <div className="flex lg:hidden flex-wrap items-center justify-center gap-x-5 gap-y-2.5">
+                {coreStack.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-foreground/90 hover:text-foreground transition-colors cursor-default"
+                  >
+                    <tech.icon className="size-4.5 shrink-0 transition-transform duration-200 group-hover:scale-110 drop-shadow-2xs" />
+                    <span className="tracking-tight">{tech.name}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop: Original Two-Row Left-Aligned Layout */}
+              <div className="hidden lg:flex flex-col gap-2.5">
                 {coreStackRows.map((row, rowIndex) => (
                   <div key={rowIndex} className="flex flex-wrap items-center gap-x-5 gap-y-2">
                     {row.map((tech) => (
@@ -263,9 +287,9 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Right Column: Separate Horizontal Border Under the Photo + Name & Based In */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="w-full max-w-xs sm:max-w-[340px] border-t border-border pt-3 sm:pt-3.5 flex items-center justify-between sm:justify-start gap-8 sm:gap-12">
+            {/* Right Column: Directly Under the Portrait on Mobile/Tablet (No Top Border), Desktop Keeps Separate Divider */}
+            <div className="order-first lg:order-none lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[340px] lg:border-t lg:border-border pt-0 lg:pt-3.5 flex items-center justify-between lg:justify-start gap-6 sm:gap-10 lg:gap-12">
                 <div data-tour="hero-name" className="flex flex-col gap-0.5">
                   <span className="text-[11px] font-mono tracking-widest text-muted-foreground uppercase font-semibold">
                     Name

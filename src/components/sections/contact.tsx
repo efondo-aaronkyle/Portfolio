@@ -102,11 +102,45 @@ export function ContactSection() {
   const messageValue = watch("message") || "";
   const charCount = messageValue.length;
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    toast.success("Copied to clipboard");
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    const email = personalInfo.email;
+    let didCopy = false;
+
+    try {
+      if (navigator.clipboard?.writeText && document.hasFocus()) {
+        await navigator.clipboard.writeText(email);
+        didCopy = true;
+      }
+    } catch {
+      didCopy = false;
+    }
+
+    if (!didCopy) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = email;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+        document.body.appendChild(textarea);
+        textarea.select();
+        didCopy = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        didCopy = false;
+      }
+    }
+
+    if (didCopy) {
+      setCopied(true);
+      toast.success("Copied to clipboard");
+      setTimeout(() => setCopied(false), 2000);
+    } else if (document.hasFocus()) {
+      toast.error("Couldn't copy automatically", {
+        description: `Please copy manually: ${email}`,
+      });
+    }
   };
 
   const handleSelectTopic = (topic: string) => {
@@ -192,7 +226,7 @@ export function ContactSection() {
   const particleColor = mounted && resolvedTheme === "dark" ? "#a0a0a8" : "#737373";
 
   return (
-    <section id="contact" className="relative py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full overflow-hidden">
+    <section id="contact" className="relative pt-14 pb-20 sm:pt-16 sm:pb-20 lg:py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full overflow-hidden">
       {/* Ambient background particles */}
       <Particles
         className="absolute inset-0 -z-10 pointer-events-none opacity-25"
@@ -204,14 +238,14 @@ export function ContactSection() {
 
       {/* Section Header */}
       <BlurFade delay={0.05}>
-        <div className="flex flex-col gap-2 mb-8">
+        <div className="flex flex-col gap-1.5 sm:gap-2 mb-5 sm:mb-8">
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
             <span>{contact.eyebrow || "Get in touch"}</span>
           </div>
 
           {/* Headline */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
             {contact.heading}
           </h2>
         </div>
@@ -266,7 +300,7 @@ export function ContactSection() {
                   <span className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground font-semibold">
                     Social profiles
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                  <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-3.5 sm:gap-y-4">
                     {socialChannels.map((item) => {
                       const IconComponent = item.icon;
                       return (
@@ -275,10 +309,10 @@ export function ContactSection() {
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex items-center justify-between gap-3 py-1 transition-colors"
+                          className="group flex items-center justify-between gap-2 sm:gap-3 py-1 transition-colors min-w-0"
                         >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <IconComponent className="size-5 text-foreground/80 group-hover:text-foreground transition-colors shrink-0" />
+                          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                            <IconComponent className="size-4.5 sm:size-5 text-foreground/80 group-hover:text-foreground transition-colors shrink-0" />
                             <div className="flex flex-col min-w-0">
                               <span className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors truncate">
                                 {item.name}
@@ -319,7 +353,7 @@ export function ContactSection() {
             </div>
 
             {/* Right Column: Interactive Contact Form (6 cols on desktop) */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-6 pt-6 border-t border-border/50 lg:pt-0 lg:border-t-0 flex flex-col justify-between gap-6">
               <form
                 suppressHydrationWarning
                 onSubmit={handleSubmit(onSubmit)}
@@ -331,7 +365,7 @@ export function ContactSection() {
                       What&apos;s on your mind?{" "}
                       <span className="text-muted-foreground text-[11px] font-normal">(optional)</span>
                     </span>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {INTENT_TOPICS.map((topic) => {
                         const isSelected = selectedTopic === topic;
                         return (
@@ -340,7 +374,7 @@ export function ContactSection() {
                             type="button"
                             onClick={() => handleSelectTopic(topic)}
                             className={cn(
-                              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border",
+                              "inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11.5px] sm:text-xs font-medium transition-all cursor-pointer border",
                               isSelected
                                 ? "bg-foreground text-background border-foreground shadow-xs font-semibold"
                                 : "bg-background/40 text-muted-foreground border-border/50 hover:border-border hover:text-foreground hover:bg-muted/40"
@@ -465,12 +499,12 @@ export function ContactSection() {
                   </div>
 
                   {/* Action Row: Send Button */}
-                  <div className="flex justify-end">
+                  <div className="flex justify-end pt-1 sm:pt-0">
                     <Button
                       type="submit"
                       disabled={isSubmitting || isSent}
                       className={cn(
-                        "group relative h-9 px-4 rounded-lg font-semibold text-xs cursor-pointer shadow-sm transition-all duration-300 overflow-hidden min-w-[138px]",
+                        "group relative w-full sm:w-auto h-10 sm:h-9 px-4 rounded-lg font-semibold text-xs cursor-pointer shadow-sm transition-all duration-300 overflow-hidden min-w-[138px]",
                         isSent
                           ? "bg-emerald-600 hover:bg-emerald-600 text-white border-emerald-500 shadow-emerald-500/25 ring-2 ring-emerald-500/20"
                           : "hover:shadow-md"
@@ -522,7 +556,7 @@ export function ContactSection() {
           </div>
 
           {/* Horizontally Aligned Bottom Row: Local Time & Availability SLA */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-8 text-xs font-mono text-muted-foreground">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 border-t border-border/40 pt-5 mt-6 lg:border-t-0 lg:mt-0 lg:pt-8 text-xs font-mono text-muted-foreground text-center sm:text-left">
             {/* Left: Local Time */}
             <div className="flex items-center gap-2">
               <span className="uppercase tracking-wider text-[10px] font-semibold text-muted-foreground/80">

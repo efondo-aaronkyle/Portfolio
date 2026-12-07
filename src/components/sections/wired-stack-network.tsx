@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/hooks/use-mounted";
 import { getTechIcon } from "@/components/sections/projects";
@@ -55,6 +55,8 @@ export function WiredStackNetwork() {
 
   const [hoveredTool, setHoveredTool] = useState<string | null>(null);
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
+  const [selectedTool, setSelectedTool] = useState<string | null>(null);
+  const [selectedProject, setSelectedProject] = useState<string | null>(null);
   const [paths, setPaths] = useState<
     {
       id: string;
@@ -67,9 +69,26 @@ export function WiredStackNetwork() {
 
   const { projects } = portfolioData;
 
-  // Active hover item (pure hover behavior, no click lock)
-  const activeTool = hoveredTool;
-  const activeProject = hoveredProject;
+  // Hover takes precedence on desktop; tap selection powers phones & touch tablets
+  const activeTool = hoveredTool ?? selectedTool;
+  const activeProject = hoveredProject ?? selectedProject;
+
+  const handleToggleTool = (toolId: string) => {
+    setSelectedProject(null);
+    setSelectedTool((prev) => (prev === toolId ? null : toolId));
+  };
+
+  const handleToggleProject = (projectId: string) => {
+    setSelectedTool(null);
+    setSelectedProject((prev) => (prev === projectId ? null : projectId));
+  };
+
+  const clearSelection = () => {
+    setSelectedTool(null);
+    setSelectedProject(null);
+    setHoveredTool(null);
+    setHoveredProject(null);
+  };
 
   // Build all connections
   const connections: Connection[] = React.useMemo(() => {
@@ -207,17 +226,214 @@ export function WiredStackNetwork() {
 
   const hasAnyHover = Boolean(activeTool || activeProject);
 
+  const activeToolMeta = activeTool
+    ? [...INTERFACE_TOOLS, ...BACKEND_TOOLS].find((t) => t.id === activeTool)
+    : null;
+  const activeProjectMeta = activeProject
+    ? projects.find((p) => p.id === activeProject)
+    : null;
+
   return (
     <div className="relative w-full select-none">
-      {/* 3-Column Interactive Wired Canvas */}
+      {/* Compact Tap-Interactive Explorer for Mobile & Tablet (< lg) */}
+      <div className="lg:hidden flex flex-col gap-5">
+        {/* Top Interactive Hint / Active Selection Status (directly below the 3 tabs) */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11px] font-mono text-muted-foreground truncate">
+            {activeToolMeta
+              ? `Connected to ${activeToolMeta.name} (${activeToolMeta.projectIds.length} ${activeToolMeta.projectIds.length === 1 ? "project" : "projects"})`
+              : activeProjectMeta
+              ? `Stack used in ${activeProjectMeta.title}`
+              : "Tap any skill or project to trace connections."}
+          </span>
+          {hasAnyHover && (
+            <button
+              type="button"
+              onClick={clearSelection}
+              className="inline-flex items-center gap-1 text-[11px] font-mono text-primary hover:underline cursor-pointer shrink-0"
+            >
+              <span>Clear</span>
+              <X className="size-3" />
+            </button>
+          )}
+        </div>
+
+        {/* Open Skill Chip Groups (no outer card container) */}
+        <div className="flex flex-col gap-4">
+          {/* Frontend & UI Chips */}
+          <div className="flex flex-col gap-2">
+            <span className="text-[10.5px] font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+              Frontend & UI
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {INTERFACE_TOOLS.map((tool) => {
+                const isHighlighted = isToolHighlighted(tool.id);
+                const isDimmed = hasAnyHover && !isHighlighted;
+                const isSelected = activeTool === tool.id;
+
+                return (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    onClick={() => handleToggleTool(tool.id)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer",
+                      isSelected
+                        ? "border-primary bg-primary/15 text-foreground shadow-xs ring-1 ring-primary/30 font-semibold"
+                        : isHighlighted
+                        ? "border-primary/70 bg-card text-foreground shadow-2xs"
+                        : isDimmed
+                        ? "border-border/40 bg-card/30 text-muted-foreground opacity-45"
+                        : "border-border/70 bg-card/80 text-foreground/90 hover:border-border"
+                    )}
+                  >
+                    <span className="size-4 flex items-center justify-center shrink-0 [&_svg]:size-3.5">
+                      {getTechIcon(tool.name)}
+                    </span>
+                    <span>{tool.name}</span>
+                    <span
+                      className={cn(
+                        "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full text-[10px] font-mono font-bold",
+                        isHighlighted
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
+                      {tool.projectIds.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Backend & Data Chips */}
+          <div className="flex flex-col gap-2">
+            <span className="text-[10.5px] font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+              Backend & Data
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {BACKEND_TOOLS.map((tool) => {
+                const isHighlighted = isToolHighlighted(tool.id);
+                const isDimmed = hasAnyHover && !isHighlighted;
+                const isSelected = activeTool === tool.id;
+
+                return (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    onClick={() => handleToggleTool(tool.id)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer",
+                      isSelected
+                        ? "border-primary bg-primary/15 text-foreground shadow-xs ring-1 ring-primary/30 font-semibold"
+                        : isHighlighted
+                        ? "border-primary/70 bg-card text-foreground shadow-2xs"
+                        : isDimmed
+                        ? "border-border/40 bg-card/30 text-muted-foreground opacity-45"
+                        : "border-border/70 bg-card/80 text-foreground/90 hover:border-border"
+                    )}
+                  >
+                    <span className="size-4 flex items-center justify-center shrink-0 [&_svg]:size-3.5">
+                      {getTechIcon(tool.name)}
+                    </span>
+                    <span>{tool.name}</span>
+                    <span
+                      className={cn(
+                        "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full text-[10px] font-mono font-bold",
+                        isHighlighted
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
+                      {tool.projectIds.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Connected Projects List */}
+        <div className="flex flex-col gap-2.5">
+          <span className="text-[10.5px] font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+            Projects
+          </span>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {projects.map((proj) => {
+              const isHighlighted = isProjectHighlighted(proj.id);
+              const isDimmed = hasAnyHover && !isHighlighted;
+              const isSelected = activeProject === proj.id;
+
+              return (
+                <div
+                  key={proj.id}
+                  onClick={() => handleToggleProject(proj.id)}
+                  className={cn(
+                    "group relative w-full p-2.5 rounded-xl border transition-all duration-200 bg-card/85 shadow-2xs cursor-pointer",
+                    isSelected
+                      ? "border-primary bg-card shadow-md ring-1 ring-primary/40"
+                      : isHighlighted
+                      ? "border-primary/80 bg-card shadow-sm ring-1 ring-primary/20"
+                      : isDimmed
+                      ? "border-border/40 bg-card/35 opacity-45"
+                      : "border-border/70 hover:border-border"
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2.5 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      <div className="relative w-14 h-8 rounded-md overflow-hidden border border-border/70 bg-muted shrink-0 shadow-2xs">
+                        {proj.image ? (
+                          <Image
+                            src={proj.image}
+                            alt={proj.title}
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <div className="size-full flex items-center justify-center text-[10px] font-mono text-muted-foreground">
+                            UI
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="text-xs font-bold text-foreground tracking-tight truncate">
+                          {proj.title}
+                        </h4>
+                        <p className="text-[10px] font-mono text-muted-foreground truncate">
+                          {proj.focus || "Web Application"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/projects?id=${proj.id}#${proj.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`View ${proj.title} case study`}
+                      className="text-muted-foreground hover:text-primary transition-colors shrink-0 p-1"
+                    >
+                      <ArrowUpRight className="size-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* 3-Column Interactive Wired Canvas (Desktop >= lg) */}
       <div
         ref={containerRef}
-        className="relative w-full px-1 sm:px-4 flex flex-col md:flex-row items-start justify-between gap-8 md:gap-10 lg:gap-16 xl:gap-20"
+        className="relative w-full px-1 sm:px-4 hidden lg:flex flex-row items-start justify-between gap-10 lg:gap-16 xl:gap-20"
       >
-        {/* SVG Bezier Animated Beams Overlay (Desktop & Tablet) */}
+        {/* SVG Bezier Animated Beams Overlay (Desktop >= lg) */}
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 size-full z-10 hidden md:block"
+          className="pointer-events-none absolute inset-0 size-full z-10 hidden lg:block"
         >
           {/* Render All Connection Curves */}
           {paths.map((p, idx) => {
@@ -315,6 +531,7 @@ export function WiredStackNetwork() {
                 }}
                 onMouseEnter={() => setHoveredTool(tool.id)}
                 onMouseLeave={() => setHoveredTool(null)}
+                onClick={() => handleToggleTool(tool.id)}
                 type="button"
                 className={cn(
                   "group relative w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary",
@@ -383,6 +600,7 @@ export function WiredStackNetwork() {
                 }}
                 onMouseEnter={() => setHoveredProject(proj.id)}
                 onMouseLeave={() => setHoveredProject(null)}
+                onClick={() => handleToggleProject(proj.id)}
                 className={cn(
                   "group relative w-full p-2 sm:p-2.5 rounded-xl border transition-all duration-200 bg-card/85 hover:bg-card shadow-2xs cursor-pointer",
                   isSelected
@@ -480,6 +698,7 @@ export function WiredStackNetwork() {
                 }}
                 onMouseEnter={() => setHoveredTool(tool.id)}
                 onMouseLeave={() => setHoveredTool(null)}
+                onClick={() => handleToggleTool(tool.id)}
                 type="button"
                 className={cn(
                   "group relative w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary",

@@ -71,6 +71,7 @@ const TOUR_STEPS: TourStep[] = [
     message: "The main technologies I use to build my projects.",
     placement: "bottom-right",
     anchorX: 0.5,
+    mobileAnchorX: 0.0,
     anchorY: 1.4,
     holdMs: 2100,
   },
@@ -713,7 +714,7 @@ export function HomepageGuideTour() {
             <button
               type="button"
               onClick={handleReplay}
-              className="inline-flex items-center gap-1.5 pl-3 pr-2.5 py-1 rounded-full text-[11.5px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 pl-3 pr-2.5 py-1 rounded-full text-[11.5px] whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <RotateCcw className="size-3" />
               <span>take the tour again</span>

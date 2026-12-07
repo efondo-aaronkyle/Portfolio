@@ -257,27 +257,28 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full"
+      className="py-14 sm:py-16 lg:py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full"
     >
         {/* Section Header */}
         <BlurFade delay={0.05}>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
-            <div className="flex flex-col gap-2 max-w-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 mb-6">
+            <div className="flex flex-col gap-1.5 sm:gap-2 min-w-0 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
                 <span>Tech Stacks & Tooling</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
                 The tools I build with.
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 Organized by category. Select any tool to see which projects use it.
               </p>
             </div>
 
-            <div className="shrink-0 self-start md:self-center">
+            <div className="shrink-0 self-start sm:self-center">
               <InteractiveHoverButton
                 text="All Skills"
                 href="/skills"
+                className="whitespace-nowrap"
               />
             </div>
           </div>
@@ -289,7 +290,7 @@ export function SkillsSection() {
             {categories.map((category) => (
               <div
                 key={category.index}
-                className="group/row -mx-3 sm:-mx-5 px-3 sm:px-5 py-5 sm:py-6 rounded-2xl transition-all duration-300 hover:bg-card/50 hover:shadow-xs hover:border-border/60 border border-transparent flex flex-col md:flex-row md:items-start gap-4 md:gap-8"
+                className="group/row mx-0 md:-mx-5 px-0 md:px-5 py-4 sm:py-5 md:py-6 rounded-2xl transition-all duration-300 md:hover:bg-card/50 md:hover:shadow-xs md:hover:border-border/60 border border-transparent flex flex-col md:flex-row md:items-start gap-3.5 md:gap-8"
               >
                 {/* Left Category Label */}
                 <div className="w-full md:w-56 shrink-0 flex items-baseline gap-2.5 pt-0.5">
@@ -368,7 +369,7 @@ export function SkillsSection() {
                           side="bottom"
                           align="center"
                           sideOffset={8}
-                          className="w-80 sm:w-88 p-4 rounded-2xl border border-border/80 bg-card/95 backdrop-blur-xl text-card-foreground shadow-2xl relative overflow-hidden ring-1 ring-border/40"
+                          className="w-[min(20rem,calc(100vw-2rem))] sm:w-88 p-4 rounded-2xl border border-border/80 bg-card/95 backdrop-blur-xl text-card-foreground shadow-2xl relative overflow-hidden ring-1 ring-border/40"
                         >
                           {/* Subtle ambient lighting at the top */}
                           <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-20 bg-primary/10 blur-2xl pointer-events-none rounded-full" />
@@ -462,14 +463,14 @@ export function SkillsSection() {
                   Used in {selectedTech.projects.length}{" "}
                   {selectedTech.projects.length === 1 ? "project" : "projects"}:{" "}
                   <span className="text-foreground font-semibold">
-                    {selectedTech.projects.join(" · ")}
+                    {selectedTech.projects.map((p) => p.title).join(" · ")}
                   </span>
                 </span>
               </div>
 
               <div className="flex items-center gap-3">
                 <Link
-                  href="/projects"
+                  href={`/projects?tech=${encodeURIComponent(selectedTech.name)}#archive`}
                   className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4"
                 >
                   <span>View in Projects</span>

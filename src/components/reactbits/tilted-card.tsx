@@ -33,25 +33,38 @@ export function TiltedCard({
   const rotateX = useTransform(springY, [-0.5, 0.5], [rotateAmplitude, -rotateAmplitude]);
   const rotateY = useTransform(springX, [-0.5, 0.5], [-rotateAmplitude, rotateAmplitude]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const updateTiltFromPoint = (clientX: number, clientY: number) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
-    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
-    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    const xPct = (clientX - rect.left) / rect.width - 0.5;
+    const yPct = (clientY - rect.top) / rect.height - 0.5;
     mouseX.set(xPct);
     mouseY.set(yPct);
   };
 
-  const handleMouseLeave = () => {
+  const resetTilt = () => {
     mouseX.set(0);
     mouseY.set(0);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    updateTiltFromPoint(e.clientX, e.clientY);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") return;
+    updateTiltFromPoint(e.clientX, e.clientY);
   };
 
   return (
     <div
       ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerDown={handlePointerDown}
+      onPointerUp={resetTilt}
+      onPointerCancel={resetTilt}
+      onPointerLeave={resetTilt}
       className={cn("relative [perspective:1000px] cursor-pointer", className)}
     >
       <motion.div
@@ -61,6 +74,7 @@ export function TiltedCard({
           transformStyle: "preserve-3d",
         }}
         whileHover={{ scale: scaleOnHover }}
+        whileTap={{ scale: 0.985 }}
         transition={{ duration: 0.2 }}
         className="relative w-full h-full"
       >

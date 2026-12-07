@@ -11,6 +11,14 @@ import { BlurFade } from "@/components/magicui/blur-fade";
 import { Safari } from "@/components/magicui/safari";
 import { buttonVariants } from "@/components/ui/button";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import {
   ArrowUp,
@@ -39,6 +47,9 @@ export function AllProjectsView() {
   const [closedModalId, setClosedModalId] = React.useState<string | null>(null);
   const [activeModalProject, setActiveModalProject] =
     React.useState<Project | null>(null);
+  const [carouselApi, setCarouselApi] = React.useState<CarouselApi>();
+  const [currentSlide, setCurrentSlide] = React.useState(0);
+  const [slideCount, setSlideCount] = React.useState(0);
 
   // If a project is specified in the URL and hasn't been dismissed, display its dialog
   const urlProject = React.useMemo(() => {
@@ -148,22 +159,230 @@ export function AllProjectsView() {
     };
   }, [projects]);
 
+  React.useEffect(() => {
+    if (!carouselApi) return;
+
+    const update = () => {
+      setSlideCount(carouselApi.scrollSnapList().length);
+      setCurrentSlide(carouselApi.selectedScrollSnap());
+    };
+
+    update();
+    carouselApi.on("select", update);
+    carouselApi.on("reInit", update);
+
+    return () => {
+      carouselApi.off("select", update);
+      carouselApi.off("reInit", update);
+    };
+  }, [carouselApi]);
+
+  React.useEffect(() => {
+    if (!carouselApi) return;
+    carouselApi.reInit();
+    carouselApi.scrollTo(0);
+  }, [carouselApi, selectedCategory, searchQuery]);
+
+  React.useEffect(() => {
+    if (!carouselApi || !projectIdParam) return;
+    const matchIdx = filteredProjects.findIndex(
+      (p) =>
+        p.id.toLowerCase() === projectIdParam.toLowerCase() ||
+        p.title.toLowerCase() === projectIdParam.toLowerCase()
+    );
+    if (matchIdx >= 0) {
+      carouselApi.scrollTo(matchIdx);
+    }
+  }, [carouselApi, projectIdParam, filteredProjects]);
+
+  const renderProjectCard = (proj: Project, includeId: boolean) => (
+    <div
+      id={includeId ? proj.id : undefined}
+      className="scroll-mt-24 h-full rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-4 sm:p-6 lg:p-7 hover:border-border transition-all shadow-xs hover:shadow-md flex flex-col justify-between gap-5 sm:gap-6 group"
+    >
+      <div className="flex flex-col gap-4">
+        {/* Top Meta Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            {proj.status && (
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono rounded-full bg-muted text-muted-foreground border border-border/50">
+                <span
+                  className={cn(
+                    "size-1.5 rounded-full shrink-0",
+                    proj.status.toLowerCase().includes("complete")
+                      ? "bg-emerald-500"
+                      : proj.status.toLowerCase().includes("develop")
+                      ? "bg-blue-500"
+                      : "bg-muted-foreground"
+                  )}
+                />
+                {proj.status}
+              </span>
+            )}
+          </div>
+
+          {proj.focus && (
+            <span className="text-[11px] font-mono text-muted-foreground/80 truncate max-w-[165px] sm:max-w-[220px]">
+              {proj.focus}
+            </span>
+          )}
+        </div>
+
+        {/* Title & Description */}
+        <div>
+          <h3 className="text-xl font-bold text-foreground tracking-tight group-hover:text-primary transition-colors mb-2">
+            {proj.title}
+          </h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            {proj.summary || proj.description || proj.tagline}
+          </p>
+        </div>
+
+        {/* System Image Preview (Safari Mockup) */}
+        <div className="overflow-hidden rounded-xl border border-border/50 shadow-xs transition-all duration-300 group-hover:border-border/80 group-hover:shadow-sm">
+          <Safari
+            url={
+              proj.id === "project-1"
+                ? "idp.iskolutions.edu.ph"
+                : proj.id === "project-2"
+                ? "oneportal.iskolutions.edu.ph"
+                : proj.id === "project-3"
+                ? "lovecee-pos.internal"
+                : proj.id === "project-4"
+                ? "notion-task.cli"
+                : proj.id === "project-5"
+                ? "event-tracker.pup.edu.ph"
+                : "vehixrentals.app"
+            }
+            imageSrc={proj.image}
+            className="w-full"
+          >
+            {!proj.image && (
+              <div className="flex flex-col items-center justify-center gap-2.5 p-6 text-center h-full w-full bg-gradient-to-br from-muted/30 via-background to-muted/50 select-none">
+                <div className="relative flex items-center justify-center">
+                  <div className="size-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-xs">
+                    <Laptop className="size-5" />
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 size-5 rounded-md bg-background border border-border/80 flex items-center justify-center text-muted-foreground shadow-xs">
+                    <Smartphone className="size-2.5" />
+                  </div>
+                </div>
+                <div className="space-y-0.5">
+                  <h4 className="text-xs font-semibold text-foreground">
+                    {proj.title} Interface
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground max-w-[200px] truncate">
+                    Multi-device application
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-mono bg-muted/60 text-muted-foreground border border-border/50">
+                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Interactive UI Preview
+                </span>
+              </div>
+            )}
+          </Safari>
+        </div>
+
+        {/* Tech Stack Badges (cap at 6 + more on phones, full stack on tablet/desktop) */}
+        <div className="pt-1 sm:pt-2">
+          <div className="text-xs font-mono tracking-wider uppercase text-muted-foreground mb-2">
+            Stack & Tooling
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {proj.techStack.map((tech, techIndex) => (
+              <span
+                key={tech}
+                className={cn(
+                  "items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-muted/50 border border-border/60 text-foreground/80 transition-colors hover:border-primary/40 hover:text-foreground",
+                  techIndex >= 6 ? "hidden sm:inline-flex" : "inline-flex"
+                )}
+              >
+                {getTechIcon(tech)}
+                <span>{tech}</span>
+              </span>
+            ))}
+            {proj.techStack.length > 6 && (
+              <span className="inline-flex sm:hidden items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-muted/40 border border-border/60 text-muted-foreground">
+                +{proj.techStack.length - 6} more
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Actions */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 sm:pt-1 border-t border-border/40 sm:border-t-0">
+        <span className="text-xs font-mono text-muted-foreground">
+          {proj.year}
+        </span>
+
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          {/* Case study trigger */}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setActiveModalProject(proj)}
+            className="group/btn flex-1 sm:flex-initial justify-center gap-1 text-xs font-medium cursor-pointer transition-all hover:bg-accent hover:text-accent-foreground"
+          >
+            <span>View detail</span>
+            <ArrowUpRight className="size-3.5 opacity-70 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all" />
+          </Button>
+
+          {/* Source code */}
+          {proj.githubUrl && (
+            <a
+              href={proj.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "group/btn flex-1 sm:flex-initial justify-center gap-1 text-xs font-medium cursor-pointer transition-all hover:bg-accent hover:text-accent-foreground"
+              )}
+              aria-label={`View source code for ${proj.title}`}
+            >
+              <span>Source Code</span>
+              <ArrowUpRight className="size-3.5 opacity-70 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all" />
+            </a>
+          )}
+
+          {/* Live demo */}
+          {proj.liveUrl && (
+            <a
+              href={proj.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: "sm" }),
+                "flex-1 sm:flex-initial justify-center gap-1 text-xs font-medium cursor-pointer transition-all shadow-xs"
+              )}
+              aria-label={`View live demo for ${proj.title}`}
+            >
+              <ExternalLink className="size-3.5" />
+              <span>Live</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="w-full flex-1 flex flex-col">
       {/* Split Interactive Hero Showcase Section */}
       <ProjectsHero projects={projects} />
 
       {/* Complete Project Archive Section */}
-      <section id="archive" className="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full flex-1 flex flex-col">
+      <section id="archive" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full flex-1 flex flex-col">
         {/* Archive Section Header */}
         <BlurFade delay={0.05}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div className="flex flex-col gap-2.5 max-w-2xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
+            <div className="flex flex-col gap-1.5 sm:gap-2.5 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-primary uppercase">
                 <span>Explore Projects</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
                 Browse All Projects
               </h2>
             </div>
@@ -172,14 +391,14 @@ export function AllProjectsView() {
 
         {/* Filter Tabs and Search Bar */}
         <BlurFade delay={0.1}>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 mb-6 sm:mb-8">
             {/* Category Chips */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
                 className={cn(
-                  "px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   selectedCategory === "all"
                     ? "bg-primary text-primary-foreground border-primary shadow-xs"
                     : "bg-background border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -191,7 +410,7 @@ export function AllProjectsView() {
                 type="button"
                 onClick={() => setSelectedCategory("featured")}
                 className={cn(
-                  "px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   selectedCategory === "featured"
                     ? "bg-primary text-primary-foreground border-primary shadow-xs"
                     : "bg-background border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -203,7 +422,7 @@ export function AllProjectsView() {
                 type="button"
                 onClick={() => setSelectedCategory("web")}
                 className={cn(
-                  "px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   selectedCategory === "web"
                     ? "bg-primary text-primary-foreground border-primary shadow-xs"
                     : "bg-background border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -215,7 +434,7 @@ export function AllProjectsView() {
                 type="button"
                 onClick={() => setSelectedCategory("tools")}
                 className={cn(
-                  "px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   selectedCategory === "tools"
                     ? "bg-primary text-primary-foreground border-primary shadow-xs"
                     : "bg-background border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -249,199 +468,97 @@ export function AllProjectsView() {
           </div>
         </BlurFade>
 
-        {/* Projects Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.length === 0 ? (
-            <BlurFade delay={0.15} className="col-span-full">
-              <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border/70 bg-card/40 my-8">
-                <Code2 className="size-10 text-muted-foreground/60 mb-3" />
-                <h3 className="text-base font-semibold text-foreground mb-1">
-                  No matching projects found
-                </h3>
-                <p className="text-xs text-muted-foreground max-w-sm mb-4">
-                  We couldn&apos;t find any project matching &quot;{searchQuery}&quot;. Try
-                  searching for another technology or reset the filter.
-                </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSelectedCategory("all");
-                  }}
-                >
-                  Reset filters
-                </Button>
-              </div>
-            </BlurFade>
-          ) : (
-            filteredProjects.map((proj, index) => (
-              <BlurFade key={proj.id} delay={0.1 + index * 0.04}>
-                <div
-                  id={proj.id}
-                  className="scroll-mt-24 h-full rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 sm:p-7 hover:border-border transition-all shadow-xs hover:shadow-md flex flex-col justify-between gap-6 group"
-                >
-                  <div className="flex flex-col gap-4">
-                    {/* Top Meta Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        {proj.status && (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono rounded-full bg-muted text-muted-foreground border border-border/50">
-                            <span
-                              className={cn(
-                                "size-1.5 rounded-full shrink-0",
-                                proj.status.toLowerCase().includes("complete")
-                                  ? "bg-emerald-500"
-                                  : proj.status.toLowerCase().includes("develop")
-                                  ? "bg-blue-500"
-                                  : "bg-muted-foreground"
-                              )}
-                            />
-                            {proj.status}
-                          </span>
-                        )}
+        {/* Projects List: Carousel on Mobile & Tablet (< lg), 2-Column Bento Grid on Desktop (lg+) */}
+        {filteredProjects.length === 0 ? (
+          <BlurFade delay={0.15}>
+            <div className="flex flex-col items-center justify-center p-12 text-center rounded-2xl border border-dashed border-border/70 bg-card/40 my-8">
+              <Code2 className="size-10 text-muted-foreground/60 mb-3" />
+              <h3 className="text-base font-semibold text-foreground mb-1">
+                No matching projects found
+              </h3>
+              <p className="text-xs text-muted-foreground max-w-sm mb-4">
+                We couldn&apos;t find any project matching &quot;{searchQuery}&quot;. Try
+                searching for another technology or reset the filter.
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("all");
+                }}
+              >
+                Reset filters
+              </Button>
+            </div>
+          </BlurFade>
+        ) : (
+          <>
+            {/* Mobile & Tablet Carousel (< 1024px) */}
+            <div
+              className={cn(
+                "relative lg:hidden",
+                slideCount > 1 ? "px-0 sm:px-12" : "px-0"
+              )}
+            >
+              <Carousel
+                setApi={setCarouselApi}
+                opts={{
+                  align: "start",
+                }}
+                className="w-full"
+              >
+                <CarouselContent className="-ml-5 sm:-ml-6 items-stretch">
+                  {filteredProjects.map((proj) => (
+                    <CarouselItem
+                      key={proj.id}
+                      className="pl-5 sm:pl-6 basis-full flex"
+                    >
+                      <div className="py-1 w-full h-full">
+                        {renderProjectCard(proj, false)}
                       </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                {slideCount > 1 && (
+                  <>
+                    <CarouselPrevious className="hidden sm:inline-flex" />
+                    <CarouselNext className="hidden sm:inline-flex" />
+                  </>
+                )}
+              </Carousel>
 
-                      {proj.focus && (
-                        <span className="text-[11px] font-mono text-muted-foreground/80 truncate max-w-[220px]">
-                          {proj.focus}
-                        </span>
+              {/* Indicator dots under the Carousel */}
+              {slideCount > 1 && (
+                <div className="flex items-center justify-center gap-2 mt-5">
+                  {Array.from({ length: slideCount }).map((_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => carouselApi?.scrollTo(index)}
+                      aria-label={`Go to project slide ${index + 1}`}
+                      className={cn(
+                        "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
+                        currentSlide === index
+                          ? "w-6 bg-primary shadow-xs shadow-primary/30"
+                          : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60"
                       )}
-                    </div>
-
-                    {/* Title & Description */}
-                    <div>
-                      <h3 className="text-xl font-bold text-foreground tracking-tight group-hover:text-primary transition-colors mb-2">
-                        {proj.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {proj.summary || proj.description || proj.tagline}
-                      </p>
-                    </div>
-
-                    {/* System Image Preview (Safari Mockup) */}
-                    <div className="overflow-hidden rounded-xl border border-border/50 shadow-xs transition-all duration-300 group-hover:border-border/80 group-hover:shadow-sm">
-                      <Safari
-                        url={
-                          proj.id === "project-1"
-                            ? "idp.iskolutions.edu.ph"
-                            : proj.id === "project-2"
-                            ? "oneportal.iskolutions.edu.ph"
-                            : proj.id === "project-3"
-                            ? "lovecee-pos.internal"
-                            : proj.id === "project-4"
-                            ? "notion-task.cli"
-                            : proj.id === "project-5"
-                            ? "event-tracker.pup.edu.ph"
-                            : "vehixrentals.app"
-                        }
-                        imageSrc={proj.image}
-                        className="w-full"
-                      >
-                        {!proj.image && (
-                          <div className="flex flex-col items-center justify-center gap-2.5 p-6 text-center h-full w-full bg-gradient-to-br from-muted/30 via-background to-muted/50 select-none">
-                            <div className="relative flex items-center justify-center">
-                              <div className="size-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-xs">
-                                <Laptop className="size-5" />
-                              </div>
-                              <div className="absolute -bottom-1 -right-1 size-5 rounded-md bg-background border border-border/80 flex items-center justify-center text-muted-foreground shadow-xs">
-                                <Smartphone className="size-2.5" />
-                              </div>
-                            </div>
-                            <div className="space-y-0.5">
-                              <h4 className="text-xs font-semibold text-foreground">
-                                {proj.title} Interface
-                              </h4>
-                              <p className="text-[11px] text-muted-foreground max-w-[200px] truncate">
-                                Multi-device application
-                              </p>
-                            </div>
-                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-mono bg-muted/60 text-muted-foreground border border-border/50">
-                              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                              Interactive UI Preview
-                            </span>
-                          </div>
-                        )}
-                      </Safari>
-                    </div>
-
-                    {/* Tech Stack Badges */}
-                    <div className="pt-2">
-                      <div className="text-xs font-mono tracking-wider uppercase text-muted-foreground mb-2">
-                        Stack & Tooling
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {proj.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-muted/50 border border-border/60 text-foreground/80 transition-colors hover:border-primary/40 hover:text-foreground"
-                          >
-                            {getTechIcon(tech)}
-                            <span>{tech}</span>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Footer Actions */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                    <span className="text-xs font-mono text-muted-foreground">
-                      {proj.year}
-                    </span>
-
-                    <div className="flex items-center gap-2">
-                      {/* Case study trigger */}
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setActiveModalProject(proj)}
-                        className="group/btn gap-1 text-xs font-medium cursor-pointer transition-all hover:bg-accent hover:text-accent-foreground"
-                      >
-                        <span>View detail</span>
-                        <ArrowUpRight className="size-3.5 opacity-70 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all" />
-                      </Button>
-
-                      {/* Source code */}
-                      {proj.githubUrl && (
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={cn(
-                            buttonVariants({ variant: "outline", size: "sm" }),
-                            "group/btn gap-1 text-xs font-medium cursor-pointer transition-all hover:bg-accent hover:text-accent-foreground"
-                          )}
-                          aria-label={`View source code for ${proj.title}`}
-                        >
-                          <span>Source Code</span>
-                          <ArrowUpRight className="size-3.5 opacity-70 group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all" />
-                        </a>
-                      )}
-
-                      {/* Live demo */}
-                      {proj.liveUrl && (
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={cn(
-                            buttonVariants({ size: "sm" }),
-                            "gap-1 text-xs font-medium cursor-pointer transition-all shadow-xs"
-                          )}
-                          aria-label={`View live demo for ${proj.title}`}
-                        >
-                          <ExternalLink className="size-3.5" />
-                          <span>Live</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                    />
+                  ))}
                 </div>
-              </BlurFade>
-            ))
-          )}
-        </div>
+              )}
+            </div>
+
+            {/* Desktop 2-Column Bento Grid (>= 1024px) */}
+            <div className="hidden lg:grid lg:grid-cols-2 gap-6">
+              {filteredProjects.map((proj, index) => (
+                <BlurFade key={proj.id} delay={0.1 + index * 0.04} className="h-full">
+                  {renderProjectCard(proj, true)}
+                </BlurFade>
+              ))}
+            </div>
+          </>
+        )}
 
         {/* Bottom Navigation Row */}
         <BlurFade delay={0.2}>
