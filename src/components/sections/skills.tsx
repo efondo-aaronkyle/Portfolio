@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils";
 import {
   ArrowRight,
   ArrowUpRight,
-  X,
 } from "lucide-react";
 
 interface SkillItem {
@@ -186,10 +185,6 @@ export function getProjectsForTech(techName: string, projects: Project[]): Proje
 
 export function SkillsSection() {
   const { projects } = portfolioData;
-  const [selectedTech, setSelectedTech] = React.useState<{
-    name: string;
-    projects: Project[];
-  } | null>(null);
 
   // Horizontal row categories
   const categories: SkillCategory[] = [
@@ -310,27 +305,11 @@ export function SkillsSection() {
                       projects
                     );
                     const count = matchedProjects.length;
-                    const isSelected = selectedTech?.name === skill.name;
 
                     const chipContent = (
                       <button
                         type="button"
-                        onClick={() => {
-                          if (isSelected) {
-                            setSelectedTech(null);
-                          } else if (category.index !== "04" && count > 0) {
-                            setSelectedTech({
-                              name: skill.name,
-                              projects: matchedProjects,
-                            });
-                          }
-                        }}
-                        className={cn(
-                          "group/chip inline-flex items-center gap-2 py-1 px-1.5 -mx-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer select-none",
-                          isSelected
-                            ? "text-primary font-semibold"
-                            : "text-foreground/85 hover:text-foreground"
-                        )}
+                        className="group/chip inline-flex items-center gap-2 py-1 px-1.5 -mx-1.5 rounded-lg text-xs sm:text-sm font-medium text-foreground/85 hover:text-foreground transition-all cursor-pointer select-none"
                         aria-label={`${skill.name}${
                           count > 0 ? ` (used in ${count} projects)` : ""
                         }`}
@@ -343,14 +322,7 @@ export function SkillsSection() {
                         </span>
 
                         {category.index !== "04" && count > 0 && (
-                          <span
-                            className={cn(
-                              "inline-flex items-center justify-center font-mono text-[10px] font-semibold transition-all duration-200 ml-0.5 min-w-4 h-4 px-1 rounded-full",
-                              isSelected
-                                ? "bg-primary text-primary-foreground border border-primary shadow-2xs"
-                                : "bg-muted/80 text-muted-foreground border border-border/60 group-hover/chip:bg-primary/15 group-hover/chip:text-primary group-hover/chip:border-primary/30"
-                            )}
-                          >
+                          <span className="inline-flex items-center justify-center font-mono text-[10px] font-semibold transition-all duration-200 ml-0.5 min-w-4 h-4 px-1 rounded-full bg-muted/80 text-muted-foreground border border-border/60 group-hover/chip:bg-primary/15 group-hover/chip:text-primary group-hover/chip:border-primary/30">
                             {count}
                           </span>
                         )}
@@ -447,48 +419,6 @@ export function SkillsSection() {
             ))}
           </div>
         </BlurFade>
-
-        {/* Active Selection Feedback Panel */}
-        {selectedTech && (
-          <BlurFade delay={0.05}>
-            <div className="mt-6 p-4 rounded-2xl border border-primary/30 bg-primary/5 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div className="flex items-center gap-2">
-                  <div className="size-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-xs font-mono font-semibold uppercase text-primary">
-                    {selectedTech.name}
-                  </span>
-                </div>
-                <span className="text-xs text-muted-foreground">
-                  Used in {selectedTech.projects.length}{" "}
-                  {selectedTech.projects.length === 1 ? "project" : "projects"}:{" "}
-                  <span className="text-foreground font-semibold">
-                    {selectedTech.projects.map((p) => p.title).join(" · ")}
-                  </span>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Link
-                  href={`/projects?tech=${encodeURIComponent(selectedTech.name)}#archive`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4"
-                >
-                  <span>View in Projects</span>
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedTech(null)}
-                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
-                  aria-label="Clear active tool selection"
-                >
-                  <X className="size-3.5" />
-                </button>
-              </div>
-            </div>
-          </BlurFade>
-        )}
       </section>
   );
 }
