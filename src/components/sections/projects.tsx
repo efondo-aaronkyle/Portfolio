@@ -73,6 +73,9 @@ export function getTechIcon(tech: string) {
   ) {
     return <ShieldCheck className="size-4 shrink-0 text-emerald-500" />;
   }
+  if (normalized.includes("flask")) {
+    return <Icons.flask className="size-4 shrink-0" />;
+  }
   if (normalized.includes("python")) {
     return <Icons.python className="size-4 shrink-0" />;
   }
@@ -93,9 +96,6 @@ export function getTechIcon(tech: string) {
   }
   if (normalized.includes("json")) {
     return <Icons.json className="size-4 shrink-0" />;
-  }
-  if (normalized.includes("flask")) {
-    return <Icons.flask className="size-4 shrink-0" />;
   }
   if (normalized.includes("javascript") || normalized === "js") {
     return <Icons.javascript className="size-4 shrink-0" />;
@@ -153,6 +153,20 @@ export function getTechIcon(tech: string) {
   }
   if (normalized.includes("reui")) {
     return <Icons.reui className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("motion") || normalized.includes("framer")) {
+    return <Icons.motion className="size-4 shrink-0" />;
+  }
+  if (normalized.includes("php")) {
+    return <Icons.php className="size-4 shrink-0" />;
+  }
+  if (
+    normalized.includes("c++") ||
+    normalized.includes("c / c++") ||
+    normalized === "c" ||
+    normalized === "cpp"
+  ) {
+    return <Icons.cpp className="size-4 shrink-0" />;
   }
   return <Code2 className="size-4 shrink-0 text-muted-foreground" />;
 }

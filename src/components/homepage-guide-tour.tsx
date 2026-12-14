@@ -105,7 +105,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: "nav-actions",
     selector: '[data-tour="nav-actions"]',
-    message: "Switch themes or grab my CV whenever you'd like.",
+    message: "Toggle sound, switch themes, or grab my CV.",
     placement: "bottom-left",
     anchorX: 0.45,
     anchorY: 1.05,

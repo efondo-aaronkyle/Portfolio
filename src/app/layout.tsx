@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SoundProvider } from "@/components/sound-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -97,10 +98,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider delay={100}>
-            {children}
-          </TooltipProvider>
-          <Toaster position="top-right" />
+          <SoundProvider>
+            <TooltipProvider delay={100}>
+              {children}
+            </TooltipProvider>
+            <Toaster position="top-right" />
+          </SoundProvider>
         </ThemeProvider>
         <Analytics />
       </body>

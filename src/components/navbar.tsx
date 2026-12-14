@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { portfolioData } from "@/data/portfolio";
+import { SoundToggle } from "@/components/sound-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { buttonVariants } from "@/components/ui/button";
@@ -133,7 +134,8 @@ export function Navbar() {
 
           <div className="h-4 w-px bg-border/60 mx-1" />
 
-          <div data-tour="nav-actions" className="inline-flex items-center gap-1">
+          <div data-tour="nav-actions" className="inline-flex items-center gap-1.5">
+            <SoundToggle />
             <ThemeToggle />
 
             <a
@@ -152,7 +154,8 @@ export function Navbar() {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex md:hidden items-center gap-1.5">
+          <SoundToggle />
           <ThemeToggle />
           <Button
             variant="ghost"
